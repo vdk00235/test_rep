@@ -1,0 +1,338 @@
+# RSHQ • website-preview
+
+Public → sign-in, registration, verification, recovery, services, articles, FAQ, terms, API.
+
+Session → dashboard → platform → category → service → fields → quote → confirmation → order history / detail / cancel. Bulk preview → submit → batch status. Private catalog → manual order. Support, service requests, notifications, updates.
+
+Finance → wallets, entries, deposit methods and proof, deposit history, referrals, withdrawal methods and requests. Profile → display, country, timezone, language, password, API keys, levels. Source locales ar/en/ku. Added fr interface.
+
+## API (server inventory, including non-UI operations)
+- get /api/v1/health
+- get /api/v1/ready
+- get /api/v1/service-updates
+- get /api/v1/categories
+- get /api/v1/services
+- get /api/v1/platforms/supported
+- get /api/v1/services/recent
+- get /api/v1/services/{service_id}
+- get /api/v1/services/{service_id}/input-fields
+- get /api/v1/public/metrics
+- get /api/v1/auth/csrf
+- post /api/v1/auth/password/reset-request
+- post /api/v1/auth/password/reset-confirm
+- post /api/v1/auth/register
+- post /api/v1/auth/login
+- get /api/v1/auth/verification/status
+- post /api/v1/auth/verification/resend
+- post /api/v1/auth/verification/verify
+- post /api/v1/auth/email-test
+- get /api/v1/auth/me
+- post /api/v1/auth/logout
+- post /api/v1/auth/password/change
+- get /api/v1/me
+- get, patch /api/v1/me/profile
+- get /api/v1/me/home-summary
+- get /api/v1/me/api-keys/summary
+- get, post /api/v1/me/api-keys
+- patch /api/v1/me/api-keys/{key_id}/status
+- delete /api/v1/me/api-keys/{key_id}
+- get /api/v2/services
+- get /api/v2/services/{service_id}/input-fields
+- get /api/v2/balance
+- post, get /api/v2/orders
+- get /api/v2/orders/{order_id}
+- post, get /api/v1/orders
+- post /api/v1/orders/bulk/preview
+- post /api/v1/orders/bulk
+- get /api/v1/orders/bulk/{batch_id}
+- post /api/v1/quotes
+- get /api/v1/orders/summary
+- get /api/v1/orders/{order_id}
+- post /api/v1/orders/{order_id}/cancel
+- get /api/v1/wallets
+- get /api/v1/wallets/{currency}/transactions
+- get /api/v1/deposit-wallet-catalog
+- get /api/v1/deposit-wallet-categories/{category_id}/image
+- get /api/v1/deposit-wallets/{wallet_id}/image
+- post, get /api/v1/deposit-requests
+- get /api/v1/deposit-requests/{request_id}/proof
+- post, get /api/v1/support/tickets
+- get /api/v1/support/tickets/{ticket_id}
+- post /api/v1/service-requests
+- get /api/v1/notifications
+- get /api/v1/notifications/unread-count
+- post /api/v1/notifications/{notification_id}/read
+- post /api/v1/notifications/read-all
+- get /api/v1/private-services
+- get /api/v1/private-services/{service_id}
+- post, get /api/v1/private-orders
+- get /api/v1/private-platforms/{platform_id}/icon
+- get /api/v1/affiliate/me
+- get /api/v1/affiliate/withdrawal-methods
+- get /api/v1/affiliate/withdrawal-methods/{method_id}/image
+- post /api/v1/affiliate/withdrawals
+- get /api/v1/me/account-level
+
+## Source documents including mirrors, redirects and error pages
+- authenticated-site\foloiq.com\aboutus.html
+- authenticated-site\foloiq.com\account-level.html
+- authenticated-site\foloiq.com\account.html
+- authenticated-site\foloiq.com\add-funds.html
+- authenticated-site\foloiq.com\addfunds.html
+- authenticated-site\foloiq.com\affiliates.html
+- authenticated-site\foloiq.com\api.html
+- authenticated-site\foloiq.com\blog.html
+- authenticated-site\foloiq.com\blog2679.html
+- authenticated-site\foloiq.com\blog4658.html
+- authenticated-site\foloiq.com\blog9ba9.html
+- authenticated-site\foloiq.com\child-panel.html
+- authenticated-site\foloiq.com\client-reviews.html
+- authenticated-site\foloiq.com\en.html
+- authenticated-site\foloiq.com\ence51.html
+- authenticated-site\foloiq.com\example.html
+- authenticated-site\foloiq.com\faq.html
+- authenticated-site\foloiq.com\gift.html
+- authenticated-site\foloiq.com\index.html
+- authenticated-site\foloiq.com\index1921.html
+- authenticated-site\foloiq.com\index28e0.html
+- authenticated-site\foloiq.com\index37c9.html
+- authenticated-site\foloiq.com\index448c.html
+- authenticated-site\foloiq.com\index4e38.html
+- authenticated-site\foloiq.com\index5463.html
+- authenticated-site\foloiq.com\index62fb.html
+- authenticated-site\foloiq.com\index6351.html
+- authenticated-site\foloiq.com\index7132.html
+- authenticated-site\foloiq.com\index7564.html
+- authenticated-site\foloiq.com\index77e2.html
+- authenticated-site\foloiq.com\index7aa9.html
+- authenticated-site\foloiq.com\index880b.html
+- authenticated-site\foloiq.com\index906b.html
+- authenticated-site\foloiq.com\indexb5ba.html
+- authenticated-site\foloiq.com\indexce51.html
+- authenticated-site\foloiq.com\indexd364.html
+- authenticated-site\foloiq.com\indexfe89.html
+- authenticated-site\foloiq.com\ios.html
+- authenticated-site\foloiq.com\ku.html
+- authenticated-site\foloiq.com\massorder.html
+- authenticated-site\foloiq.com\notifications.html
+- authenticated-site\foloiq.com\order.html
+- authenticated-site\foloiq.com\orders.html
+- authenticated-site\foloiq.com\Popover requires tooltip.html
+- authenticated-site\foloiq.com\profit.mobile-preview.html
+- authenticated-site\foloiq.com\proton.html
+- authenticated-site\foloiq.com\resetpassword.html
+- authenticated-site\foloiq.com\services.html
+- authenticated-site\foloiq.com\signup.html
+- authenticated-site\foloiq.com\support.html
+- authenticated-site\foloiq.com\terms.html
+- authenticated-site\foloiq.com\termsofuse.html
+- authenticated-site\foloiq.com\updates.html
+- authenticated-site\foloiq.com\withdraw.html
+- public-site\foloiq.com\api.html
+- public-site\foloiq.com\blog.html
+- public-site\foloiq.com\blog2679.html
+- public-site\foloiq.com\blog4658.html
+- public-site\foloiq.com\blog9ba9.html
+- public-site\foloiq.com\cards.html
+- public-site\foloiq.com\en.html
+- public-site\foloiq.com\example.html
+- public-site\foloiq.com\faq.html
+- public-site\foloiq.com\index.html
+- public-site\foloiq.com\ku.html
+- public-site\foloiq.com\Popover requires tooltip.html
+- public-site\foloiq.com\proton.html
+- public-site\foloiq.com\resetpassword.html
+- public-site\foloiq.com\services.html
+- public-site\foloiq.com\signup.html
+- public-site\foloiq.com\terms.html
+- public-site\foloiq.com\termsofuse.html
+- public-site\foloiq.com\verify-email.html
+- authenticated-site\foloiq.com\blog\bestwebsitefollowiraq.html
+- authenticated-site\foloiq.com\blog\charging-wrenches-in-pubg.html
+- authenticated-site\foloiq.com\blog\cheapest-server-selling-followers.html
+- authenticated-site\foloiq.com\blog\cheapest-site-buy-instagram.html
+- authenticated-site\foloiq.com\blog\facebook-followers-increase.html
+- authenticated-site\foloiq.com\blog\folo-iraq-2026.html
+- authenticated-site\foloiq.com\blog\increase-facebook-likes.html
+- authenticated-site\foloiq.com\blog\increase-facebook-page-1000-fans.html
+- authenticated-site\foloiq.com\blog\increase-likes-instgram.html
+- authenticated-site\foloiq.com\blog\increase-likes-tik-tok.html
+- authenticated-site\foloiq.com\blog\increase-number-of-youtube-channel-subscribers.html
+- authenticated-site\foloiq.com\blog\increase-snapchat-followers-1000-followers.html
+- authenticated-site\foloiq.com\blog\increase-the-number-comments-facebook.html
+- authenticated-site\foloiq.com\blog\increase-tik-tok-followers.html
+- authenticated-site\foloiq.com\blog\increase-twitter-followers.html
+- authenticated-site\foloiq.com\blog\increaseyourtiktokfollowersinarealandfastway.html
+- authenticated-site\foloiq.com\blog\onehourofviewingand1000subscribers.html
+- authenticated-site\foloiq.com\blog\site-to-increase-followers-of-kwai.html
+- authenticated-site\foloiq.com\blog\site-to-increase-youtube-views.html
+- authenticated-site\foloiq.com\blog\thebestwebsitetoincreaseinstagramfollowers.html
+- authenticated-site\foloiq.com\blog\tik-tok-views-increase.html
+- authenticated-site\foloiq.com\blog\yalla-ludo-recharge-site.html
+- authenticated-site\foloiq.com\blog\{{ page_url('blog') }}.html
+- authenticated-site\foloiq.com\en\api.html
+- authenticated-site\foloiq.com\en\blog.html
+- authenticated-site\foloiq.com\en\blog2679.html
+- authenticated-site\foloiq.com\en\blog4658.html
+- authenticated-site\foloiq.com\en\blog9ba9.html
+- authenticated-site\foloiq.com\en\cards.html
+- authenticated-site\foloiq.com\en\indexce51.html
+- authenticated-site\foloiq.com\en\proton.html
+- authenticated-site\foloiq.com\en\resetpassword.html
+- authenticated-site\foloiq.com\en\services.html
+- authenticated-site\foloiq.com\en\signup.html
+- authenticated-site\foloiq.com\en\termsofuse.html
+- authenticated-site\foloiq.com\js\helpers.html
+- authenticated-site\foloiq.com\js\menu.html
+- authenticated-site\foloiq.com\ku\api.html
+- authenticated-site\foloiq.com\ku\blog.html
+- authenticated-site\foloiq.com\ku\blog2679.html
+- authenticated-site\foloiq.com\ku\blog4658.html
+- authenticated-site\foloiq.com\ku\blog9ba9.html
+- authenticated-site\foloiq.com\ku\cards.html
+- authenticated-site\foloiq.com\ku\proton.html
+- authenticated-site\foloiq.com\ku\resetpassword.html
+- authenticated-site\foloiq.com\ku\services.html
+- authenticated-site\foloiq.com\ku\signup.html
+- authenticated-site\foloiq.com\ku\termsofuse.html
+- authenticated-site\foloiq.com\services\index.html
+- public-site\foloiq.com\blog\bestwebsitefollowiraq.html
+- public-site\foloiq.com\blog\charging-wrenches-in-pubg.html
+- public-site\foloiq.com\blog\cheapest-server-selling-followers.html
+- public-site\foloiq.com\blog\cheapest-site-buy-instagram.html
+- public-site\foloiq.com\blog\facebook-followers-increase.html
+- public-site\foloiq.com\blog\folo-iraq-2026.html
+- public-site\foloiq.com\blog\increase-facebook-likes.html
+- public-site\foloiq.com\blog\increase-facebook-page-1000-fans.html
+- public-site\foloiq.com\blog\increase-likes-instgram.html
+- public-site\foloiq.com\blog\increase-likes-tik-tok.html
+- public-site\foloiq.com\blog\increase-number-of-youtube-channel-subscribers.html
+- public-site\foloiq.com\blog\increase-snapchat-followers-1000-followers.html
+- public-site\foloiq.com\blog\increase-the-number-comments-facebook.html
+- public-site\foloiq.com\blog\increase-tik-tok-followers.html
+- public-site\foloiq.com\blog\increase-twitter-followers.html
+- public-site\foloiq.com\blog\increaseyourtiktokfollowersinarealandfastway.html
+- public-site\foloiq.com\blog\onehourofviewingand1000subscribers.html
+- public-site\foloiq.com\blog\site-to-increase-followers-of-kwai.html
+- public-site\foloiq.com\blog\site-to-increase-youtube-views.html
+- public-site\foloiq.com\blog\thebestwebsitetoincreaseinstagramfollowers.html
+- public-site\foloiq.com\blog\tik-tok-views-increase.html
+- public-site\foloiq.com\blog\yalla-ludo-recharge-site.html
+- public-site\foloiq.com\blog\{{ page_url('blog') }}.html
+- public-site\foloiq.com\en\api.html
+- public-site\foloiq.com\en\blog.html
+- public-site\foloiq.com\en\blog2679.html
+- public-site\foloiq.com\en\blog4658.html
+- public-site\foloiq.com\en\blog9ba9.html
+- public-site\foloiq.com\en\cards.html
+- public-site\foloiq.com\en\proton.html
+- public-site\foloiq.com\en\resetpassword.html
+- public-site\foloiq.com\en\services.html
+- public-site\foloiq.com\en\signup.html
+- public-site\foloiq.com\en\termsofuse.html
+- public-site\foloiq.com\js\helpers.html
+- public-site\foloiq.com\js\menu.html
+- public-site\foloiq.com\ku\api.html
+- public-site\foloiq.com\ku\blog.html
+- public-site\foloiq.com\ku\blog2679.html
+- public-site\foloiq.com\ku\blog4658.html
+- public-site\foloiq.com\ku\blog9ba9.html
+- public-site\foloiq.com\ku\cards.html
+- public-site\foloiq.com\ku\proton.html
+- public-site\foloiq.com\ku\resetpassword.html
+- public-site\foloiq.com\ku\services.html
+- public-site\foloiq.com\ku\signup.html
+- public-site\foloiq.com\ku\termsofuse.html
+- public-site\foloiq.com\services\index.html
+- authenticated-site\foloiq.com\en\blog\bestwebsitefollowiraq.html
+- authenticated-site\foloiq.com\en\blog\charging-wrenches-in-pubg.html
+- authenticated-site\foloiq.com\en\blog\cheapest-server-selling-followers.html
+- authenticated-site\foloiq.com\en\blog\cheapest-site-buy-instagram.html
+- authenticated-site\foloiq.com\en\blog\facebook-followers-increase.html
+- authenticated-site\foloiq.com\en\blog\folo-iraq-2026.html
+- authenticated-site\foloiq.com\en\blog\increase-facebook-likes.html
+- authenticated-site\foloiq.com\en\blog\increase-facebook-page-1000-fans.html
+- authenticated-site\foloiq.com\en\blog\increase-likes-instgram.html
+- authenticated-site\foloiq.com\en\blog\increase-likes-tik-tok.html
+- authenticated-site\foloiq.com\en\blog\increase-number-of-youtube-channel-subscribers.html
+- authenticated-site\foloiq.com\en\blog\increase-snapchat-followers-1000-followers.html
+- authenticated-site\foloiq.com\en\blog\increase-the-number-comments-facebook.html
+- authenticated-site\foloiq.com\en\blog\increase-tik-tok-followers.html
+- authenticated-site\foloiq.com\en\blog\increase-twitter-followers.html
+- authenticated-site\foloiq.com\en\blog\increaseyourtiktokfollowersinarealandfastway.html
+- authenticated-site\foloiq.com\en\blog\onehourofviewingand1000subscribers.html
+- authenticated-site\foloiq.com\en\blog\site-to-increase-followers-of-kwai.html
+- authenticated-site\foloiq.com\en\blog\site-to-increase-youtube-views.html
+- authenticated-site\foloiq.com\en\blog\thebestwebsitetoincreaseinstagramfollowers.html
+- authenticated-site\foloiq.com\en\blog\tik-tok-views-increase.html
+- authenticated-site\foloiq.com\en\blog\yalla-ludo-recharge-site.html
+- authenticated-site\foloiq.com\en\blog\{{ page_url('blog') }}.html
+- authenticated-site\foloiq.com\ku\blog\bestwebsitefollowiraq.html
+- authenticated-site\foloiq.com\ku\blog\charging-wrenches-in-pubg.html
+- authenticated-site\foloiq.com\ku\blog\cheapest-server-selling-followers.html
+- authenticated-site\foloiq.com\ku\blog\cheapest-site-buy-instagram.html
+- authenticated-site\foloiq.com\ku\blog\facebook-followers-increase.html
+- authenticated-site\foloiq.com\ku\blog\folo-iraq-2026.html
+- authenticated-site\foloiq.com\ku\blog\increase-facebook-likes.html
+- authenticated-site\foloiq.com\ku\blog\increase-facebook-page-1000-fans.html
+- authenticated-site\foloiq.com\ku\blog\increase-likes-instgram.html
+- authenticated-site\foloiq.com\ku\blog\increase-likes-tik-tok.html
+- authenticated-site\foloiq.com\ku\blog\increase-number-of-youtube-channel-subscribers.html
+- authenticated-site\foloiq.com\ku\blog\increase-snapchat-followers-1000-followers.html
+- authenticated-site\foloiq.com\ku\blog\increase-the-number-comments-facebook.html
+- authenticated-site\foloiq.com\ku\blog\increase-tik-tok-followers.html
+- authenticated-site\foloiq.com\ku\blog\increase-twitter-followers.html
+- authenticated-site\foloiq.com\ku\blog\increaseyourtiktokfollowersinarealandfastway.html
+- authenticated-site\foloiq.com\ku\blog\onehourofviewingand1000subscribers.html
+- authenticated-site\foloiq.com\ku\blog\site-to-increase-followers-of-kwai.html
+- authenticated-site\foloiq.com\ku\blog\site-to-increase-youtube-views.html
+- authenticated-site\foloiq.com\ku\blog\thebestwebsitetoincreaseinstagramfollowers.html
+- authenticated-site\foloiq.com\ku\blog\tik-tok-views-increase.html
+- authenticated-site\foloiq.com\ku\blog\yalla-ludo-recharge-site.html
+- authenticated-site\foloiq.com\ku\blog\{{ page_url('blog') }}.html
+- public-site\foloiq.com\en\blog\bestwebsitefollowiraq.html
+- public-site\foloiq.com\en\blog\charging-wrenches-in-pubg.html
+- public-site\foloiq.com\en\blog\cheapest-server-selling-followers.html
+- public-site\foloiq.com\en\blog\cheapest-site-buy-instagram.html
+- public-site\foloiq.com\en\blog\facebook-followers-increase.html
+- public-site\foloiq.com\en\blog\folo-iraq-2026.html
+- public-site\foloiq.com\en\blog\increase-facebook-likes.html
+- public-site\foloiq.com\en\blog\increase-facebook-page-1000-fans.html
+- public-site\foloiq.com\en\blog\increase-likes-instgram.html
+- public-site\foloiq.com\en\blog\increase-likes-tik-tok.html
+- public-site\foloiq.com\en\blog\increase-number-of-youtube-channel-subscribers.html
+- public-site\foloiq.com\en\blog\increase-snapchat-followers-1000-followers.html
+- public-site\foloiq.com\en\blog\increase-the-number-comments-facebook.html
+- public-site\foloiq.com\en\blog\increase-tik-tok-followers.html
+- public-site\foloiq.com\en\blog\increase-twitter-followers.html
+- public-site\foloiq.com\en\blog\increaseyourtiktokfollowersinarealandfastway.html
+- public-site\foloiq.com\en\blog\onehourofviewingand1000subscribers.html
+- public-site\foloiq.com\en\blog\site-to-increase-followers-of-kwai.html
+- public-site\foloiq.com\en\blog\site-to-increase-youtube-views.html
+- public-site\foloiq.com\en\blog\thebestwebsitetoincreaseinstagramfollowers.html
+- public-site\foloiq.com\en\blog\tik-tok-views-increase.html
+- public-site\foloiq.com\en\blog\yalla-ludo-recharge-site.html
+- public-site\foloiq.com\en\blog\{{ page_url('blog') }}.html
+- public-site\foloiq.com\ku\blog\bestwebsitefollowiraq.html
+- public-site\foloiq.com\ku\blog\charging-wrenches-in-pubg.html
+- public-site\foloiq.com\ku\blog\cheapest-server-selling-followers.html
+- public-site\foloiq.com\ku\blog\cheapest-site-buy-instagram.html
+- public-site\foloiq.com\ku\blog\facebook-followers-increase.html
+- public-site\foloiq.com\ku\blog\folo-iraq-2026.html
+- public-site\foloiq.com\ku\blog\increase-facebook-likes.html
+- public-site\foloiq.com\ku\blog\increase-facebook-page-1000-fans.html
+- public-site\foloiq.com\ku\blog\increase-likes-instgram.html
+- public-site\foloiq.com\ku\blog\increase-likes-tik-tok.html
+- public-site\foloiq.com\ku\blog\increase-number-of-youtube-channel-subscribers.html
+- public-site\foloiq.com\ku\blog\increase-snapchat-followers-1000-followers.html
+- public-site\foloiq.com\ku\blog\increase-the-number-comments-facebook.html
+- public-site\foloiq.com\ku\blog\increase-tik-tok-followers.html
+- public-site\foloiq.com\ku\blog\increase-twitter-followers.html
+- public-site\foloiq.com\ku\blog\increaseyourtiktokfollowersinarealandfastway.html
+- public-site\foloiq.com\ku\blog\onehourofviewingand1000subscribers.html
+- public-site\foloiq.com\ku\blog\site-to-increase-followers-of-kwai.html
+- public-site\foloiq.com\ku\blog\site-to-increase-youtube-views.html
+- public-site\foloiq.com\ku\blog\thebestwebsitetoincreaseinstagramfollowers.html
+- public-site\foloiq.com\ku\blog\tik-tok-views-increase.html
+- public-site\foloiq.com\ku\blog\yalla-ludo-recharge-site.html
+- public-site\foloiq.com\ku\blog\{{ page_url('blog') }}.html

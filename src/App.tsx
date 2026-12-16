@@ -1,0 +1,143 @@
+import { useEffect } from "react";
+import { route, labels, slug, t } from "./i18n";
+import { CheckingSession, useAction, useData } from "./hooks/data";
+import { Shell } from "./layouts/Shell";
+import { Feedback, State, Title } from "./components/ui";
+import { Auth } from "./pages/Auth";
+import { ServicePage } from "./pages/ServicePage";
+import { Catalog } from "./pages/Catalog";
+import { Orders, Bulk } from "./pages/Orders";
+import { Finance, Affiliate } from "./pages/Finance";
+import { Account, Levels } from "./pages/Account";
+import { Activity } from "./pages/Activity";
+import { Reading } from "./pages/Reading";
+import { api, ApiError, base } from "./api/client";
+function Logout() {
+  const a = useAction();
+  return (
+    <div className="card stack">
+      <button
+        disabled={a.busy}
+        onClick={() =>
+          a.run(async () => {
+            await api("/auth/logout", {});
+            location.replace("/login");
+          })
+        }
+      >
+        {labels.logout}
+      </button>
+      <Feedback a={a} />
+    </div>
+  );
+}
+const auth = ["login", "signup", "verify-email", "resetpassword"].includes(
+  route,
+);
+const restricted = [
+  "dashboard",
+  "account",
+  "account-level",
+  "orders",
+  "massorder",
+  "addfunds",
+  "transactions",
+  "notifications",
+  "support",
+  "affiliates",
+  "withdraw",
+  "logout",
+].includes(route);
+export function App() {
+  const q = useData(auth && route !== "login" ? "" : "/auth/me");
+  // React Query retains old data when a background session check fails.
+  const expired = q.error instanceof ApiError && q.error.status === 401;
+  const user = expired ? undefined : q.data;
+  const customer =
+    !!user ||
+    (q.isPending &&
+      !auth &&
+      !restricted &&
+      (localStorage.getItem("customer-layout") === "1" ||
+        route === "client-reviews"));
+  useEffect(() => {
+    if (user) localStorage.setItem("customer-layout", "1");
+    if (expired) localStorage.removeItem("customer-layout");
+  }, [user, expired]);
+  document.title =
+    restricted && !user ? "RSHQ" : (labels[route] || "RSHQ") + " · RSHQ";
+  if (route === "ref" && slug) {
+    location.replace(
+      base.replace(/\/api\/v1$/, "") + "/ref/" + encodeURIComponent(slug),
+    );
+    return null;
+  }
+  if (user && route === "login") {
+    location.replace("/dashboard");
+    return null;
+  }
+  if (restricted && !user) {
+    if (q.isPending)
+      return (
+        <main>
+          <State q={q} />
+        </main>
+      );
+    location.replace(
+      "/login?next=" + encodeURIComponent(location.pathname + location.search),
+    );
+    return null;
+  }
+  return (
+    <CheckingSession.Provider value={customer && !user}>
+      <Shell user={user} customer={customer}>
+        {!auth && route !== "dashboard" && (
+          <Title>{labels[route] || "RSHQ"}</Title>
+        )}
+        {route === "login" && q.error && !expired && (
+          <div className="error" role="alert">
+            {t(
+              "تعذّر التحقق من الجلسة. تحقق من الاتصال وحاول مجدداً.",
+              "Could not check your session. Check your connection and try again.",
+              "Impossible de vérifier la session. Vérifiez votre connexion et réessayez.",
+            )}
+            <button
+              type="button"
+              disabled={q.isFetching}
+              onClick={() => q.refetch()}
+            >
+              {t("إعادة المحاولة", "Retry", "Réessayer")}
+            </button>
+          </div>
+        )}
+        {route === "logout" ? (
+          <Logout />
+        ) : auth ? (
+          <Auth />
+        ) : ["services", "dashboard"].includes(route) ? (
+          route === "services" && slug ? (
+            <ServicePage user={user} />
+          ) : (
+            <Catalog user={user} />
+          )
+        ) : route === "orders" ? (
+          <Orders />
+        ) : route === "massorder" ? (
+          <Bulk />
+        ) : ["transactions", "addfunds"].includes(route) ? (
+          <Finance user={user} />
+        ) : ["withdraw", "affiliates"].includes(route) ? (
+          <Affiliate />
+        ) : route === "account" ? (
+          <Account user={user} />
+        ) : route === "account-level" ? (
+          <Levels />
+        ) : ["notifications", "support", "updates"].includes(route) ? (
+          <Activity />
+        ) : (
+          <Reading user={user} />
+        )}
+      </Shell>
+    </CheckingSession.Provider>
+  );
+}

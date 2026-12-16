@@ -1,0 +1,251 @@
+.pending-content {
+  display: grid;
+  gap: 12px;
+}
+.pending-content::before,
+.pending-content::after,
+.skeleton {
+  content: "";
+  display: block;
+  border-radius: 12px;
+  background: linear-gradient(
+    105deg,
+    var(--edge) 30%,
+    var(--paper) 47%,
+    var(--edge) 64%
+  );
+  background-size: 240% 100%;
+  animation: loading 1.65s linear infinite;
+}
+.pending-content::before,
+.pending-content::after {
+  height: 58px;
+}
+.stub {
+  display: inline-block;
+  width: 75px;
+  height: 1em;
+  vertical-align: middle;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pending-content::before,
+  .pending-content::after,
+  .skeleton {
+    animation: none;
+  }
+}
+
+.form .strip button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.form .social {
+  flex: none;
+  width: 29px;
+  height: 29px;
+  border-radius: 10px;
+}
+.social.snapchat,
+.social.imdb {
+  background: #ffe500;
+  color: #151515;
+}
+.social.spotify,
+.social.whatsapp,
+.social.kick {
+  background: #14ad60;
+}
+.social.twitch,
+.social.discord {
+  background: #6558ed;
+}
+.social.pinterest,
+.social.quora,
+.social.reddit {
+  background: #cf2634;
+}
+.social.linkedin,
+.social.vk,
+.social.telegram {
+  background: #1585cc;
+}
+.form label > select,
+.inside main select {
+  appearance: none;
+  padding-inline: 15px 52px;
+  height: 52px;
+  border-radius: 15px;
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect width='32' height='32' rx='10' fill='%23ff7925' opacity='.15'/%3E%3Cpath d='m11 14 5 5 5-5' stroke='%23ef681d' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 32px;
+  background-position: right 10px center;
+}
+[dir="rtl"] .inside main select,
+[dir="rtl"] .form label > select {
+  background-position: left 10px center;
+}
+.inside main select:focus {
+  outline: 3px solid #ff792524;
+  border-color: var(--light);
+}
+/* Keep the native select behavior while styling its opened picker where supported. */
+select option {
+  background: var(--paper);
+  color: var(--ink);
+}
+@supports (appearance: base-select) {
+  select,
+  .form label > select,
+  .inside main select,
+  select::picker(select) {
+    appearance: base-select;
+  }
+  select::picker(select) {
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block;
+    position-try-order: normal;
+    max-height: min(360px, 50dvh);
+    margin-block: 6px;
+    padding: 6px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--edge);
+    border-radius: 16px;
+    background: var(--paper);
+    color: var(--ink);
+    max-width: calc(100vw - 24px);
+    box-shadow:
+      0 18px 45px #211c1930,
+      0 3px 12px #211c1914;
+  }
+  .inside main select::picker(select) {
+    width: anchor-size(width);
+  }
+  select option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin: 2px 0;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-weight: 650;
+    line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  select option:hover,
+  select option:focus-visible {
+    background: var(--soft);
+    color: var(--accent);
+  }
+  select option:checked {
+    background: var(--tint);
+    color: var(--accent);
+    font-weight: 800;
+  }
+  select option::checkmark {
+    margin-inline-start: auto;
+    color: var(--accent);
+  }
+  .inside main select::picker-icon,
+  .form label > select::picker-icon {
+    display: none;
+  }
+  .language select::picker(select) {
+    opacity: 1;
+  }
+}
+.limit-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+.limit-note button {
+  min-height: 32px;
+  padding: 4px 10px;
+  color: var(--accent);
+  margin: 4px;
+}
+.quote-box {
+  background: var(--tint);
+  display: grid;
+  gap: 10px;
+}
+.voices section {
+  flex-wrap: wrap;
+}
+.voice-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+}
+.voice-grid article {
+  position: relative;
+}
+.voice-grid small {
+  display: block;
+}
+.voice-grid blockquote {
+  margin: 18px 0 0;
+  line-height: 2;
+}
+.voice-grid .row > svg {
+  margin-inline-start: auto;
+  color: var(--accent);
+  opacity: 0.55;
+}
+.portrait {
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--tint);
+  color: var(--accent);
+}
+.portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--tint);
+}
+.voice-grid article:nth-child(3n + 2) .portrait img {
+  background: #cdece7;
+}
+.voice-grid article:nth-child(3n + 3) .portrait img {
+  background: #e7defa;
+}
+.voices details .voice-grid {
+  margin-top: 18px;
+}
+
+.inside main {
+  animation: none;
+}
+
+.form .platform-strip button {
+  padding-inline: 10px;
+  font-size: 13px;
+}
+.form .platform-strip {
+  scroll-snap-type: x proximity;
+}
+.platform-strip button {
+  scroll-snap-align: start;
+}
+.form input[name="quantity"] {
+  direction: ltr;
+}
+.quote-box + button:disabled {
+  background: var(--soft);
+  color: var(--muted);
+  box-shadow: none;
+  opacity: 1;
+}
