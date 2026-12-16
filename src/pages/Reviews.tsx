@@ -66,11 +66,7 @@ export function Reviews({ archive }: { archive: string[][] }) {
         </details>
       )}
 
-      <small>
-        <a href="https://unsplash.com/license">
-          {t("الصور التوضيحية: Unsplash", "Illustrative photos: Unsplash", "Photos d’illustration : Unsplash")}
-        </a>
-      </small>
+      
     </div>
   );
 }
