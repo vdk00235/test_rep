@@ -1,0 +1,12 @@
+{
+  "responses": {
+    "auth/me": 401,
+    "platforms/supported": 200,
+    "categories?provider_supported=true&page_size=100&page=1": 200,
+    "private-services": 200,
+    "services?provider_supported=true&page_size=25&page=1": 503,
+    "services/recent?limit=6": 200,
+    "services/fff672a1-b6b4-4e6e-a2ab-d526a0e0f297": 200
+  },
+  "errors": []
+}
