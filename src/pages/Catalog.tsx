@@ -289,6 +289,8 @@ export function Catalog({ user }: { user: any }) {
               <label>
                 {labels.services}
                 <select
+                  className="service-picker"
+                  aria-label={labels.services}
                   value={s?.id || selected || ""}
                   disabled={!list.length && !alternatives.length && !s}
                   onChange={(e) => choose(e.target.value)}
@@ -308,10 +310,15 @@ export function Catalog({ user }: { user: any }) {
                     )}
                   {list.map((x) => (
                     <option value={x.id} key={x.id}>
-                      {x.name} · {money(x.customer_rate, x.currency)}
+                      {x.name}
                     </option>
                   ))}
                 </select>
+                {s && (
+                  <small className="service-picker-rate">
+                    {money(s.customer_rate, s.currency)} / {s.rate_basis}
+                  </small>
+                )}
               </label>
             )}
             {owned.error && !manual && <State q={owned} />}

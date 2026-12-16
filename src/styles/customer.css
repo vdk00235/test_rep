@@ -91,6 +91,23 @@
   outline: 3px solid #ff792524;
   border-color: var(--light);
 }
+.inside main select.service-picker {
+  min-width: 0;
+  max-width: 100%;
+  padding-inline-end: 52px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(13px, 3.6vw, 16px);
+  line-height: 1.35;
+}
+.service-picker-rate {
+  display: block;
+  margin-top: -7px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+}
 /* Keep the native select behavior while styling its opened picker where supported. */
 select option {
   background: var(--paper);
