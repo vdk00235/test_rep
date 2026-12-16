@@ -1,0 +1,14 @@
+{
+  "api": {
+    "auth/me": 401,
+    "platforms/supported": 200,
+    "private-services": 200,
+    "services?provider_supported=true&page_size=25&page=1": 200,
+    "categories?provider_supported=true&page_size=100&page=1": 200,
+    "categories?provider_supported=true&page_size=100&page=2": 200,
+    "categories?provider_supported=true&page_size=100&page=3": 200,
+    "services?provider_supported=true&platform_id=54002026-2d7a-494e-864b-f4e7b6483268&page_size=25&page=1": 200,
+    "categories?provider_supported=true&platform_id=54002026-2d7a-494e-864b-f4e7b6483268&page_size=100&page=1": 200
+  },
+  "errors": []
+}

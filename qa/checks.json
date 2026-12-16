@@ -1,0 +1,243 @@
+[
+  {
+    "name": "login",
+    "width": 1366,
+    "overflow": 0,
+    "body": "RSHQ\nDIGITAL SERVICES\nتسجيل الدخول\nالخدمات\nالمدونة\nAPI\nالأسئلة ال",
+    "path": "/",
+    "errors": [],
+    "requests": {
+      "auth/me": 401
+    }
+  },
+  {
+    "name": "phone",
+    "width": 360,
+    "overflow": 0,
+    "body": "RSHQ\nالعربية\nEnglish\nFrançais\nکوردی\nكل منصاتك\nفي مكان واحد\nاستكشف",
+    "path": "/",
+    "errors": [],
+    "requests": {
+      "auth/me": 401
+    }
+  },
+  {
+    "name": "tablet",
+    "width": 768,
+    "overflow": 0,
+    "body": "RSHQ\nDIGITAL SERVICES\nالعربية\nEnglish\nFrançais\nکوردی\nRSHQ · Servi",
+    "path": "/signup",
+    "errors": [],
+    "requests": {
+      "auth/me": 401
+    }
+  },
+  {
+    "name": "order",
+    "width": 1366,
+    "overflow": 0,
+    "body": "RSHQ\nDIGITAL SERVICES\nRSHQ\nطريقك إلى الشهرة\nروابط رئيسية\nطلب جديد",
+    "path": "/dashboard",
+    "errors": [],
+    "requests": {
+      "wallets": 401,
+      "public/metrics": 200,
+      "notifications/unread-count": 401,
+      "categories?provider_supported=true&page_size=100&page=1": 200
+    }
+  },
+  {
+    "name": "order-dark",
+    "width": 1366,
+    "overflow": 0,
+    "body": "RSHQ\nDIGITAL SERVICES\nRSHQ\nطريقك إلى الشهرة\nروابط رئيسية\nطلب جديد",
+    "path": "/dashboard",
+    "errors": [],
+    "requests": {
+      "wallets": 401,
+      "public/metrics": 200,
+      "notifications/unread-count": 401,
+      "platforms/supported": 200,
+      "private-services": 200,
+      "categories?provider_supported=true&page_size=100&page=1": 200,
+      "services?provider_supported=true&page_size=25&page=1": 503
+    }
+  },
+  {
+    "name": "order-mobile",
+    "width": 320,
+    "overflow": 0,
+    "body": "RSHQ\nالعربية\nEnglish\nFrançais\nکوردی\nأهلاً،\nشهرتك تبدأ من هنا\n◉   ",
+    "path": "/dashboard",
+    "errors": [],
+    "requests": {
+      "wallets": 401,
+      "public/metrics": 200,
+      "notifications/unread-count": 401,
+      "platforms/supported": 200,
+      "services?provider_supported=true&page_size=25&page=1": 503,
+      "categories?provider_supported=true&page_size=100&page=1": 200,
+      "private-services": 200,
+      "services/recent?limit=6": 200
+    }
+  },
+  {
+    "name": "drawer",
+    "width": 390,
+    "overflow": 0,
+    "body": "RSHQ\nالعربية\nEnglish\nFrançais\nکوردی\nأهلاً،\nشهرتك تبدأ من هنا\n◉   ",
+    "path": "/dashboard",
+    "errors": [],
+    "requests": {
+      "wallets": 401,
+      "public/metrics": 200,
+      "notifications/unread-count": 401,
+      "platforms/supported": 200,
+      "private-services": 200,
+      "services?provider_supported=true&page_size=25&page=1": 503,
+      "categories?provider_supported=true&page_size=100&page=1": 200,
+      "services/recent?limit=6": 200
+    }
+  },
+  {
+    "name": "services",
+    "width": 768,
+    "overflow": 0,
+    "body": "RSHQ\nDIGITAL SERVICES\nالعربية\nEnglish\nFrançais\nکوردی\nServices\nPla",
+    "path": "/services",
+    "errors": [],
+    "requests": {
+      "auth/me": 401,
+      "platforms/supported": 200,
+      "private-services": 200,
+      "categories?provider_supported=true&page_size=100&page=1": 200,
+      "services?provider_supported=true&page_size=25&page=1": 503,
+      "services/recent?limit=6": 200
+    }
+  },
+  {
+    "name": "auth-guard",
+    "width": 390,
+    "overflow": 0,
+    "body": "RSHQ\nالعربية\nEnglish\nFrançais\nکوردی\nكل منصاتك\nفي مكان واحد\nاستكشف",
+    "path": "/login",
+    "errors": [],
+    "requests": {
+      "auth/me": 401
+    }
+  },
+  {
+    "name": "blog",
+    "width": 1024,
+    "overflow": 0,
+    "body": "RSHQ\nDIGITAL SERVICES\nتسجيل الدخول\nالخدمات\nالمدونة\nAPI\nالأسئلة ال",
+    "path": "/blog",
+    "errors": [],
+    "requests": {
+      "auth/me": 401
+    }
+  },
+  {
+    "name": "api",
+    "width": 390,
+    "overflow": 0,
+    "body": "RSHQ\nالعربية\nEnglish\nFrançais\nکوردی\nAPI\nواجهة RSHQ API V2\nواجهة J",
+    "path": "/api",
+    "errors": [],
+    "requests": {
+      "auth/me": 401
+    }
+  },
+  {
+    "name": "faq",
+    "width": 320,
+    "overflow": 0,
+    "body": "RSHQ\nالعربية\nEnglish\nFrançais\nکوردی\nالأسئلة الشائعة\nالأسئلة الشائ",
+    "path": "/faq",
+    "errors": [],
+    "requests": {
+      "auth/me": 401
+    }
+  },
+  {
+    "name": "recover",
+    "width": 390,
+    "overflow": 0,
+    "body": "RSHQ\nالعربية\nEnglish\nFrançais\nکوردی\nToutes vos plateformes\nau mêm",
+    "path": "/resetpassword",
+    "errors": [],
+    "requests": {
+      "auth/me": 401
+    }
+  },
+  {
+    "name": "verify",
+    "width": 360,
+    "overflow": 0,
+    "body": "RSHQ\nالعربية\nEnglish\nFrançais\nکوردی\nكل منصاتك\nفي مكان واحد\nاستكشف",
+    "path": "/verify-email",
+    "errors": [],
+    "requests": {
+      "auth/verification/status": 401,
+      "auth/me": 401
+    }
+  },
+  {
+    "name": "article",
+    "width": 390,
+    "overflow": 0,
+    "body": "RSHQ\nالعربية\nEnglish\nFrançais\nکوردی\nالمدونة\nالمدونة\nزيادة متابعين",
+    "path": "/blog/bestwebsitefollowiraq",
+    "errors": [],
+    "requests": {
+      "auth/me": 401
+    }
+  },
+  {
+    "name": "terms",
+    "width": 768,
+    "overflow": 0,
+    "body": "RSHQ\nDIGITAL SERVICES\nالعربية\nEnglish\nFrançais\nکوردی\nشروط الاستخد",
+    "path": "/termsofuse",
+    "errors": [],
+    "requests": {
+      "auth/me": 401
+    }
+  },
+  {
+    "name": "mobile-fr",
+    "width": 390,
+    "overflow": 0,
+    "body": "RSHQ\nالعربية\nEnglish\nFrançais\nکوردی\nBonjour،\nVotre croissance com",
+    "path": "/dashboard",
+    "errors": [],
+    "requests": {
+      "wallets": 401,
+      "public/metrics": 200,
+      "notifications/unread-count": 401,
+      "platforms/supported": 200,
+      "private-services": 200,
+      "categories?provider_supported=true&page_size=100&page=1": 200,
+      "services?provider_supported=true&page_size=25&page=1": 503,
+      "services/recent?limit=6": 200
+    }
+  },
+  {
+    "name": "tablet-order",
+    "width": 768,
+    "overflow": 0,
+    "body": "RSHQ\nDIGITAL SERVICES\n—\nالعربية\nEnglish\nFrançais\nکوردی\nأهلاً،\nشهر",
+    "path": "/dashboard",
+    "errors": [],
+    "requests": {
+      "wallets": 401,
+      "public/metrics": 200,
+      "notifications/unread-count": 401,
+      "platforms/supported": 200,
+      "services?provider_supported=true&page_size=25&page=1": 503,
+      "private-services": 200,
+      "categories?provider_supported=true&page_size=100&page=1": 200,
+      "services/recent?limit=6": 200
+    }
+  }
+]
