@@ -20,7 +20,6 @@ export function Reviews({ archive }: { archive: string[][] }) {
 
       <div>
         <h3>{t("آراء من أرشيف رشق", "Reviews from the RSHQ archive", "Avis des archives RSHQ")}</h3>
-        <small>{t("النصوص من الأرشيف، والصور توضيحية وليست صور أصحاب الآراء.", "Original archived text. Photos illustrate the section and do not show the reviewers.", "Textes archivés. Les photos sont illustratives et ne représentent pas les auteurs.")}</small>
       </div>
 
       <div className="voice-grid" dir="rtl">
