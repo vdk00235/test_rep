@@ -1,4 +1,5 @@
-import {Reviews} from "./Reviews";
+import { Reviews } from "./Reviews";
+import { archivedReviews } from "../data/reviews";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { t, lang, labels, route, slug, search, empty } from "../i18n";
@@ -47,25 +48,22 @@ export function HomeContent() {
   return d ? (
     <div className="stack homecontent">
       {lang === "ar" && <><section className="home-platforms">
-        <div className="section-heading"><span>01 / PLATFORMS</span><h2>كل منصاتك <em>في مكان واحد</em></h2><p>اختر منصتك واكتشف الخدمات المناسبة لحسابك</p></div><PlatformShowcase/>
+        <div className="section-heading"><span>01 / PLATFORMS</span><h2>كل منصاتك <em>في مكان واحد</em></h2><p>اختر منصتك واكتشف الخدمات المناسبة لحسابك</p></div><PlatformShowcase />
       </section><section className="home-value">
-        <div className="section-heading"><span>02 / THE RSHQ EXPERIENCE</span><h2>نمو أوضح، <em>خطوات أقل</em></h2></div>
-        <div className="value-grid">{[
-          {icon:"✳",title:"تنفيذ آلي",body:"تابع حالة طلبك من مكان واحد، مع تفاصيل واضحة لكل خدمة."},
-          {icon:"◈",title:"تحكم كامل",body:"راجع السعر والحدود قبل تأكيد أي طلب."},
-          {icon:"↗",title:"رصيد وطلبات",body:"أدر رصيدك وطلباتك من لوحة واحدة سهلة الوصول."}
-        ].map((x,i)=><article className={"value-item value-"+i} key={x.title}><span>{x.icon}</span><div><h3>{x.title}</h3><p>{x.body}</p></div></article>)}</div>
-      </section><section className="home-steps">
-        <div className="section-heading"><span>03 / GET STARTED</span><h2>من البداية إلى طلبك</h2></div>
-        <div className="steps-rail">{["أنشئ حسابك","اختر المنصة والخدمة","راجع السعر وأرسل طلبك"].map((x,i)=><article key={x}><b>0{i+1}</b><span>{["◉","◎","↗"][i]}</span><h3>{x}</h3></article>)}</div>
-      </section><section className="home-reviews">
-        <div className="section-heading"><span>04 / COMMUNITY NOTES</span><h2>تجارب استخدام <em>من المجتمع</em></h2><small>شخصيات ونصوص تمثيلية لتوضيح شكل قسم التقييمات</small></div>
-        <div className="review-grid">{[
-          {name:"سارة الكعبي",role:"صانعة محتوى · بغداد",quote:"أتابع طلباتي وأعرف تفاصيل الخدمة قبل أن أبدأ. الواجهة صارت أوضح وأسهل.",photo:"https://assets.wam.ae/resource/8y907p1y1k70cv7pn.jpg",verified:false},
-          {name:"عمر الحربي",role:"مسوّق رقمي · الرياض",quote:"أفضّل أن تكون معلومات السعر والكمية أمامي قبل إرسال الطلب. هذا يختصر وقت المراجعة.",photo:"https://images.unsplash.com/photo-1624411024074-18a756682b50?auto=format&fit=crop&w=320&q=80",verified:false},
-          {name:"نور الهاشمي",role:"متجر إلكتروني · البصرة",quote:"الوصول إلى الطلبات والرصيد من لوحة واحدة يجعل متابعة يومي أسهل.",photo:"https://rqg.ae/uploads/profiles/1757529137_IMG_5934.jpeg",verified:false}
-        ].map((x,i)=><article className={"review-card review-"+i} key={x.name}><div className="review-top"><img src={x.photo} alt="" loading="lazy"/><div><b>{x.name}</b><small>{x.role}</small></div><span className="review-stars" aria-label="خمسة نجوم">★★★★★</span></div><blockquote>“{x.quote}”</blockquote><small className="review-note">شخصية ونص تمثيليان · لا يمثلان تقييماً موثقاً</small></article>)}</div>
-      </section></>}
+          <div className="section-heading"><span>02 / THE RSHQ EXPERIENCE</span><h2>نمو أوضح، <em>خطوات أقل</em></h2></div>
+          <div className="value-grid">{[
+            { icon: "✳", title: "تنفيذ آلي", body: "تابع حالة طلبك من مكان واحد، مع تفاصيل واضحة لكل خدمة." },
+            { icon: "◈", title: "تحكم كامل", body: "راجع السعر والحدود قبل تأكيد أي طلب." },
+            { icon: "↗", title: "رصيد وطلبات", body: "أدر رصيدك وطلباتك من لوحة واحدة سهلة الوصول." }
+          ].map((x, i) => <article className={"value-item value-" + i} key={x.title}><span>{x.icon}</span><div><h3>{x.title}</h3><p>{x.body}</p></div></article>)}</div>
+        </section><section className="home-steps">
+          <div className="section-heading"><span>03 / GET STARTED</span><h2>من البداية إلى طلبك</h2></div>
+          <div className="steps-rail">{["أنشئ حسابك", "اختر المنصة والخدمة", "راجع السعر وأرسل طلبك"].map((x, i) => <article key={x}><b>0{i + 1}</b><span>{["◉", "◎", "↗"][i]}</span><h3>{x}</h3></article>)}</div>
+        </section><section className="home-reviews">
+          <div className="section-heading"><span>04 / COMMUNITY NOTES</span><h2>آراء عملائنا <em>من الأرشيف</em></h2><small>الصور توضيحية وليست صور أصحاب الآراء.</small></div>
+          <div className="review-grid">{archivedReviews(d["client-reviews"]).slice(0, 3).map((x, i) => <article className={"review-card review-" + i} key={x.name}><img className="review-cover" src={x.image} alt="" loading="lazy" /><div className="review-top"><div><b>{x.name}</b><small>من أرشيف آراء العملاء</small></div></div><blockquote>“{x.quote}”</blockquote></article>)}</div>
+          <a href="/client-reviews">عرض كل الآراء</a>
+        </section></>}
       <FAQ d={d} />
     </div>
   ) : (
@@ -102,14 +100,14 @@ function Docs({ user }: { user: any }) {
               <p>
                 {
                   d[
-                    [
-                      "serviceList",
-                      "fields",
-                      "balance",
-                      "create",
-                      "orderList",
-                      "orderDetail",
-                    ][i]
+                  [
+                    "serviceList",
+                    "fields",
+                    "balance",
+                    "create",
+                    "orderList",
+                    "orderDetail",
+                  ][i]
                   ]
                 }
               </p>
@@ -144,7 +142,7 @@ export function Reading({ user }: { user: any }) {
     [term, set] = useState("");
   if (route === "api") return <Docs user={user} />;
   if (!d) return <State q={q} />;
-  if (route === "client-reviews") return <Reviews archive={d[route]}/>;
+  if (route === "client-reviews") return <Reviews archive={d[route]} />;
   if (route === "example")
     return (
       <div dir="ltr" className="reading stack">

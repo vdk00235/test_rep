@@ -405,3 +405,4 @@ i {
 @media(prefers-reduced-motion:reduce){.platform-tile,.platform-icon,.platform-tile:after{transition:none}.solar-system *,.solar-system:before{animation:none!important}.solar-core{transform:none}}
 
 
+.review-cover{display:block;width:100%;height:112px;object-fit:cover;border-radius:12px;margin-bottom:15px}
