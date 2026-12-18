@@ -481,7 +481,7 @@ export function Shell({
                     )}
                     {
                       [
-                        t("القائمة", "Menu", "Menu"),
+                        t("الملف", "Profile", "Profil"),
                         labels.dashboard,
                         t("شحن", "Top up", "Solde"),
                         t("طلباتي", "Orders", "Commandes"),
