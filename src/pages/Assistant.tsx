@@ -612,13 +612,7 @@ export function Assistant({ user }: { user: { username: string } }) {
             <ArrowUp />
           </button>
         </div>
-        <small>
-          {t(
-            "تُحفظ المحادثة في حسابك وتُرسل للمزوّد. لا تشارك كلمات المرور.",
-            "Chat is saved and sent to the provider. Never share passwords.",
-            "Conversation enregistrée et transmise au fournisseur. Aucun mot de passe.",
-          )}
-        </small>
+        
       </form>
     </section>
   );
