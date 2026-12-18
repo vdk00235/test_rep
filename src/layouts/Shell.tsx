@@ -59,7 +59,7 @@ const groups = [
   ],
   [
     ["child-panel", Store],
-    ["affiliates", Users],
+    /*["affiliates", Users],*/
     ["support", Headphones],
     ["account-level", Crown],
   ],
@@ -76,7 +76,7 @@ const groups = [
     ["cards", CreditCard],
   ],
   [
-    ["withdraw", ArrowUpRight],
+    /*["withdraw", ArrowUpRight],*/
     ["account", Settings],
     ["transactions", ArrowLeftRight],
   ],
