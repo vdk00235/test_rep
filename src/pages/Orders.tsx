@@ -1,3 +1,4 @@
+import { BadgeCheck, Headset, ScrollText, Clock3 } from "lucide-react";
 import { useState } from "react";
 import { api } from "../api/client";
 import { useAction, useData } from "../hooks/data";
@@ -11,6 +12,19 @@ import {
   Fields,
   CopyText,
 } from "../components/ui";
+const statuses: Record<string, string> = {
+  completed: t("مكتمل", "Completed", "Terminée", "تەواو بوو"),
+  processing: t("قيد التنفيذ", "Processing", "En cours", "لە جێبەجێکردندایە"),
+  pending: t("قيد الانتظار", "Pending", "En attente", "چاوەڕوان"),
+  in_progress: t("جارٍ التنفيذ", "In progress", "En cours"),
+  submitted: t("تم الإرسال", "Submitted", "Envoyée"),
+  partial: t("مكتمل جزئيًا", "Partial", "Partielle"),
+  failed: t("فشل التنفيذ", "Failed", "Échec"),
+  refunded: t("مسترد", "Refunded", "Remboursée"),
+  cancelled: t("ملغي", "Cancelled", "Annulée"),
+  canceled: t("ملغي", "Cancelled", "Annulée"),
+  needs_review: t("قيد المراجعة", "Under review", "En révision"),
+};
 export function Orders() {
   const priv = params.has("private"),
     id = slug || params.get("id"),
@@ -67,7 +81,7 @@ export function Orders() {
               </option>
               {Object.entries(summary.data?.statuses || {}).map(([k, v]) => (
                 <option key={k} value={k}>
-                  {k} · {String(v)}
+                  {statuses[k] || k} · {String(v)}
                 </option>
               ))}
             </select>
@@ -77,23 +91,51 @@ export function Orders() {
       <State q={q} />
       <Feedback a={a} />
       {(id && q.data ? [q.data] : q.data?.items || []).map((x: any) => (
-        <article key={x.id} className="card stack">
-          <div className="row spread">
-            <b>{x.service_name || x.service_id}</b>
-            <span className="tag">{x.status}</span>
+        <article key={x.id} className="card stack purchase">
+          <div className="purchase-id">
+            <CopyText value={x.id} short={!id && !priv} />
+            {x.status === "completed" ? (
+              <span className="order-seal">
+                <BadgeCheck />
+                {statuses.completed}
+              </span>
+            ) : (
+              <span className="order-state">
+                {statuses[x.status] || x.status.replaceAll("_", " ")}
+              </span>
+            )}
           </div>
+          <strong dir="auto">
+            {x.service_name || t("طلب خدمة", "Service order", "Commande")}
+          </strong>
           <small>
-            {date(x.created_at)} · × {x.quantity} ·{" "}
-            {money(x.customer_charge ?? x.amount_paid, x.currency)}
+            <Clock3 /> <bdi>{date(x.created_at)}</bdi>
           </small>
-          <CopyText value={x.id} />
-          {priv || id ? (
-            <Fields data={x.input_data || x.customer_input} />
-          ) : (
-            <a href={"/orders/" + x.id}>
-              {t("تفاصيل الطلب", "Order details", "Détails")}
+          <div className="order-values">
+            <div>
+              <small>{t("الكمية", "Quantity", "Quantité")}</small>
+              <bdi>{x.quantity}</bdi>
+            </div>
+            <div>
+              <small>{t("التكلفة", "Cost", "Coût")}</small>
+              <bdi dir="ltr">
+                {money(x.customer_charge ?? x.amount_paid, x.currency)}
+              </bdi>
+            </div>
+          </div>
+          {(priv || id) && <Fields data={x.input_data || x.customer_input} />}
+          <div className="purchase-links">
+            {!priv && !id && (
+              <a href={"/orders/" + x.id}>
+                <ScrollText />
+                {t("تفاصيل الطلب", "Order details", "Détails")}
+              </a>
+            )}
+            <a href={"/support?order=" + x.id}>
+              <Headset />
+              {labels.support}
             </a>
-          )}
+          </div>
           {!priv && x.status === "pending" && (
             <button
               disabled={a.busy}
@@ -106,7 +148,6 @@ export function Orders() {
               {t("إلغاء الطلب", "Cancel order", "Annuler")}
             </button>
           )}
-          <a href={"/support?order=" + x.id}>{labels.support}</a>
         </article>
       ))}
       <Pager page={page} set={set} total={q.data?.total} />

@@ -88,7 +88,7 @@ export async function api(
       method,
       body: multipart ? body : JSON.stringify(body),
       signal: AbortSignal.timeout(
-        path === "/auth/me" ? 10000 : preview && catalog ? 90000 : 45000,
+        path === "/customer-assistant" ? 130000 : path === "/auth/me" ? 10000 : preview && catalog ? 90000 : 45000,
       ),
     });
   const res = await (preview && catalog

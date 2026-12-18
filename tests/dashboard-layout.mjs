@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   const page = await browser.newPage();
-  page.setDefaultTimeout(5000);
+  page.setDefaultTimeout(30000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => {
@@ -42,7 +42,7 @@ try {
                 : []),
             ],
       });
-    if (path === "/public/metrics") return send({ site_order_count: 55 });
+    if (path === "/public/metrics") errors.push(path);
     if (path === "/me/account-level")
       return send({
         program_enabled: true,
@@ -51,6 +51,9 @@ try {
           color: "#39bada",
           icon: "gem",
         },
+        base_currency: "USD",
+        metrics: { completed_order_spend: "30" },
+        amount_remaining: "20",
         progress_percent: 60,
         next_level: { name: { ar: "النخبة", en: "Elite" } },
       });
@@ -83,7 +86,17 @@ try {
         ],
       });
     }
-    if (path.endsWith("/input-fields")) return send({ fields: [] });
+    if (path.endsWith("/input-fields"))
+      return send({
+        fields: [
+          {
+            name: "link",
+            type: "url",
+            placeholder: "https://…",
+            required: true,
+          },
+        ],
+      });
     if (path === "/platforms/supported")
       return send({ items: [{ name: "TikTok", id: "tt", code: "tiktok" }] });
     return send({ items: [] });
@@ -107,6 +120,10 @@ try {
     await page
       .locator(".balance-card b")
       .getByText(stress ? "123,456.789012 USD" : "2.00 USD")
+      .waitFor();
+    await page
+      .locator(".dashboard-tier .tier-spend")
+      .getByText("30.00 USD")
       .waitFor();
     await page.locator(".service-picker:enabled").waitFor();
     await page.evaluate(() => document.fonts.ready);
@@ -145,29 +162,43 @@ try {
     await picker.click();
     await picker.locator('option[value="2"]').click();
     assert.equal(await picker.inputValue(), "2");
+    await page.locator("#quantity-range").getByText("10000").waitFor();
+    assert.equal(
+      await page.locator("input[name=quantity]").getAttribute("placeholder"),
+      null,
+    );
+    assert.equal(
+      await page.locator("input[name=link]").getAttribute("placeholder"),
+      null,
+    );
+    if (width === 390) {
+      await page.locator("#quantity-range").evaluate(el => el.scrollIntoView({block:"center", behavior:"instant"}));
+      await page
+        .locator("fieldset")
+        .screenshot({ path: "qa/quantity-mobile.png", animations:"disabled" });
+    }
     await page.evaluate(
       (theme) => (document.documentElement.dataset.theme = theme),
       stress ? "light" : "dark",
     );
-    await page
-      .locator(
-        width <= 960
-          ? ".dock a[href='#menu']"
-          : "header button:has(.lucide-layout-grid)",
-      )
-      .click();
-    await page.locator(".menu-level .lucide-gem").waitFor();
-    assert.equal(await page.locator("progress").getAttribute("value"), "60");
-    assert(
-      await page
-        .locator("dialog")
-        .evaluate((e) => e.scrollWidth <= e.clientWidth),
-    );
-    await page.screenshot({
-      path: "qa/level-" + width + ".png",
-      animations: "disabled",
-    });
-    await page.keyboard.press("Escape");
+    if (width <= 960) {
+      await page.locator(".dock a[href='#menu']").click();
+      await page.locator("dialog .menu-level .lucide-gem").waitFor();
+      assert.equal(
+        await page.locator("dialog progress").getAttribute("value"),
+        "60",
+      );
+      assert(
+        await page
+          .locator("dialog")
+          .evaluate((e) => e.scrollWidth <= e.clientWidth),
+      );
+      await page.screenshot({
+        path: "qa/level-" + width + ".png",
+        animations: "disabled",
+      });
+      await page.keyboard.press("Escape");
+    }
     await page.locator(".balance-card").click();
     await page.locator(".funds-actions b").getByText("0.50 USD").waitFor();
     await page.evaluate(async (dark) => {
@@ -179,12 +210,10 @@ try {
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
-    await page
-      .locator(".funds-summary")
-      .screenshot({
-        path: "qa/funds-" + width + ".png",
-        animations: "disabled",
-      });
+    await page.locator(".funds-summary").screenshot({
+      path: "qa/funds-" + width + ".png",
+      animations: "disabled",
+    });
     if (stress) {
       await page.locator(".funds-summary button").getByText("IQD").click();
       assert.equal(

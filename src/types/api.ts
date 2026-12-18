@@ -1963,6 +1963,7 @@ export interface components {
              * Format: uuid
              */
             service_id: string;
+            service_name?: string | null;
             /** Quantity */
             quantity: number;
             /** Input Data */

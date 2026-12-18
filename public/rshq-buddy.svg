@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" fill="none">
+<defs>
+ <linearGradient id="peach" x2=".4" y2="1"><stop stop-color="#ffb442"/><stop offset=".55" stop-color="#ff7416"/><stop offset="1" stop-color="#e74503"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#49291e"/><stop offset="1" stop-color="#211b21"/></linearGradient>
+</defs>
+<path d="M55 29 50 15" stroke="#ef621b" stroke-width="6"/>
+<circle cx="49" cy="13" r="7" fill="#ff8618"/>
+<circle cx="47" cy="11" r="2" fill="#fffacb"/>
+<path d="M12 58Q12 24 54 22Q99 20 99 59Q100 92 58 93H48L29 103Q24 105 25 99L27 87Q12 79 12 58" fill="url(#peach)"/>
+<path d="M23 43Q30 30 51 29" stroke="#ffe2a8" stroke-width="4" stroke-linecap="round"/>
+<rect x="19" y="39" width="74" height="45" rx="22" fill="#ffba64"/>
+<rect x="21" y="40" width="70" height="41" rx="20" fill="url(#glass)"/>
+<g fill="#fff8eb"><rect x="36" y="52" width="8" height="13" rx="4"/><rect x="68" y="52" width="8" height="13" rx="4"/></g>
+<path d="M50 65Q56 73 62 65" stroke="#fff8eb" stroke-width="3" stroke-linecap="round"/>
+<path d="M32 68h7m34 0h7" stroke="#ff8b73" stroke-width="4" stroke-linecap="round"/>
+<path d="M92 6Q94 18 105 20Q94 22 92 34Q89 22 79 20Q90 17 92 6" fill="#ffae24"/>
+<path d="M16 17Q17 24 24 25Q17 26 16 33Q15 26 8 25Q15 24 16 17" fill="#ff7d20"/>
+</svg>

@@ -1,3 +1,4 @@
+import { money } from "./ui";
 import type { CSSProperties } from "react";
 import {
   Award,
@@ -59,16 +60,32 @@ type LevelResponse = {
     icon: keyof typeof icons;
     is_demo: boolean;
   } | null;
-  next_level: { name: Record<string, string> } | null;
+  base_currency: string;
+  metrics: { completed_order_spend: string } | null;
+  amount_remaining: string | null;
+  next_level: { metric: string; name: Record<string, string> } | null;
   status: string;
   progress_percent: number | null;
 };
 
-export function LevelCard() {
+export function LevelCard({ dashboard = false } = {}) {
   const { data, isPending } = useData<LevelResponse>("/me/account-level");
   if (isPending) return <span className="skeleton" />;
-  const level = data?.current_level;
-  if (!data?.program_enabled || !level || level.is_demo) return null;
+  if (!data?.program_enabled || data.current_level?.is_demo) return null;
+  const level =
+    data.current_level ??
+    (dashboard && data.next_level
+      ? {
+          icon: "award" as const,
+          color: "var(--accent)",
+          name: {
+            ar: "بلا مستوى",
+            en: "Unranked",
+            fr: "Sans niveau",
+          } as Record<string, string>,
+        }
+      : null);
+  if (!level) return null;
   const Icon = icons[level.icon] || Award;
   const next = data.next_level?.name;
   const progress =
@@ -80,12 +97,15 @@ export function LevelCard() {
   return (
     <a
       href="/account-level"
-      className="menu-level"
+      className={dashboard ? "menu-level dashboard-tier" : "menu-level"}
       style={{ "--tier": level.color } as CSSProperties}
     >
       <span className="tier-line">
         <strong>
           <Icon />
+          {dashboard && data.current_level && (
+            <span>{t("مستواك", "Level", "Niveau")}</span>
+          )}
           {level.name[lang] || level.name.ar || level.name.en}
         </strong>
         <small>
@@ -106,6 +126,16 @@ export function LevelCard() {
           )}
         </small>
       </span>
+      {dashboard &&
+        data.metrics &&
+        data.status !== "incomplete_exchange_rates" && (
+          <span className="tier-spend">
+            <small>{t("إجمالي الإنفاق", "Total spent", "Total dépensé")}</small>
+            <bdi dir="ltr">
+              {money(data.metrics.completed_order_spend, data.base_currency)}
+            </bdi>
+          </span>
+        )}
       {progress != null && (
         <span className="tier-progress">
           <progress
@@ -116,6 +146,27 @@ export function LevelCard() {
           <b dir="ltr">{progress}%</b>
         </span>
       )}
+      {dashboard &&
+        data.next_level &&
+        progress != null &&
+        data.amount_remaining != null && (
+          <small>
+            {data.next_level.metric === "completed_order_count"
+              ? t("طلبات متبقية", "Orders remaining", "Commandes restantes")
+              : data.next_level.metric === "accepted_deposits"
+                ? t("المتبقي للإيداع", "Deposits remaining", "Dépôts restants")
+                : t(
+                    "المتبقي للإنفاق",
+                    "Spend remaining",
+                    "Dépenses restantes",
+                  )}{" "}
+            <bdi dir="ltr">
+              {data.next_level.metric === "completed_order_count"
+                ? Number(data.amount_remaining)
+                : money(data.amount_remaining, data.base_currency)}
+            </bdi>
+          </small>
+        )}
     </a>
   );
 }

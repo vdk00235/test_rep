@@ -9,6 +9,7 @@ import { Catalog } from "./pages/Catalog";
 import { Orders, Bulk } from "./pages/Orders";
 import { Finance, Affiliate } from "./pages/Finance";
 import { Account, Levels } from "./pages/Account";
+import { Assistant } from "./pages/Assistant";
 import { Activity } from "./pages/Activity";
 import { Reading } from "./pages/Reading";
 import { api, ApiError, base } from "./api/client";
@@ -44,6 +45,7 @@ const restricted = [
   "transactions",
   "notifications",
   "support",
+  "assistant",
   "affiliates",
   "withdraw",
   "logout",
@@ -91,7 +93,7 @@ export function App() {
   return (
     <CheckingSession.Provider value={customer && !user}>
       <Shell user={user} customer={customer}>
-        {!auth && route !== "dashboard" && (
+        {!auth && route !== "assistant" && route !== "dashboard" && (
           <Title>{labels[route] || "RSHQ"}</Title>
         )}
         {route === "login" && q.error && !expired && (
@@ -120,6 +122,8 @@ export function App() {
           ) : (
             <Catalog user={user} />
           )
+        ) : route === "assistant" ? (
+          <Assistant user={user} />
         ) : route === "orders" ? (
           <Orders />
         ) : route === "massorder" ? (

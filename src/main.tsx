@@ -6,6 +6,7 @@ import "./styles/base.css";
 import "./styles/layout.css";
 import "./styles/visual.css";
 import "./styles/customer.css";
+import "./styles/orders.css";
 document.documentElement.dataset.theme =
   localStorage.getItem("theme") ||
   (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");

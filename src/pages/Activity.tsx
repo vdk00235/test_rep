@@ -3,6 +3,54 @@ import { useData, useAction } from "../hooks/data";
 import { t, route, params, labels, search } from "../i18n";
 import { api } from "../api/client";
 import { State, Feedback, date, Pager } from "../components/ui";
+import { ArrowUpRight } from "lucide-react";
+type Channel = {
+  id: string;
+  url: string;
+  icon: { title: string; path: string; hex: string };
+};
+function SupportLinks() {
+  const q = useData<Channel[]>("/support/channels");
+  if (!q.data?.length) return q.error || q.isPending ? <State q={q} /> : null;
+  return (
+    <section className="card stack">
+      <strong>
+        {t(
+          "تواصل معنا",
+          "Contact us",
+          "Nous contacter",
+          "پەیوەندیمان پێوە بکە",
+        )}
+      </strong>
+      <div className="help-links">
+        {q.data.map(({ id, icon, url }) => {
+          const [r, g, b] = icon.hex.match(/../g)!.map((v) => parseInt(v, 16));
+          return (
+            <a key={id} href={url} target="_blank" rel="noopener noreferrer">
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                style={{ background: "#" + icon.hex }}
+              >
+                <path
+                  fill={
+                    0.299 * r + 0.587 * g + 0.114 * b > 175 ? "black" : "white"
+                  }
+                  d={icon.path}
+                />
+              </svg>
+              <span>
+                <bdi>{icon.title}</bdi>
+                <small dir="ltr">{new URL(url).host}</small>
+              </span>
+              <ArrowUpRight />
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 export function Activity() {
   const support = route === "support",
     notes = route === "notifications",
@@ -20,6 +68,7 @@ export function Activity() {
     ticket = useData(id ? "/support/tickets/" + id : "");
   return (
     <div className="stack">
+      {support && <SupportLinks />}
       {support && (
         <form
           className="card stack"

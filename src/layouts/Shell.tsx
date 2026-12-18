@@ -1,3 +1,10 @@
+import {
+  PiSquaresFourDuotone,
+  PiShoppingBagOpenDuotone,
+  PiWalletDuotone,
+  PiClipboardTextDuotone,
+  PiRobotDuotone,
+} from "react-icons/pi";
 import { useState, useRef, type ReactNode } from "react";
 import {
   ShoppingCart,
@@ -41,39 +48,42 @@ import { useData, useAction } from "../hooks/data";
 import { api } from "../api/client";
 import { copyright, route, t, labels, lang, langs, search } from "../i18n";
 import { Feedback, money } from "../components/ui";
-const keys = Object.keys(labels),
-  icons = [
-    ShoppingCart,
-    Receipt,
-    WalletCards,
-    Layers,
-    Store,
-    Users,
-    Headphones,
-    Crown,
-    MessagesSquare,
-    Code,
-    History,
-    Files,
-    Gift,
-    Smartphone,
-    Info,
-    ShieldCheck,
-    BookOpen,
-    Bell,
-    Dices,
-    CreditCard,
-    ArrowUpRight,
-    Settings,
-    ArrowLeftRight,
-  ];
 const groups = [
-  [0, 1, 2, 3],
-  [4, 5, 6, 7, 8],
-  [9, 10, 11, 12, 13],
-  [14, 15, 16, 17, 18, 19],
-  [20, 21, 22],
-];
+  [
+    ["dashboard", ShoppingCart],
+    ["orders", Receipt],
+    ["addfunds", WalletCards],
+    ["services", Layers],
+    ["assistant", PiRobotDuotone],
+  ],
+  [
+    ["child-panel", Store],
+    ["affiliates", Users],
+    ["support", Headphones],
+    ["account-level", Crown],
+    ["client-reviews", MessagesSquare],
+  ],
+  [
+    ["api", Code],
+    ["updates", History],
+    ["massorder", Files],
+    ["gift", Gift],
+    ["ios", Smartphone],
+  ],
+  [
+    ["aboutus", Info],
+    ["termsofuse", ShieldCheck],
+    ["blog", BookOpen],
+    ["notifications", Bell],
+    ["profit", Dices],
+    ["cards", CreditCard],
+  ],
+  [
+    ["withdraw", ArrowUpRight],
+    ["account", Settings],
+    ["transactions", ArrowLeftRight],
+  ],
+] as const;
 const publicLinks = ["login", "services", "blog", "api", "faq", "termsofuse"];
 export function Shell({
   user,
@@ -192,9 +202,7 @@ export function Shell({
                   ][i]
                 }
               </strong>
-              {g.map((j) => {
-                const Icon = icons[j],
-                  k = keys[j];
+              {g.map(([k, Icon]) => {
                 return (
                   (!mobile ||
                     labels[k].toLowerCase().includes(term.toLowerCase())) && (
@@ -431,19 +439,21 @@ export function Shell({
         <main>{children}</main>
         {route === "login" && (
           <footer className="row center">
-            <small>© {new Date().getFullYear()} · {copyright}</small>
+            <small>
+              © {new Date().getFullYear()} · {copyright}
+            </small>
           </footer>
         )}
         {customer && (
           <nav className="dock mobile">
-            {["menu", "dashboard", "addfunds", "orders", "support"].map(
+            {["menu", "dashboard", "addfunds", "orders", "assistant"].map(
               (k, i) => {
                 const Icon = [
-                  LayoutGrid,
-                  ShoppingCart,
-                  Plus,
-                  Receipt,
-                  Headphones,
+                  PiSquaresFourDuotone,
+                  PiShoppingBagOpenDuotone,
+                  PiWalletDuotone,
+                  PiClipboardTextDuotone,
+                  PiRobotDuotone,
                 ][i];
                 return (
                   <a
@@ -456,15 +466,25 @@ export function Shell({
                       }
                     }}
                     className={route === k ? "selected" : ""}
+                    aria-current={route === k ? "page" : undefined}
                   >
-                    <Icon />
+                    {i === 4 ? (
+                      <img
+                        width="27"
+                        height="27"
+                        alt=""
+                        src="/rshq-buddy.svg"
+                      />
+                    ) : (
+                      <Icon aria-hidden />
+                    )}
                     {
                       [
                         t("القائمة", "Menu", "Menu"),
                         labels.dashboard,
                         t("شحن", "Top up", "Solde"),
                         t("طلباتي", "Orders", "Commandes"),
-                        t("الدعم", "Help", "Aide"),
+                        t("المساعد", "Assistant", "Assistant", "یاریدەدەر"),
                       ][i]
                     }
                   </a>

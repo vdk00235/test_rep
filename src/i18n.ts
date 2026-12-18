@@ -67,6 +67,7 @@ export const labels: Record<string, string> = {
   account: t("إعدادات الحساب", "Account", "Mon compte", "هەژمار"),
   transactions: t("حركات الرصيد", "Transactions", "Transactions"),
   faq: t("الأسئلة الشائعة", "FAQ", "FAQ"),
+  assistant: t("مساعد رشق","RSHQ assistant","Assistant RSHQ","یاریدەدەری RSHQ"),
   login: t("تسجيل الدخول", "Sign in", "Connexion", "چوونەژوورەوە"),
   signup: t("إنشاء حساب", "Sign up", "Inscription", "دروستکردنی هەژمار"),
   resetpassword: t(

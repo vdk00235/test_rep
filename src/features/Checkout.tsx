@@ -11,7 +11,17 @@ import {
   matches,
   type Field,
 } from "./order";
-export function Checkout({ s, user }: { s: any; user: any }) {
+export function Checkout({
+  s,
+  user,
+  initial,
+  onPlaced,
+}: {
+  s: any;
+  user: any;
+  initial?: { quantity?: number; link?: string };
+  onPlaced?: (id: string) => void;
+}) {
   const owned = s.service_type === "owned_manual",
     q = useData(owned || !user ? "" : "/services/" + s.id + "/input-fields"),
     a = useAction();
@@ -22,7 +32,9 @@ export function Checkout({ s, user }: { s: any; user: any }) {
   const available = wallets.data?.wallets?.find(
     (w: any) => w.currency === s.currency,
   )?.available_balance;
-  const [quantity, changeQuantity] = useState("");
+  const [quantity, changeQuantity] = useState(
+    initial?.quantity ? String(initial.quantity) : "",
+  );
   const count = Number(quantity);
   const basis = BigInt(s.rate_basis || 1000);
   const valid =
@@ -79,6 +91,7 @@ export function Checkout({ s, user }: { s: any; user: any }) {
       key.current,
     );
     finish(result);
+    onPlaced?.(result.id);
   }
   return (
     <div className="stack">
@@ -88,9 +101,11 @@ export function Checkout({ s, user }: { s: any; user: any }) {
           <strong dir="ltr">
             {money(s.customer_rate, s.currency)} / {s.rate_basis || 1000}
           </strong>
-          <span dir="ltr">
-            {s.min_quantity} – {s.max_quantity}
-          </span>
+          {!user && (
+            <span dir="ltr">
+              {s.min_quantity} – {s.max_quantity}
+            </span>
+          )}
         </div>
         <p dir="auto">{s.description}</p>
         {s.instructions}
@@ -114,6 +129,14 @@ export function Checkout({ s, user }: { s: any; user: any }) {
         </a>
       ) : receipt ? (
         <div className="spec">
+          {initial && (
+            <b>
+              {t("تم تسجيل طلبك", "Order placed", "Commande enregistrée")} ·{" "}
+              {receipt.status === "pending"
+                ? t("قيد الانتظار", "Pending", "En attente")
+                : receipt.status}
+            </b>
+          )}
           <CopyText value={receipt.id} />
           <a href={owned ? "/orders?private=1" : "/orders/" + receipt.id}>
             {labels.orders}
@@ -143,8 +166,14 @@ export function Checkout({ s, user }: { s: any; user: any }) {
                     min={s.min_quantity}
                     max={s.max_quantity}
                     required
-                    placeholder={s.min_quantity + " – " + s.max_quantity}
+                    aria-describedby="quantity-range"
                   />
+                  <small id="quantity-range">
+                    {t("الحد الأدنى", "Minimum", "Minimum")}{" "}
+                    <bdi>{s.min_quantity}</bdi> ·{" "}
+                    {t("الحد الأقصى", "Maximum", "Maximum")}{" "}
+                    <bdi>{s.max_quantity}</bdi>
+                  </small>
                 </label>
                 {fields
                   .filter((x) => x.name !== "quantity")
@@ -155,8 +184,9 @@ export function Checkout({ s, user }: { s: any; user: any }) {
                       minLength: x.min_length ?? undefined,
                       maxLength: x.max_length ?? undefined,
                       placeholder:
-                        x.placeholder ||
-                        (x.name === "link" ? "https://…" : undefined),
+                        x.name === "link" || x.type === "url"
+                          ? undefined
+                          : x.placeholder || undefined,
                     };
                     return (
                       <label key={x.name}>
@@ -176,6 +206,9 @@ export function Checkout({ s, user }: { s: any; user: any }) {
                         ) : (
                           <input
                             {...props}
+                            defaultValue={
+                              x.name === "link" ? initial?.link : undefined
+                            }
                             dir={x.name === "link" ? "ltr" : "auto"}
                             type={
                               x.type === "integer"

@@ -1,4 +1,4 @@
-import { ArrowUpRight, PackageCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { CSSProperties } from "react";
 import {
   FaXTwitter,
@@ -147,37 +147,6 @@ export function PlatformShowcase() {
         );
       })}
     </div>
-  );
-}
-export function Metric() {
-  const q = useData("/public/metrics");
-  return (
-    <section className="card metric">
-      <span className="tile">
-        <PackageCheck />
-      </span>
-      <div>
-        <small>
-          <i />
-          {t("طلبات منفّذة في الموقع", "Site orders", "Commandes du site")}
-        </small>
-        <h2>
-          {q.isPending ? (
-            <span className="skeleton stub" />
-          ) : (
-            (q.data?.site_order_count?.toLocaleString("en-US") ?? "—")
-          )}
-        </h2>
-      </div>
-      <svg viewBox="0 0 200 28">
-        <path
-          d="M0 14H83L90 6 96 25 103 2 110 20 116 14H200"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        />
-      </svg>
-    </section>
   );
 }
 export function Promo() {

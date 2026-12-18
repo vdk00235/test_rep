@@ -55,12 +55,14 @@ export function Feedback({ a }: { a: any }) {
     </>
   );
 }
-export function CopyText({ value }: { value: string }) {
+export function CopyText({ value, short }: { value: string; short?: boolean }) {
   const [ok, set] = useState(false);
   return (
     <button
       type="button"
       dir="ltr"
+      title={short ? value : undefined}
+      aria-label={short ? t("نسخ رقم الطلب", "Copy order ID", "Copier le numéro") + " " + value : undefined}
       onClick={async () => {
         await navigator.clipboard.writeText(value);
         set(true);
@@ -68,7 +70,7 @@ export function CopyText({ value }: { value: string }) {
       }}
     >
       {ok ? <Check /> : <Copy />}
-      {value}
+      {short ? "#"+value.slice(0,8) : value}
     </button>
   );
 }

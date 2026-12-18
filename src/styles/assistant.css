@@ -1,0 +1,357 @@
+.surface:has(.buddy) > header,
+.surface:has(.buddy) > .dock {
+  display: none;
+}
+.inside .surface:has(.buddy) main {
+  padding: 0;
+  animation: none;
+  max-width: none;
+}
+.buddy {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  --pad: max(18px, calc((100% - 760px) / 2));
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in srgb, var(--tint) 56%, transparent),
+      transparent 56%
+    ),
+    var(--bg);
+}
+.buddy-top,
+.buddy-compose {
+  padding: 14px var(--pad);
+  background: var(--paper);
+  border-block: 1px solid var(--edge);
+}
+.buddy-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+.buddy-top img {
+  width: 48px;
+  height: 48px;
+}
+.buddy-top > div {
+  flex: 1;
+}
+.buddy-top h1,
+.buddy-hello h2,
+.buddy-hello p,
+.buddy-result p {
+  margin: 0;
+}
+.buddy-top h1 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+.buddy-top small,
+.buddy-compose small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.buddy-top a,
+.buddy-top button,
+.buddy-compose button,
+.buddy-answer button {
+  display: grid;
+  place-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  flex: none;
+  border: 0;
+  border-radius: 14px;
+  background: var(--soft);
+  box-shadow: none;
+  color: var(--ink);
+}
+.buddy-top svg {
+  width: 19px;
+}
+.buddy-top :is(button, a):hover,
+.buddy-answer button:hover {
+  background: var(--tint);
+  color: var(--accent);
+}
+.buddy-log {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px var(--pad);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  scrollbar-width: thin;
+}
+.buddy-log > * {
+  flex: none;
+}
+.buddy-hello {
+  text-align: center;
+  margin: auto;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.buddy-hello > img {
+  width: clamp(86px, 17vh, 148px);
+  filter: drop-shadow(0 12px 14px #dc56032b);
+  transform: rotate(-7deg);
+  margin-bottom: 6px;
+}
+.buddy-hello h2 {
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+.buddy-hello h2 bdi {
+  color: var(--accent);
+}
+.buddy-hello p {
+  color: var(--muted);
+  font-weight: 600;
+}
+.buddy-ideas {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.buddy-hello .buddy-ideas {
+  justify-content: center;
+  margin-top: 20px;
+  max-width: 540px;
+}
+.buddy-ideas button,
+.buddy-offer button,
+.buddy-notice button {
+  display: inline-flex;
+  align-items: center;
+  text-align: start;
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--muted) 26%, var(--paper));
+  border-radius: 25px;
+  font-size: 14px;
+  gap: 8px;
+  padding: 9px 15px;
+  min-height: 44px;
+  box-shadow: none;
+}
+.buddy-ideas svg,
+.buddy-result svg,
+.buddy-notice svg {
+  color: var(--accent);
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.buddy-ideas button:hover,
+.buddy-offer button[aria-pressed="true"] {
+  border-color: var(--light);
+  background: var(--tint);
+}
+.buddy-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.buddy-me,
+.buddy-them,
+.buddy-typing,
+.buddy-notice {
+  padding: 13px 17px;
+  border-radius: 22px;
+  background: var(--paper);
+  box-shadow: 0 3px 16px #33221006;
+  border: 1px solid var(--edge);
+  max-width: 90%;
+  align-self: flex-start;
+  line-height: 1.85;
+}
+.buddy-me {
+  background: linear-gradient(120deg, #ffae50, #ff842f);
+  color: #301509;
+  font-weight: 650;
+  align-self: flex-end;
+  white-space: pre-wrap;
+  max-width: 82%;
+  border-end-end-radius: 6px;
+  border: 0;
+}
+.buddy-them {
+  border-end-start-radius: 6px;
+}
+.buddy-them:has(.buddy-action) {
+  max-width: 100%;
+  width: 100%;
+}
+.buddy-answer > div {
+  white-space: pre-wrap;
+  user-select: text;
+}
+.buddy-answer button {
+  background: none;
+  color: var(--muted);
+  width: 34px;
+  height: 32px;
+  margin-inline-start: auto;
+}
+.buddy-answer button svg {
+  width: 16px;
+}
+.buddy-record,
+.buddy-offer,
+.buddy-action {
+  display: grid;
+  gap: 7px;
+  padding: 13px;
+  border-radius: 15px;
+  background: var(--soft);
+  margin-block: 10px;
+}
+.buddy-record span {
+  color: var(--accent);
+  font-weight: 800;
+}
+.buddy-result a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  min-height: 40px;
+}
+.buddy-action {
+  background: none;
+  padding: 0;
+  gap: 12px;
+}
+.buddy-offer button {
+  justify-content: center;
+  border-radius: 12px;
+  color: var(--accent);
+}
+.buddy-compose {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  text-align: center;
+}
+.buddy-compose > div {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  background: var(--soft);
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  padding: 7px;
+}
+.buddy-compose > div:focus-within {
+  border-color: var(--light);
+  box-shadow: 0 0 0 3px #ff790e17;
+}
+.buddy-compose textarea {
+  min-height: 44px;
+  flex: 1;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  outline: none;
+  resize: none;
+  padding: 9px 12px;
+  line-height: 1.6;
+}
+.buddy-compose button {
+  width: 44px;
+  height: 44px;
+  background: var(--accent);
+  color: var(--paper);
+  border-radius: 18px;
+}
+.buddy-compose small {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+}
+.buddy-typing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 14px;
+}
+.buddy-typing img {
+  width: 34px;
+  margin-inline-end: 5px;
+}
+.buddy-typing i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--light);
+  animation: buddyDot 1.05s infinite ease-in-out;
+}
+.buddy-typing i:nth-child(3) {
+  animation-delay: 0.14s;
+}
+.buddy-typing i:last-child {
+  animation-delay: 0.28s;
+}
+@keyframes buddyDot {
+  0%,
+  70%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(-5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .buddy-typing i {
+    animation: none;
+  }
+}
+@media (max-width: 520px) {
+  .buddy {
+    --pad: 14px;
+  }
+  .buddy-top {
+    gap: 6px;
+  }
+  .buddy-top h1 {
+    font-size: 16px;
+  }
+  .buddy-top small {
+    font-size: 11px;
+  }
+  .buddy-top img {
+    width: 38px;
+    height: 38px;
+  }
+  .buddy-top a,
+  .buddy-top button {
+    width: 36px;
+    height: 38px;
+  }
+  .buddy-ideas button {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+  .buddy-them {
+    max-width: 95%;
+  }
+  .buddy-hello .buddy-ideas {
+    margin-top: 14px;
+  }
+  .buddy-log {
+    padding-block: 16px;
+  }
+  .buddy-compose {
+    padding-top: 9px;
+  }
+}

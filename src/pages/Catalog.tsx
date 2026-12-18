@@ -7,7 +7,8 @@ import { api } from "../api/client";
 import { Platform } from "../components/Platform";
 import { Guide } from "../features/Guide";
 import { Checkout } from "../features/Checkout";
-import { Promo, Metric } from "../components/Visuals";
+import { LevelCard } from "../components/LevelCard";
+import { Promo } from "../components/Visuals";
 import { Feedback, Pager, State, money, CopyText } from "../components/ui";
 import type { components } from "../types/api";
 type S = components["schemas"]["ServiceDTO"];
@@ -70,8 +71,8 @@ export function Catalog({ user }: { user: any }) {
     [q, filter] = useState(text),
     [chosen, choose] = useState(id);
   const platforms = useData<components["schemas"]["SupportedPlatformList"]>(
-      "/platforms/supported",
-    ),
+    "/platforms/supported",
+  ),
     owned = useData("/private-services"),
     manual = platform === "private";
   const suffix = platform ? "&platform_id=" + encodeURIComponent(platform) : "";
@@ -81,9 +82,9 @@ export function Catalog({ user }: { user: any }) {
   const path = manual
     ? ""
     : "/services?provider_supported=true" +
-      suffix +
-      (category ? "&category_id=" + encodeURIComponent(category) : "") +
-      (q ? "&q=" + encodeURIComponent(q) : "");
+    suffix +
+    (category ? "&category_id=" + encodeURIComponent(category) : "") +
+    (q ? "&q=" + encodeURIComponent(q) : "");
   const pages = useCatalogPages<S>(home ? path : "", 25);
   const services = useData<components["schemas"]["ServicePage"]>(
     !home && path ? path + "&page_size=25&page=" + page : "",
@@ -102,26 +103,26 @@ export function Catalog({ user }: { user: any }) {
   const alternatives =
     fallback && !category && !platform
       ? (recent.data?.items || []).filter((x: S) =>
-          x.name.toLowerCase().includes(q.toLowerCase()),
-        )
+        x.name.toLowerCase().includes(q.toLowerCase()),
+      )
       : [];
   const priv = owned.data?.items || [],
     list: S[] = manual
       ? priv.filter(
-          (s: S) =>
-            (!category || s.category_id === category) &&
-            s.name.toLowerCase().includes(q.toLowerCase()),
-        )
+        (s: S) =>
+          (!category || s.category_id === category) &&
+          s.name.toLowerCase().includes(q.toLowerCase()),
+      )
       : home
         ? pages.items
         : services.data?.items || [];
   const cats = manual
     ? priv
-        .map((x: S) => ({ name: x.category_name, id: x.category_id }))
-        .filter(
-          (x: any, i: number, l: any[]) =>
-            l.findIndex((a) => a.id === x.id) === i,
-        )
+      .map((x: S) => ({ name: x.category_name, id: x.category_id }))
+      .filter(
+        (x: any, i: number, l: any[]) =>
+          l.findIndex((a) => a.id === x.id) === i,
+      )
     : categories.items;
   const current = [...priv, ...list].find((s) => s.id === chosen);
   const selected = chosen || alternatives[0]?.id;
@@ -154,12 +155,14 @@ export function Catalog({ user }: { user: any }) {
             </small>
             <h1>
               {t(
-                "شهرتك تبدأ",
-                "Start growing",
-                "Votre croissance",
-                "دەست پێ بکە",
-              )}{" "}
-              <em>{t("من هنا", "today", "commence ici")}</em>
+                "مرحبًا بك في عالم ",
+                "Welcome to the world of ",
+                "Bienvenue dans le monde de ",
+                "بەخێربێیت بۆ جیهانی ",
+              )}
+              <em>
+                {t("الشهرة", "fame", "la célébrité", "بەناوبانگی")}
+              </em>
             </h1>
           </section>
           <a href="/addfunds" className="balance-card" title={labels.addfunds}>
@@ -202,7 +205,7 @@ export function Catalog({ user }: { user: any }) {
               </span>
             </span>
           </a>
-          <Metric />
+          <LevelCard dashboard />
         </div>
       )}
       <div className={home ? "split" : "catalog"}>
@@ -221,12 +224,12 @@ export function Catalog({ user }: { user: any }) {
                 { id: "", name: t("الكل", "All", "Tous"), code: "all" },
                 ...(priv.length
                   ? [
-                      {
-                        id: "private",
-                        name: t("خدمات خاصة", "Private", "Privé"),
-                        code: "private",
-                      },
-                    ]
+                    {
+                      id: "private",
+                      name: t("خدمات خاصة", "Private", "Privé"),
+                      code: "private",
+                    },
+                  ]
                   : []),
                 ...(platforms.data?.items || []),
               ].map((x) => (
@@ -294,15 +297,15 @@ export function Catalog({ user }: { user: any }) {
               <div className="limit-note">
                 {platform || category
                   ? t(
-                      "تعذر تحميل هذا القسم. اعرض أحدث الخدمات المتاحة أو أعد المحاولة.",
-                      "Category unavailable. See recent services or retry.",
-                      "Catégorie indisponible. Voir les services récents ou réessayer.",
-                    )
+                    "تعذر تحميل هذا القسم. اعرض أحدث الخدمات المتاحة أو أعد المحاولة.",
+                    "Category unavailable. See recent services or retry.",
+                    "Catégorie indisponible. Voir les services récents ou réessayer.",
+                  )
                   : t(
-                      "القائمة الكاملة غير متاحة. نعرض أحدث الخدمات فقط.",
-                      "Full list unavailable. Showing recent services.",
-                      "Catalogue indisponible. Services récents uniquement.",
-                    )}
+                    "القائمة الكاملة غير متاحة. نعرض أحدث الخدمات فقط.",
+                    "Full list unavailable. Showing recent services.",
+                    "Catalogue indisponible. Services récents uniquement.",
+                  )}
                 {(platform || category) && (
                   <button
                     onClick={() => {
@@ -369,7 +372,7 @@ export function Catalog({ user }: { user: any }) {
             {!fallback && (
               <State q={manual ? owned : home ? pages : services} />
             )}
-           { /*{home && !manual && pages.hasNextPage && (
+            { /*{home && !manual && pages.hasNextPage && (
               <button
                 disabled={pages.isFetching}
                 onClick={() => pages.fetchNextPage()}
