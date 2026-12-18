@@ -32,3 +32,5 @@ Run `node tests/customer-assistant.mjs` with QA_URL and ADMIN_URL pointing to lo
 
 
 Production SEO builds generate localized static HTML alongside the application. See [SEO_IMPLEMENTATION.md](../../SEO_IMPLEMENTATION.md) for deployment routing, search verification variables and tests. Use the checked-in Vercel routing rules; a catch-all 200 rewrite would defeat unknown-route 404 handling.
+
+Production builds require no installed browser. Icon and Open Graph images are versioned files in `public/`. When changing the brand assets, run `npm run generate:branding` locally with Chrome installed and commit the generated files. Run `npm run test:build` to verify the complete build with Playwright imports blocked. Do not add browser installation to the Vercel build command.

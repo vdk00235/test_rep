@@ -6,6 +6,8 @@
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "build": "tsc && vite build && node scripts/build-seo.mjs",
+    "generate:branding": "node scripts/generate-branding.mjs",
+    "test:build": "node tests/build-without-browser.mjs",
     "test:seo": "node tests/seo.mjs",
     "dev": "vite",
     "preview": "vite"

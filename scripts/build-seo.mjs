@@ -1,7 +1,5 @@
 import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
 import { pages, origin, seoLanguages, href, escapeHtml, contentHtml, graph } from "../src/seo/model.ts";
-import { chromium } from "playwright";
-import { fileURLToPath } from "node:url";
 
 const root = new URL("../", import.meta.url);
 const dist = new URL("dist/", root), pub = new URL("public/", root);
@@ -16,33 +14,18 @@ const verification = [["google-site-verification", process.env.SEO_GOOGLE_VERIFI
 template = template.replace("</head>", verification + "</head>");
 const styles = template.match(/<link[^>]+rel="stylesheet"[^>]*>/g)?.join("") || "";
 
-// Rasterize the actual SVG. No replacement mark, remote fonts or generated logo.
-const svg = await read("public/mark.svg");
+// Browser-generated images are versioned public assets. Regenerate them locally
+// with npm run generate:branding when branding changes, not during deployment.
 await copyFile(new URL("mark.svg", pub), new URL("favicon.svg", pub));
-const browser = await chromium.launch({ channel: "chrome" });
-try {
-  const page = await browser.newPage({ deviceScaleFactor: 1 });
-  for (const [name, size] of [["favicon-16x16.png", 16], ["favicon-32x32.png", 32], ["apple-touch-icon.png", 180], ["android-chrome-192x192.png", 192], ["android-chrome-512x512.png", 512]]) {
-    await page.setViewportSize({ width: size, height: size });
-    await page.setContent(`<style>html,body{margin:0;width:100%;height:100%}svg{width:100%;height:100%;display:block}</style>${svg}`);
-    await page.screenshot({ path: fileURLToPath(new URL(name, pub)), omitBackground: true });
-  }
-  // ICO directory with two PNG-backed frames; supported by modern browsers.
-  const pngs = await Promise.all([16, 32].map(size => readFile(new URL(`favicon-${size}x${size}.png`, pub))));
-  const header = Buffer.alloc(6 + 16 * pngs.length); header.writeUInt16LE(1, 2); header.writeUInt16LE(pngs.length, 4);
-  let offset = header.length;
-  pngs.forEach((png, i) => { const at = 6 + i * 16, size = [16, 32][i]; header[at] = size; header[at + 1] = size; header.writeUInt16LE(1, at + 4); header.writeUInt16LE(32, at + 6); header.writeUInt32LE(png.length, at + 8); header.writeUInt32LE(offset, at + 12); offset += png.length; });
-  await writeFile(new URL("favicon.ico", pub), Buffer.concat([header, ...pngs]));
-  for (const l of seoLanguages) {
-    await page.setViewportSize({ width: 1200, height: 630 });
-    const title = { ar: "خدمات السوشيال ميديا", fr: "Services de réseaux sociaux", en: "Social media services" }[l];
-    await page.setContent(`<html lang="${l}" dir="${l === "ar" ? "rtl" : "ltr"}"><style>html,body{margin:0;width:1200px;height:630px}body{box-sizing:border-box;padding:85px;background:#fff8f1;color:#231910;font:40px Arial;display:flex;align-items:center;gap:65px}svg{width:210px;height:210px;flex-shrink:0}h1{font-size:88px;margin:0 0 24px}p{margin:0 0 28px}small{color:#71300f}</style>${svg}<div><h1>RSHQ</h1><p>${title}</p><small>rshqiq.com</small></div></html>`);
-    await page.screenshot({ path: fileURLToPath(new URL(`og-${l}.png`, pub)) });
-  }
-} finally { await browser.close(); }
 const manifest = { id: "/", name: "RSHQ", short_name: "RSHQ", start_url: "/", scope: "/", display: "standalone", background_color: "#fff8f1", theme_color: "#ed4305", icons: [192, 512].map(size => ({ src: `/android-chrome-${size}x${size}.png`, sizes: `${size}x${size}`, type: "image/png", purpose: "any" })) };
 await writeFile(new URL("site.webmanifest", pub), JSON.stringify(manifest, null, 2));
-for (const file of ["favicon.svg", "favicon.ico", "favicon-16x16.png", "favicon-32x32.png", "apple-touch-icon.png", "android-chrome-192x192.png", "android-chrome-512x512.png", "site.webmanifest", ...seoLanguages.map(l => `og-${l}.png`)]) await copyFile(new URL(file, pub), new URL(file, dist));
+for (const file of ["favicon.svg", "favicon.ico", "favicon-16x16.png", "favicon-32x32.png", "apple-touch-icon.png", "android-chrome-192x192.png", "android-chrome-512x512.png", "site.webmanifest", ...seoLanguages.map(l => `og-${l}.png`)]) {
+  try { await copyFile(new URL(file, pub), new URL(file, dist)); }
+  catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    throw new Error(`Missing branding asset public/${file}. Run npm run generate:branding locally and commit the generated public assets before deploying.`, { cause: error });
+  }
+}
 
 const docs = JSON.parse(await read("public/docs.json"));
 for (const [key, translations] of Object.entries(pages)) for (const l of seoLanguages) {
