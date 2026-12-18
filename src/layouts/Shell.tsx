@@ -1,3 +1,4 @@
+import { SidebarWelcome } from "../components/SidebarWelcome";
 import {
   PiSquaresFourDuotone,
   PiShoppingBagOpenDuotone,
@@ -68,7 +69,7 @@ const groups = [
     ["gift", Gift],
   ],
   [
-
+  
     ["termsofuse", ShieldCheck],
     ["blog", BookOpen],
     ["notifications", Bell],
@@ -92,8 +93,8 @@ export function Shell({
   customer?: boolean;
 }) {
   const [dark, setDark] = useState(
-    document.documentElement.dataset.theme === "dark",
-  ),
+      document.documentElement.dataset.theme === "dark",
+    ),
     [term, set] = useState(""),
     [menuOpen, setMenuOpen] = useState(false),
     drawer = useRef<HTMLDialogElement>(null),
@@ -244,21 +245,21 @@ export function Shell({
                         <small>
                           {k === "services"
                             ? t(
-                              "المنصات والأسعار",
-                              "Platforms and prices",
-                              "Plateformes et tarifs",
-                            )
+                                "المنصات والأسعار",
+                                "Platforms and prices",
+                                "Plateformes et tarifs",
+                              )
                             : k === "blog"
                               ? t(
-                                "أفكار وإرشادات",
-                                "Ideas and guides",
-                                "Idées et conseils",
-                              )
+                                  "أفكار وإرشادات",
+                                  "Ideas and guides",
+                                  "Idées et conseils",
+                                )
                               : t(
-                                "تعرف على المزيد",
-                                "Learn more",
-                                "En savoir plus",
-                              )}
+                                  "تعرف على المزيد",
+                                  "Learn more",
+                                  "En savoir plus",
+                                )}
                         </small>
                       </span>
                       <ArrowUpRight />
@@ -285,136 +286,9 @@ export function Shell({
   return (
     <div className={customer ? "inside" : "outside"}>
       {customer && (
-        <aside className="app-sidebar">
-          <div className="sidebar-brand">
-            <Brand />
-          </div>
-
-          <section className="growth-banner">
-            <div className="growth-banner__glow" />
-
-            <div className="growth-banner__top">
-              <span className="growth-banner__badge">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M4 16L9 11L13 14L20 6"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M15 6H20V11"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-
-                {t(
-                  "وجهتك للنمو الرقمي",
-                  "YOUR SOCIAL GROWTH HUB",
-                  "VOTRE ESPACE DE CROISSANCE"
-                )}
-              </span>
-
-              <span className="growth-banner__number">01</span>
-            </div>
-
-            <h3>
-              {t(
-                "اجعل حضورك",
-                "Make your presence",
-                "Développez votre présence"
-              )}{" "}
-              <em>
-                {t(
-                  "أكثر تأثيرًا",
-                  "stand out",
-                  "et démarquez-vous"
-                )}
-              </em>
-            </h3>
-
-            <p>
-              {t(
-                "كل ما تحتاجه لتنمية حساباتك وإدارة خدماتك من مكان واحد.",
-                "Everything you need to grow your social accounts in one place.",
-                "Tout ce qu’il vous faut pour développer vos comptes sociaux au même endroit."
-              )}
-            </p>
-
-            <div className="growth-banner__visual">
-              <div className="growth-banner__visual-label">
-                <span>
-                  {t(
-                    "نموك يبدأ من هنا",
-                    "Growth starts here",
-                    "La croissance commence ici"
-                  )}
-                </span>
-
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M5 12L10 17L20 7"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
-
-              <svg
-                className="growth-banner__chart"
-                viewBox="0 0 300 85"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <defs>
-                  <linearGradient
-                    id="rshqChartLine"
-                    x1="0"
-                    y1="0"
-                    x2="1"
-                    y2="0"
-                  >
-                    <stop offset="0%" stopColor="#ff9b45" />
-                    <stop offset="100%" stopColor="#ffcf83" />
-                  </linearGradient>
-
-                  <linearGradient
-                    id="rshqChartFill"
-                    x1="0"
-                    y1="0"
-                    x2="0"
-                    y2="1"
-                  >
-                    <stop offset="0%" stopColor="#ff9142" stopOpacity=".28" />
-                    <stop offset="100%" stopColor="#ff9142" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-
-                <path
-                  d="M0 72 C30 65 35 68 65 53 S105 59 130 43 S175 48 195 28 S245 34 300 5 L300 85 L0 85Z"
-                  fill="url(#rshqChartFill)"
-                />
-
-                <path
-                  d="M0 72 C30 65 35 68 65 53 S105 59 130 43 S175 48 195 28 S245 34 300 5"
-                  fill="none"
-                  stroke="url(#rshqChartLine)"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-
-                <circle cx="195" cy="28" r="4" fill="#ffb46d" />
-                <circle cx="300" cy="5" r="5" fill="#ffcf83" />
-              </svg>
-            </div>
-          </section>
-
+        <aside>
+          <Brand />
+          <SidebarWelcome username={user?.username} />
           {menu()}
         </aside>
       )}
@@ -481,7 +355,7 @@ export function Shell({
                   localStorage.setItem("language", e.target.value);
                   location.href =
                     location.pathname.replace(/^\/(ar|en|ku|fr)(?=\/|$)/, "") +
-                    location.search || "/";
+                      location.search || "/";
                 }}
               >
                 {langs.map((l, i) => (

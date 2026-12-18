@@ -1,0 +1,63 @@
+.inside aside:has(> .sidebar-welcome) {
+  grid-auto-rows: max-content;
+}
+
+.sidebar-welcome {
+  --far-hill: #ffd49c;
+  --near-hill: #ffad5e;
+  border-radius: 20px;
+  background: linear-gradient(#fffaf4 18%, #ffead4 77%, #ffbe76);
+  box-shadow:
+    inset 0 0 0 1px #ff9d4b55,
+    0 9px 17px -13px #db530483;
+  overflow: hidden;
+  text-align: center;
+  padding-top: 18px;
+  container-type: inline-size;
+}
+.sidebar-welcome h3 {
+  margin: 0 10px;
+  font-size: clamp(17px, 9cqi, 22px);
+  font-weight: 900;
+  line-height: 1.45;
+}
+.sidebar-welcome bdi {
+  color: var(--accent);
+  display: inline-block;
+  vertical-align: bottom;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sidebar-welcome p {
+  margin: 4px 9px 0;
+  font-size: clamp(12px, 5.9cqi, 14px);
+  font-weight: 650;
+  line-height: 1.6;
+  color: #74452b;
+}
+.sidebar-welcome svg {
+  display: block;
+  width: 100%;
+  color: #dc570e;
+  margin-top: 4px;
+}
+.welcome-night,
+[data-theme="dark"] .welcome-day {
+  display: none;
+}
+[data-theme="dark"] .sidebar-welcome {
+  --far-hill: #9b4f37;
+  --near-hill: #d67235;
+  background: linear-gradient(#202135 20%, #423047 65%, #b15732);
+}
+[data-theme="dark"] .sidebar-welcome p {
+  color: #f3d8c7;
+}
+[data-theme="dark"] .sidebar-welcome svg {
+  color: #ffd293;
+}
+[data-theme="dark"] .welcome-night {
+  display: inline;
+}
