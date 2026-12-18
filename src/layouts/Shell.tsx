@@ -68,7 +68,7 @@ const groups = [
     ["gift", Gift],
   ],
   [
-    ["aboutus", Info],
+  
     ["termsofuse", ShieldCheck],
     ["blog", BookOpen],
     ["notifications", Bell],
