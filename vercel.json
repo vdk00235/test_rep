@@ -20,6 +20,13 @@
       "continue": true
     },
     {
+      "src": "/(?:content|docs)\\.json",
+      "headers": {
+        "X-Robots-Tag": "noindex, follow"
+      },
+      "continue": true
+    },
+    {
       "src": "/categories/?",
       "status": 308,
       "headers": {

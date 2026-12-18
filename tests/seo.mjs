@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
 import { load } from "cheerio";
 import { pages, origin, seoLanguages, href } from "../src/seo/model.ts";
@@ -51,6 +51,7 @@ try {
   await page.waitForURL("**/fr/aboutus");
   assert.equal(await page.locator("html").getAttribute("dir"), "ltr");
   await page.setViewportSize({ width: 360, height: 800 });
+  await mkdir("qa", { recursive: true });
   for (const l of seoLanguages) {
     await page.goto(local + `/${l}/services`);
     await page.locator(".seo-content").waitFor();
