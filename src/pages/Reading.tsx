@@ -60,8 +60,8 @@ export function HomeContent() {
           <div className="section-heading"><span>03 / GET STARTED</span><h2>من البداية إلى طلبك</h2></div>
           <div className="steps-rail">{["أنشئ حسابك", "اختر المنصة والخدمة", "راجع السعر وأرسل طلبك"].map((x, i) => <article key={x}><b>0{i + 1}</b><span>{["◉", "◎", "↗"][i]}</span><h3>{x}</h3></article>)}</div>
         </section><section className="home-reviews">
-          <div className="section-heading"><span>04 / COMMUNITY NOTES</span><h2>آراء عملائنا <em>من الأرشيف</em></h2><small>الصور توضيحية وليست صور أصحاب الآراء.</small></div>
-          <div className="review-grid">{archivedReviews(d["client-reviews"]).slice(0, 3).map((x, i) => <article className={"review-card review-" + i} key={x.name}><div className="archive-review-figure"><img className="review-cover" src={x.image} alt="" loading="lazy" /><span>صورة تمثيلية</span></div><div className="review-top"><div><b>{x.name}</b><small>من أرشيف آراء العملاء</small></div></div><blockquote>“{x.quote}”</blockquote></article>)}</div>
+          <div className="section-heading"><span>04 / COMMUNITY NOTES</span><h2>آراء عملائنا <em>من الأرشيف</em></h2></div>
+          <div className="review-grid">{archivedReviews(d["client-reviews"]).slice(0, 3).map((x, i) => <article className={"review-card review-" + i} key={x.name}><div className="archive-review-figure"><img className="review-cover" src={x.image} alt="" loading="lazy" /></div><div className="review-top"><div><b>{x.name}</b></div></div><blockquote>“{x.quote}”</blockquote></article>)}</div>
           <a href="/client-reviews">عرض كل الآراء</a>
         </section></>}
       <FAQ d={d} />
