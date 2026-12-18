@@ -11,68 +11,40 @@ aside {
 }
 
 /* البانر */
+/* تصحيح ارتفاع البانر وترتيبه */
 .banner.dots {
-  position: relative;
+  height: auto !important;
+  min-height: 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 20px;
   overflow: hidden;
-  isolation: isolate;
-  padding: 22px 20px 18px;
-  border-radius: 22px;
-  color: #fff;
-  background:
-    radial-gradient(circle at 1px 1px, #ffffff40 1.2px, transparent 1.4px) 0 0 / 14px 14px,
-    linear-gradient(135deg, #ffa123, #f54800);
-  box-shadow: 0 16px 34px -14px #f5752488;
 }
 
+.banner.dots > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* الدائرة الزخرفية: حجم أصغر وتموضع داخل البانر */
 .banner.dots::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: 140px;
-  aspect-ratio: 1;
-  top: -60px;
-  inset-inline-end: -50px;
-  border-radius: 50%;
-  background: #ffffff1f;
+  width: 120px;
+  top: -45px;
+  inset-inline-end: -35px;
 }
 
-.banner.dots strong {
-  display: inline-block;
-  padding: 4px 10px;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  border-radius: 999px;
-  background: #ffffff26;
-}
-
-.banner.dots h3 {
-  margin: 12px 0 6px;
-  font-size: clamp(20px, 5vw, 26px);
-  font-weight: 900;
-  line-height: 1.35;
-}
-
-.banner.dots h3 em {
-  font-style: normal;
-  color: #fff7e6;
-  padding-inline: 2px;
-  background: linear-gradient(transparent 60%, #ffe07a99 60%);
-}
-
+/* الخط المتعرج يأخذ عرض البانر ويكون في الأسفل */
 .banner.dots svg {
-  display: block;
-  width: 100%;
-  max-width: 220px;
-  height: auto;
-  margin-top: 10px;
-  color: #fff;
-  opacity: 0.92;
+  margin-top: auto;
+  max-width: 100%;
 }
 
-.banner.dots svg path {
-  stroke-dasharray: 300;
-  stroke-dashoffset: 300;
-  animation: draw-line 2.2s ease forwards;
+[dir="rtl"] .banner.dots::after {
+  inset-inline-end: auto;
+  inset-inline-start: -35px;
 }
 
 @keyframes draw-line {
