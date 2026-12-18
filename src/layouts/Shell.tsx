@@ -308,13 +308,6 @@ export function Shell({
               <div className="mobile">
                 <Brand />
               </div>
-              <button
-                className="wide icon"
-                aria-label={t("القائمة", "Menu", "Menu")}
-                onClick={openMenu}
-              >
-                <LayoutGrid />
-              </button>
               <form className="wide search" action="/services">
                 <Search />
                 <input
