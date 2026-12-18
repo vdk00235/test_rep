@@ -61,13 +61,17 @@ export async function api(
   method = body === undefined ? "GET" : "POST",
   key?: string,
 ): Promise<any> {
-  // Local single-connection pools cannot inspect translation tables while holding a session.
-  const sourceLanguage =
-    import.meta.env.VITE_SOURCE_CATALOG === "true" &&
+  const language = document.documentElement.lang || "ar";
+  const catalog =
+    method === "GET" &&
     /^\/(services|platforms|categories)(\/|\?|$)/.test(path);
-  const headers = new Headers({
-    "Accept-Language": sourceLanguage ? "*" : document.documentElement.lang,
-  });
+  if (catalog) {
+    const locale = ["en", "ku"].includes(language) ? language : "ar";
+    path += (path.includes("?") ? "&" : "?") + "locale=" + locale;
+  }
+  const headers = new Headers({ "Accept-Language": language });
+  const preview =
+    import.meta.env.DEV && import.meta.env.VITE_SOURCE_CATALOG === "true";
   if (
     method !== "GET" &&
     !["/quotes", "/auth/password/reset-confirm"].includes(path)
@@ -84,14 +88,10 @@ export async function api(
       method,
       body: multipart ? body : JSON.stringify(body),
       signal: AbortSignal.timeout(
-        path === "/auth/me"
-          ? 10000
-          : sourceLanguage && method === "GET"
-            ? 90000
-            : 45000,
+        path === "/auth/me" ? 10000 : preview && catalog ? 90000 : 45000,
       ),
     });
-  const res = await (import.meta.env.DEV && sourceLanguage && method === "GET"
+  const res = await (preview && catalog
     ? previewRead(path, request)
     : request());
   const data = await res.json().catch(() => null);

@@ -1,0 +1,148 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+const browser = await chromium.launch({ channel: "chrome" });
+try {
+  const page = await browser.newPage();
+  page.setDefaultTimeout(5000);
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") console.log(m.text().slice(0, 180));
+  });
+  let locale, stress;
+  await page.route("**/api/v1/**", (route) => {
+    const url = new URL(route.request().url()),
+      path = url.pathname.slice(7);
+    const send = (json) => route.fulfill({ json });
+    if (path === "/auth/me")
+      return send({
+        id: "qa",
+        username: stress ? "long_username_for_layout_testing" : "mht11",
+      });
+    if (path === "/wallets")
+      return send({
+        wallets: [
+          {
+            currency: "USD",
+            available_balance: stress ? "123456.789012" : "2.00",
+          },
+        ],
+      });
+    if (path === "/public/metrics") return send({ site_order_count: 55 });
+    if (path === "/me/account-level")
+      return send({
+        program_enabled: true,
+        current_level: {
+          name: { ar: "الماسي", en: "Diamond" },
+          color: "#39bada",
+          icon: "gem",
+        },
+        progress_percent: 60,
+        next_level: { name: { ar: "النخبة", en: "Elite" } },
+      });
+    if (["/categories", "/services"].includes(path)) {
+      if (url.searchParams.get("locale") !== locale) errors.push(url.search);
+      return send({
+        total: 2,
+        items: [
+          {
+            id: "1",
+            name:
+              locale === "ar"
+                ? "متابعون تيك توك | الهند - بدون نقص - ضمان 365 يومًا - 2000 يوميًا"
+                : "TikTok Followers | India - No Drop - 365 Days Refill - 2K/Day",
+            customer_rate: "0.9746",
+            currency: "USD",
+            rate_basis: 1000,
+            min_quantity: 500,
+            max_quantity: 100000,
+          },
+          {
+            id: "2",
+            name: "TikTok Views",
+            customer_rate: "1",
+            currency: "USD",
+            rate_basis: 1000,
+            min_quantity: 10,
+            max_quantity: 10000,
+          },
+        ],
+      });
+    }
+    if (path.endsWith("/input-fields")) return send({ fields: [] });
+    if (path === "/platforms/supported")
+      return send({ items: [{ name: "TikTok", id: "tt", code: "tiktok" }] });
+    return send({ items: [] });
+  });
+  for (const [width, lang] of [
+    [390, "ar"],
+    [320, "fr"],
+    [768, "ku"],
+    [1366, "ar"],
+    [1024, "en"],
+  ]) {
+    stress = width === 320 || width === 1024;
+    locale = ["ku", "en"].includes(lang) ? lang : "ar";
+    await page.setViewportSize({ width, height: 980 });
+    await page.goto(
+      (process.env.QA_URL || "http://127.0.0.1:5193") +
+        "/" +
+        lang +
+        "/dashboard",
+    );
+    await page
+      .locator(".balance-card b")
+      .getByText(stress ? "123,456.789012 USD" : "2.00 USD")
+      .waitFor();
+    await page.locator(".service-picker:enabled").waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    if (stress)
+      await page.evaluate(
+        () => (document.documentElement.dataset.theme = "dark"),
+      );
+    if (width > 720) {
+      const icon = await page.locator(".balance-main .tile").boundingBox();
+      const amount = await page.locator(".balance-main b").boundingBox();
+      assert(icon.y + icon.height <= amount.y);
+    }
+    await page.screenshot({
+      path: "qa/balance-" + width + ".png",
+      animations: "disabled",
+    });
+    const picker = page.locator(".service-picker");
+    await picker.click();
+    await picker.locator('option[value="2"]').click();
+    assert.equal(await picker.inputValue(), "2");
+    await page.evaluate(
+      (theme) => (document.documentElement.dataset.theme = theme),
+      stress ? "light" : "dark",
+    );
+    await page
+      .locator(
+        width <= 960
+          ? ".dock a[href='#menu']"
+          : "header button:has(.lucide-layout-grid)",
+      )
+      .click();
+    await page.locator(".menu-level .lucide-gem").waitFor();
+    assert.equal(await page.locator("progress").getAttribute("value"), "60");
+    assert(
+      await page
+        .locator("dialog")
+        .evaluate((e) => e.scrollWidth <= e.clientWidth),
+    );
+    await page.screenshot({
+      path: "qa/level-" + width + ".png",
+      animations: "disabled",
+    });
+    console.log(width, lang, "passed");
+  }
+  assert.deepEqual(errors, []);
+} finally {
+  await browser.close();
+}

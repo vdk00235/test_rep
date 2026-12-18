@@ -290,3 +290,371 @@ select option {
   box-shadow: none;
   opacity: 1;
 }
+
+/* Keep the selected string inside its own box, away from the arrow. */
+.form label > select {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.form label > select > button {
+  all: unset;
+  display: block;
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+}
+.form selectedcontent {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: start;
+}
+@media (min-width: 1101px) {
+  .summary {
+    grid-template-columns: 1.2fr 1.5fr 1fr;
+  }
+}
+.balance-card {
+  border: 1px solid color-mix(in srgb, var(--light) 72%, var(--edge));
+  background:
+    radial-gradient(ellipse at bottom left, var(--tint), transparent 85%),
+    var(--paper);
+  box-shadow: 0 9px 22px -12px #f5752455;
+}
+.balance-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  border-radius: 20px;
+  padding: 14px 0;
+  min-height: 86px;
+  container-type: inline-size;
+}
+.balance-card > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.balance-card > span {
+  padding-inline: 4cqi;
+  gap: 2.5cqi;
+}
+.balance-main {
+  border-inline-end: 1px solid #f79349aa;
+}
+.balance-main small {
+  font-size: clamp(11px, 3.4cqi, 15px);
+}
+.balance-main b,
+.menu-funds b {
+  display: block;
+  font-weight: 900;
+  line-height: 1.45;
+}
+.balance-main b {
+  font-size: clamp(15px, 5.2cqi, 25px);
+  text-align: center;
+}
+.balance-owner strong {
+  font-size: clamp(14px, 4.5cqi, 21px);
+  line-height: 1.45;
+}
+.balance-card .tile,
+.profile-disc {
+  flex: none;
+  width: clamp(30px, 11cqi, 50px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.profile-disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: linear-gradient(150deg, #ffa123, #f54800);
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow:
+    0 0 0 2px #ff882733,
+    0 5px 12px #ec56032b;
+  width: clamp(36px, 14cqi, 64px);
+}
+.profile-disc:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: -3%;
+  width: 21%;
+  aspect-ratio: 1;
+  background: #00c779;
+  border: 2px solid white;
+  border-radius: 50%;
+}
+.balance-card svg {
+  width: 64%;
+  height: 64%;
+}
+@container (max-width:315px) {
+  .balance-card > span {
+    padding-inline: 3cqi;
+  }
+  .balance-main .tile {
+    display: none;
+  }
+  .balance-card .balance-main {
+    justify-content: center;
+  }
+}
+.inside dialog {
+  width: min(620px, 100%);
+  padding: clamp(13px, 4vw, 24px);
+}
+.inside .drawer-brand .menu-path {
+  font-size: 13px;
+  letter-spacing: 0;
+  direction: inherit;
+}
+
+.balance-card .balance-charge {
+  display: none;
+}
+@media (min-width: 721px) {
+  .summary .balance-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 20px 24px;
+    background: linear-gradient(115deg, var(--tint), var(--paper) 86%);
+    color: var(--ink);
+  }
+  .balance-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 95%;
+    aspect-ratio: 1;
+    inset-inline-end: -54%;
+    top: -75%;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 12px transparent,
+      0 0 0 13px #ff883a33,
+      0 0 0 26px transparent,
+      0 0 0 27px #ff883a26,
+      0 0 0 41px transparent,
+      0 0 0 42px #ff883a20,
+      0 0 0 57px transparent,
+      0 0 0 58px #ff883a1a;
+    border: 1px solid #ff883a44;
+  }
+  .balance-card .balance-owner {
+    display: none;
+  }
+  .balance-card .balance-main {
+    display: block;
+    border: 0;
+    padding: 0;
+  }
+  .balance-card .balance-main .tile {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset-inline-end: 22px;
+    top: 18px;
+    width: 46px;
+    border: 1px solid #ff923d44;
+    background: var(--paper);
+    box-shadow: var(--shadow);
+  }
+  .balance-main small {
+    display: block;
+    padding-inline-end: 52px;
+    min-height: 36px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .balance-main b {
+    font-size: clamp(28px, 10cqi, 42px);
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 8px;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+  }
+  .balance-main b.long-amount {
+    font-size: clamp(20px, 7cqi, 30px);
+  }
+  .balance-card .balance-charge {
+    display: inline-flex;
+    justify-self: start;
+    padding: 8px 18px;
+    min-height: 42px;
+    gap: 7px;
+    font-size: 14px;
+    border-radius: 13px;
+  }
+  .balance-charge svg {
+    width: 19px;
+    height: 19px;
+  }
+  .balance-card:hover .balance-charge {
+    background: #cf4606;
+  }
+}
+.menu-account {
+  display: grid;
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  border-radius: 21px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  container-type: inline-size;
+}
+.menu-account a {
+  padding: 16px 5cqi;
+  line-height: 1.5;
+}
+.menu-account a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+.menu-user,
+.menu-funds,
+.tier-line,
+.tier-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.menu-user .profile-disc {
+  width: 46px;
+}
+.menu-user .profile-disc svg {
+  width: 26px;
+  height: 26px;
+}
+.menu-user bdi {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  font-weight: 900;
+  font-size: 20px;
+}
+.menu-user small {
+  font-size: 13px;
+  font-weight: 600;
+}
+.menu-user > svg {
+  margin-inline-start: auto;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  background: var(--soft);
+  border: 1px solid var(--edge);
+  border-radius: 13px;
+}
+.menu-account .menu-level {
+  margin: 0 5cqi;
+  border-top: 1px solid var(--edge);
+  padding: 14px 0;
+  display: grid;
+  gap: 8px;
+}
+.tier-line,
+.menu-funds {
+  justify-content: space-between;
+}
+.tier-line strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  padding: 4px 12px;
+  background: color-mix(in srgb, var(--tier) 14%, var(--paper));
+  border: 1px solid color-mix(in srgb, var(--tier) 65%, var(--paper));
+  border-radius: 24px;
+  color: color-mix(in srgb, var(--tier) 39%, var(--ink));
+}
+.tier-line svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  color: var(--tier);
+}
+.tier-line small {
+  font-weight: 600;
+  font-size: 13px;
+  text-align: end;
+}
+.tier-line bdi {
+  font-weight: 850;
+  color: var(--ink);
+}
+.tier-progress b {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.menu-funds {
+  background: linear-gradient(
+    105deg,
+    var(--tint),
+    color-mix(in srgb, var(--tint) 36%, var(--paper))
+  );
+  border-top: 1px solid color-mix(in srgb, var(--light) 24%, var(--edge));
+  flex-wrap: wrap;
+}
+.menu-funds small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.menu-funds small svg {
+  color: var(--accent);
+  width: 18px;
+  height: 18px;
+}
+.menu-funds b {
+  font-size: clamp(21px, 6.6cqi, 29px);
+  width: fit-content;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.menu-funds .primary {
+  padding: 9px 14px;
+  font-size: 14px;
+  gap: 5px;
+  min-height: 44px;
+}
+.menu-funds .primary svg {
+  width: 18px;
+}
+.menu-funds:hover .primary {
+  background: #ce4204;
+}
+.menu-level progress {
+  flex: 1;
+  appearance: none;
+  height: 8px;
+  border: 0;
+  background: var(--edge);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.menu-level progress::-webkit-progress-bar {
+  background: var(--edge);
+}
+.menu-level progress::-webkit-progress-value {
+  border-radius: 14px;
+  background: linear-gradient(120deg, #ffab21, #f54a03);
+}
+.menu-level progress::-moz-progress-bar {
+  background: var(--light);
+  border-radius: 14px;
+}

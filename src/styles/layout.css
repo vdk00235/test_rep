@@ -458,7 +458,7 @@ footer a {
   .catalog {
     grid-template-columns: 100%;
   }
-  .summary .wallet,
+  .summary .balance-card,
   .catalog:has(.side .spec) .side {
     grid-row: 1;
   }

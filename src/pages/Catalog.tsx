@@ -1,13 +1,13 @@
 import { useCatalogPages } from "../hooks/catalog";
-import { useState, useEffect } from "react";
-import { Search, Blocks } from "lucide-react";
+import { createElement, useState, useEffect } from "react";
+import { Search, Blocks, Wallet, User, Plus } from "lucide-react";
 import { labels, params, route, search, slug, t, empty } from "../i18n";
 import { useAction, useData } from "../hooks/data";
 import { api } from "../api/client";
 import { Platform } from "../components/Platform";
 import { Guide } from "../features/Guide";
 import { Checkout } from "../features/Checkout";
-import { Promo, Metric, Wallet } from "../components/Visuals";
+import { Promo, Metric } from "../components/Visuals";
 import { Feedback, Pager, State, money, CopyText } from "../components/ui";
 import type { components } from "../types/api";
 type S = components["schemas"]["ServiceDTO"];
@@ -133,6 +133,11 @@ export function Catalog({ user }: { user: any }) {
   );
   const s = current || detail.data || (home && !chosen ? list[0] : null);
   const w = useData(user ? "/wallets" : "");
+  const balance =
+    w.data?.wallets?.find(
+      (x: any) => x.currency === localStorage.getItem("wallet"),
+    ) || w.data?.wallets?.[0];
+  const available = money(balance?.available_balance, balance?.currency);
   function reset() {
     setPage(1);
     choose("");
@@ -157,15 +162,46 @@ export function Catalog({ user }: { user: any }) {
               <em>{t("من هنا", "today", "commence ici")}</em>
             </h1>
           </section>
-          <Wallet
-            pending={!user || w.isPending}
-            user={user}
-            balance={
-              w.data?.wallets?.find(
-                (x: any) => x.currency === localStorage.getItem("wallet"),
-              ) || w.data?.wallets?.[0]
-            }
-          />
+          <a href="/addfunds" className="balance-card" title={labels.addfunds}>
+            <span className="balance-main">
+              <span className="tile">
+                <Wallet />
+              </span>
+              <span>
+                <small>
+                  {t(
+                    "الرصيد المتاح",
+                    "Available balance",
+                    "Solde disponible",
+                    "باڵانسی بەردەست",
+                  )}
+                </small>
+                <b
+                  dir="ltr"
+                  className={available.length > 12 ? "long-amount" : undefined}
+                >
+                  {!user || w.isPending ? (
+                    <span className="skeleton stub" />
+                  ) : (
+                    available
+                  )}
+                </b>
+              </span>
+            </span>
+            <span className="primary balance-charge">
+              <Plus />
+              {labels.addfunds}
+            </span>
+            <span className="balance-owner">
+              <strong>
+                {t("أهلاً،", "Hello,", "Bonjour,", "سڵاو،")}{" "}
+                <bdi>{user?.username}</bdi>
+              </strong>
+              <span className="profile-disc">
+                <User fill="currentColor" />
+              </span>
+            </span>
+          </a>
           <Metric />
         </div>
       )}
@@ -229,6 +265,7 @@ export function Catalog({ user }: { user: any }) {
             </form>
             <label>
               {t("القسم", "Category", "Catégorie", "بەش")}
+
               <select
                 value={category}
                 onChange={(e) => {
@@ -236,6 +273,9 @@ export function Catalog({ user }: { user: any }) {
                   reset();
                 }}
               >
+                <button type="button">
+                  {createElement("selectedcontent", { dir: "auto" })}
+                </button>
                 <option value="">
                   {t("جميع الأقسام", "All categories", "Toutes les catégories")}
                 </option>
@@ -288,6 +328,7 @@ export function Catalog({ user }: { user: any }) {
             {home && (
               <label>
                 {labels.services}
+
                 <select
                   className="service-picker"
                   aria-label={labels.services}
@@ -295,6 +336,9 @@ export function Catalog({ user }: { user: any }) {
                   disabled={!list.length && !alternatives.length && !s}
                   onChange={(e) => choose(e.target.value)}
                 >
+                  <button type="button">
+                    {createElement("selectedcontent", { dir: "auto" })}
+                  </button>
                   {!list.length && !alternatives.length && !s && (
                     <option value="">—</option>
                   )}

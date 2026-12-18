@@ -32,9 +32,11 @@ import {
   Search,
   Plus,
   User,
+  Wallet,
 } from "lucide-react";
+import { LevelCard } from "../components/LevelCard";
 import { Contact } from "../components/Contact";
-import { Brand, Wallet } from "../components/Visuals";
+import { Brand } from "../components/Visuals";
 import { useData, useAction } from "../hooks/data";
 import { api } from "../api/client";
 import { route, t, labels, lang, langs, search } from "../i18n";
@@ -86,6 +88,7 @@ export function Shell({
       document.documentElement.dataset.theme === "dark",
     ),
     [term, set] = useState(""),
+    [menuOpen, setMenuOpen] = useState(false),
     drawer = useRef<HTMLDialogElement>(null),
     a = useAction();
   const wallets = useData(user ? "/wallets" : ""),
@@ -99,6 +102,10 @@ export function Shell({
       await api("/auth/logout", {}, "POST");
       location.replace("/login");
     });
+  function openMenu() {
+    setMenuOpen(true);
+    drawer.current?.showModal();
+  }
   function menu(mobile = false) {
     const filteredPublic = publicLinks
       .concat("signup")
@@ -117,19 +124,42 @@ export function Shell({
               </button>
             </div>
             {customer && (
-              <div className="stack">
-                <a href="/account" className="row">
-                  <span className="tile">
-                    <User />
+              <div className="menu-account">
+                <a href="/account" className="menu-user">
+                  <span className="profile-disc">
+                    <User fill="currentColor" />
                   </span>
-                  {user?.username || labels.account}
+                  <span>
+                    <bdi>{user?.username}</bdi>
+                    <small>{labels.account}</small>
+                  </span>
                   <Settings />
                 </a>
-                <Wallet
-                  pending={wallets.isPending}
-                  user={user}
-                  balance={balance}
-                />
+                {user && menuOpen && <LevelCard />}
+                <a href="/addfunds" className="menu-funds">
+                  <span>
+                    <small>
+                      <Wallet />
+                      {t(
+                        "الرصيد المتاح",
+                        "Available balance",
+                        "Solde disponible",
+                        "باڵانسی بەردەست",
+                      )}
+                    </small>
+                    <b dir="ltr">
+                      {wallets.isPending ? (
+                        <span className="skeleton stub" />
+                      ) : (
+                        money(balance?.available_balance, balance?.currency)
+                      )}
+                    </b>
+                  </span>
+                  <span className="primary">
+                    <Plus />
+                    {labels.addfunds}
+                  </span>
+                </a>
               </div>
             )}
             <input
@@ -192,6 +222,7 @@ export function Shell({
                 .map((k) => {
                   const Icon = [
                     User,
+                    Wallet,
                     ShoppingCart,
                     BookOpen,
                     Code,
@@ -277,6 +308,13 @@ export function Shell({
               <div className="mobile">
                 <Brand />
               </div>
+              <button
+                className="wide icon"
+                aria-label={t("القائمة", "Menu", "Menu")}
+                onClick={openMenu}
+              >
+                <LayoutGrid />
+              </button>
               <form className="wide search" action="/services">
                 <Search />
                 <input
@@ -416,7 +454,7 @@ export function Shell({
                     onClick={(e) => {
                       if (!i) {
                         e.preventDefault();
-                        drawer.current?.showModal();
+                        openMenu();
                       }
                     }}
                     className={route === k ? "selected" : ""}
@@ -439,12 +477,22 @@ export function Shell({
         )}
         <dialog
           ref={drawer}
+          onClose={() => setMenuOpen(false)}
           aria-label={t("القائمة", "Navigation menu", "Menu de navigation")}
         >
           <div className="drawer-shell">
             <div className="drawer-brand">
               <Brand />
-              <span>MENU / {route.toUpperCase()}</span>
+              {customer ? (
+                <span className="menu-path">
+                  <em>{t("القائمة", "Menu", "Menu")}</em> /{" "}
+                  {route === "dashboard"
+                    ? t("لوحة التحكم", "Dashboard", "Tableau de bord")
+                    : labels[route] || route}
+                </span>
+              ) : (
+                <span>MENU / {route.toUpperCase()}</span>
+              )}
             </div>
             <div className="stack">{menu(true)}</div>
             <div className="drawer-bottom">
