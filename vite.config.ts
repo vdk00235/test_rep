@@ -20,4 +20,12 @@ const proxy: Record<string, ProxyOptions> = {
     },
   },
 };
-export default defineConfig({ server: { proxy }, preview: { proxy } });
+const headers = {
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Content-Security-Policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'self'"
+};
+export default defineConfig({
+  server: { proxy, headers },
+  preview: { proxy, headers },
+});

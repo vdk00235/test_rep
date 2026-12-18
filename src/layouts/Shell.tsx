@@ -39,7 +39,7 @@ import { Contact } from "../components/Contact";
 import { Brand } from "../components/Visuals";
 import { useData, useAction } from "../hooks/data";
 import { api } from "../api/client";
-import { route, t, labels, lang, langs, search } from "../i18n";
+import { copyright, route, t, labels, lang, langs, search } from "../i18n";
 import { Feedback, money } from "../components/ui";
 const keys = Object.keys(labels),
   icons = [
@@ -429,6 +429,11 @@ export function Shell({
           </div>
         </header>
         <main>{children}</main>
+        {route === "login" && (
+          <footer className="row center">
+            <small>© {new Date().getFullYear()} · {copyright}</small>
+          </footer>
+        )}
         {customer && (
           <nav className="dock mobile">
             {["menu", "dashboard", "addfunds", "orders", "support"].map(
@@ -489,7 +494,7 @@ export function Shell({
             </div>
             <div className="stack">{menu(true)}</div>
             <div className="drawer-bottom">
-              {customer ? labels.account : labels.login} · RSHQ
+              © {new Date().getFullYear()} · {copyright}
             </div>
           </div>
         </dialog>

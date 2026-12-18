@@ -12,6 +12,12 @@ document.documentElement.lang = lang;
 document.documentElement.dir = ["ar", "ku"].includes(lang) ? "rtl" : "ltr";
 export const t = (ar: string, en: string, fr: string, ku?: string) =>
   lang === "ar" ? ar : lang === "fr" ? fr : lang === "ku" ? ku || en : en;
+export const copyright = t(
+  "جميع الحقوق محفوظة لـ RSHQ",
+  "All rights reserved to RSHQ",
+  "Tous droits réservés à RSHQ",
+  "هەموو مافەکان بۆ RSHQ پارێزراون",
+);
 const aliases: Record<string, string> = {
   "add-funds": "addfunds",
   wallet: "addfunds",
