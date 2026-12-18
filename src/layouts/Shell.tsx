@@ -62,14 +62,10 @@ const groups = [
     ["affiliates", Users],
     ["support", Headphones],
     ["account-level", Crown],
-    ["client-reviews", MessagesSquare],
   ],
   [
     ["api", Code],
-    ["updates", History],
-    ["massorder", Files],
     ["gift", Gift],
-    ["ios", Smartphone],
   ],
   [
     ["aboutus", Info],
