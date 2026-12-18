@@ -17,6 +17,7 @@ const server = createServer(async (req, res) => {
     // No forwarding to live systems in this verification server.
     if (u.pathname.startsWith("/api/")) { res.writeHead(503, { "Content-Type": "application/json" }); res.end('{"error":{"message":"Local verification server: API unavailable"}}'); return; }
     for (const rule of routes) {
+      if (rule.has && !rule.has.every(condition => condition.type === "query" && u.searchParams.has(condition.key))) continue;
       if (rule.handle === "filesystem") { if (await file(res, u.pathname)) return; continue; }
       const re = new RegExp(`^${rule.src}$`);
       if (!re.test(u.pathname)) continue;

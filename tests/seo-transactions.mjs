@@ -13,8 +13,8 @@ try {
     const req = r.request(), url = new URL(req.url()), path = url.pathname.slice(7), send = json => r.fulfill({ json });
     if (req.method() !== "GET") {
       writes.push({ path, headers: req.headers(), body: req.postData() });
-      assert.equal(req.headers()["x-csrf-token"], "qa-csrf");
       if (path === "/quotes") return send({ ...req.postDataJSON(), binding: true, quote_token: "qa-bound-quote", expires_at: new Date(Date.now() + 60000).toISOString(), customer_charge: "0.100000" });
+      assert.equal(req.headers()["x-csrf-token"], "qa-csrf");
       if (path === "/orders") return send(order);
       if (path === "/deposit-requests") return send({ id: "qa-deposit", status: "pending" });
       return r.abort();

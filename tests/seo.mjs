@@ -50,6 +50,22 @@ try {
   await page.locator('select[aria-label="Language"]').selectOption("fr");
   await page.waitForURL("**/fr/aboutus");
   assert.equal(await page.locator("html").getAttribute("dir"), "ltr");
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const l of seoLanguages) {
+    await page.goto(local + `/${l}/services`);
+    await page.locator(".seo-content").waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `mobile ${l}`);
+  }
+  await page.screenshot({ path: "qa/seo-services-mobile.png", fullPage: true });
+  await page.goto(local + "/ar/aboutus");
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.screenshot({ path: "qa/seo-about-ar.png", fullPage: true });
+  const filtered = await fetch(local + "/ar/services?service=qa-private");
+  assert.match(filtered.headers.get("x-robots-tag"), /noindex/);
+  await page.goto(local + "/ar/services?service=qa-private");
+  await page.waitForFunction(() => document.querySelector('meta[name="robots"]')?.content.includes("noindex"));
+  assert.equal(await page.locator('link[rel="canonical"]').count(), 0);
   for (const key of ["login", "signup", "verify-email", "resetpassword", "dashboard", "account", "account-level", "orders", "massorder", "addfunds", "transactions", "notifications", "support", "assistant", "affiliates", "withdraw", "logout", "services/private-id", "gift", "cards", "ios", "profit", "child-panel", "client-reviews", "termsofuse", "example", "updates", "blog/yalla-ludo-recharge-site"]) {
     const response = await fetch(local + "/" + key);
     assert.equal(response.status, 200, key);

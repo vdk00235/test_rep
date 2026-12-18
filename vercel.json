@@ -20,6 +20,165 @@
       "continue": true
     },
     {
+      "src": "/categories/?",
+      "status": 308,
+      "headers": {
+        "Location": "/ar/services"
+      }
+    },
+    {
+      "src": "/(ar|fr|en)/categories/?",
+      "status": 308,
+      "headers": {
+        "Location": "/$1/services"
+      }
+    },
+    {
+      "src": "/platforms/?",
+      "status": 308,
+      "headers": {
+        "Location": "/ar/services"
+      }
+    },
+    {
+      "src": "/(ar|fr|en)/platforms/?",
+      "status": 308,
+      "headers": {
+        "Location": "/$1/services"
+      }
+    },
+    {
+      "src": "/help/?",
+      "status": 308,
+      "headers": {
+        "Location": "/ar/faq"
+      }
+    },
+    {
+      "src": "/(ar|fr|en)/help/?",
+      "status": 308,
+      "headers": {
+        "Location": "/$1/faq"
+      }
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "search"
+        }
+      ],
+      "headers": {
+        "X-Robots-Tag": "noindex, follow"
+      },
+      "continue": true
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "page"
+        }
+      ],
+      "headers": {
+        "X-Robots-Tag": "noindex, follow"
+      },
+      "continue": true
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "category"
+        }
+      ],
+      "headers": {
+        "X-Robots-Tag": "noindex, follow"
+      },
+      "continue": true
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "platform"
+        }
+      ],
+      "headers": {
+        "X-Robots-Tag": "noindex, follow"
+      },
+      "continue": true
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "q"
+        }
+      ],
+      "headers": {
+        "X-Robots-Tag": "noindex, follow"
+      },
+      "continue": true
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "private"
+        }
+      ],
+      "headers": {
+        "X-Robots-Tag": "noindex, follow"
+      },
+      "continue": true
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "token"
+        }
+      ],
+      "headers": {
+        "X-Robots-Tag": "noindex, follow"
+      },
+      "continue": true
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "id"
+        }
+      ],
+      "headers": {
+        "X-Robots-Tag": "noindex, follow"
+      },
+      "continue": true
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "service"
+        }
+      ],
+      "headers": {
+        "X-Robots-Tag": "noindex, follow"
+      },
+      "continue": true
+    },
+    {
       "src": "/(?:index.html)?",
       "dest": "/index.html",
       "headers": {
