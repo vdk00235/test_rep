@@ -208,6 +208,13 @@
       }
     },
     {
+      "src": "/(ar|fr|en)/services\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/$1/services"
+      }
+    },
+    {
       "src": "/(ar|fr|en)/services",
       "dest": "/$1/services/index.html"
     },
@@ -220,6 +227,13 @@
     },
     {
       "src": "/(ar|fr|en)/aboutus/(?:index.html)?",
+      "status": 308,
+      "headers": {
+        "Location": "/$1/aboutus"
+      }
+    },
+    {
+      "src": "/(ar|fr|en)/aboutus\\.html",
       "status": 308,
       "headers": {
         "Location": "/$1/aboutus"
@@ -244,6 +258,13 @@
       }
     },
     {
+      "src": "/(ar|fr|en)/faq\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/$1/faq"
+      }
+    },
+    {
       "src": "/(ar|fr|en)/faq",
       "dest": "/$1/faq/index.html"
     },
@@ -256,6 +277,13 @@
     },
     {
       "src": "/(ar|fr|en)/api/(?:index.html)?",
+      "status": 308,
+      "headers": {
+        "Location": "/$1/api"
+      }
+    },
+    {
+      "src": "/(ar|fr|en)/api\\.html",
       "status": 308,
       "headers": {
         "Location": "/$1/api"
@@ -280,6 +308,13 @@
       }
     },
     {
+      "src": "/(ar|fr|en)/blog\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/$1/blog"
+      }
+    },
+    {
       "src": "/(ar|fr|en)/blog",
       "dest": "/$1/blog/index.html"
     },
@@ -292,6 +327,13 @@
     },
     {
       "src": "/(ar|fr|en)/blog/bestwebsitefollowiraq/(?:index.html)?",
+      "status": 308,
+      "headers": {
+        "Location": "/$1/blog/bestwebsitefollowiraq"
+      }
+    },
+    {
+      "src": "/(ar|fr|en)/blog/bestwebsitefollowiraq\\.html",
       "status": 308,
       "headers": {
         "Location": "/$1/blog/bestwebsitefollowiraq"
@@ -316,6 +358,13 @@
       }
     },
     {
+      "src": "/(ar|fr|en)/blog/cheapest-site-buy-instagram\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/$1/blog/cheapest-site-buy-instagram"
+      }
+    },
+    {
       "src": "/(ar|fr|en)/blog/cheapest-site-buy-instagram",
       "dest": "/$1/blog/cheapest-site-buy-instagram/index.html"
     },
@@ -328,6 +377,13 @@
     },
     {
       "src": "/(ar|fr|en)/blog/site-to-increase-youtube-views/(?:index.html)?",
+      "status": 308,
+      "headers": {
+        "Location": "/$1/blog/site-to-increase-youtube-views"
+      }
+    },
+    {
+      "src": "/(ar|fr|en)/blog/site-to-increase-youtube-views\\.html",
       "status": 308,
       "headers": {
         "Location": "/$1/blog/site-to-increase-youtube-views"
@@ -352,6 +408,13 @@
       }
     },
     {
+      "src": "/(ar|fr|en)/blog/thebestwebsitetoincreaseinstagramfollowers\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/$1/blog/thebestwebsitetoincreaseinstagramfollowers"
+      }
+    },
+    {
       "src": "/(ar|fr|en)/blog/thebestwebsitetoincreaseinstagramfollowers",
       "dest": "/$1/blog/thebestwebsitetoincreaseinstagramfollowers/index.html"
     },
@@ -370,6 +433,13 @@
       }
     },
     {
+      "src": "/(ar|fr|en)/blog/tik-tok-views-increase\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/$1/blog/tik-tok-views-increase"
+      }
+    },
+    {
       "src": "/(ar|fr|en)/blog/tik-tok-views-increase",
       "dest": "/$1/blog/tik-tok-views-increase/index.html"
     },
@@ -382,6 +452,13 @@
     },
     {
       "src": "/(ar|fr|en)/blog/cheapest-server-selling-followers/(?:index.html)?",
+      "status": 308,
+      "headers": {
+        "Location": "/$1/blog/cheapest-server-selling-followers"
+      }
+    },
+    {
+      "src": "/(ar|fr|en)/blog/cheapest-server-selling-followers\\.html",
       "status": 308,
       "headers": {
         "Location": "/$1/blog/cheapest-server-selling-followers"

@@ -1,6 +1,6 @@
 # RSHQ customer app
 
-Run Node 22.12+ or 24+ from this directory. Use npm ci, then npm run dev -- --host 127.0.0.1 --port 5178. The local Vite server proxies /api/v1 to https://api.rshqiq.com/api/v1 so browser requests work without a local CORS allowance. Outside localhost, the customer app sends API requests directly to https://api.rshqiq.com/api/v1. Serve dist at the site root and rewrite application paths to index.html. Keep /api/ on the API server.
+Run Node 22.18+ or a supported newer runtime (tested with Node 26.13.1) from this directory. Use npm ci, then npm run dev -- --host 127.0.0.1 --port 5178. The local Vite server proxies /api/v1 to https://api.rshqiq.com/api/v1 so browser requests work without a local CORS allowance. Outside localhost, the customer app sends API requests directly to https://api.rshqiq.com/api/v1. Serve dist at the site root and rewrite application paths to index.html. Keep /api/ on the API server.
 
 For Vercel, set the project root to this directory and deploy its `vercel.json` with the source. The SPA rewrite serves `index.html` for direct links such as `/login?next=%2F`.
 
@@ -29,3 +29,6 @@ Customers open `/assistant`. GET /api/v1/customer-assistant loads up to 50 recen
 The model suggests actions. Account data is queried with the authenticated customer ID. Recommendations use the first 60 public provider-backed results per search term and show up to three matching options. The existing quote and order screens and ticket endpoints handle explicit confirmations. POST /api/v1/customer-assistant/receipt links the resulting account-owned record to its turn. The orders and support pages remain authoritative if a receipt cannot be linked.
 
 Run `node tests/customer-assistant.mjs` with QA_URL and ADMIN_URL pointing to local Vite servers. The browser test intercepts API requests, including charges and tickets. API tests use isolated SQLite fixtures and simulated provider responses.
+
+
+Production SEO builds generate localized static HTML alongside the application. See [SEO_IMPLEMENTATION.md](../../SEO_IMPLEMENTATION.md) for deployment routing, search verification variables and tests. Use the checked-in Vercel routing rules; a catch-all 200 rewrite would defeat unknown-route 404 handling.

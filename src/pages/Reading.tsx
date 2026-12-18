@@ -66,7 +66,7 @@ export function HomeContent() {
           <div className="review-grid">{archivedReviews(d["client-reviews"]).slice(0, 3).map((x, i) => <article className={"review-card review-" + i} key={x.name}><div className="archive-review-figure"><img className="review-cover" src={x.image} alt="" loading="lazy" /></div><div className="review-top"><div><b>{x.name}</b></div></div><blockquote>“{x.quote}”</blockquote></article>)}</div>
           <a href="/client-reviews">عرض كل الآراء</a>
         </section></>}
-      <FAQ d={d} />
+      <SeoContent pageKey="faq" />
     </div>
   ) : (
     <State q={q} />

@@ -1,0 +1,25 @@
+.seo-content nav {
+  display: block;
+  line-height: 1.8;
+}
+.seo-content nav a {
+  display: inline-block;
+  max-width: 100%;
+  margin-block: 4px;
+  margin-inline-end: 10px;
+  overflow-wrap: break-word;
+  color: var(--accent);
+}
+.seo-content p {
+  line-height: 1.9;
+  margin-block: 10px;
+}
+.seo-content summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.seo-content a:focus-visible,
+.seo-content summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}

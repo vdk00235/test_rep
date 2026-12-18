@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { chromium } from "playwright";
 import { load } from "cheerio";
 import { pages, origin, seoLanguages, href } from "../src/seo/model.ts";
@@ -44,6 +44,7 @@ try {
     assert.equal(await page.locator("html").getAttribute("dir"), l === "ar" ? "rtl" : "ltr");
     assert.equal(await page.locator('link[rel="alternate"]').count(), 4);
     assert.ok((await page.locator("main").textContent()).includes(translations[l].sections[0][1]), url);
+    if (key === "api" && l === "fr") assert.ok(!(await page.locator("main").textContent()).includes("A server-to-server"));
     count++;
   }
   await page.goto(local + "/ar/aboutus");
@@ -58,9 +59,11 @@ try {
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `mobile ${l}`);
   }
+  await page.locator("main").evaluate(async el => { await Promise.all(el.getAnimations().map(a => a.finished)); });
   await page.screenshot({ path: "qa/seo-services-mobile.png", fullPage: true });
   await page.goto(local + "/ar/aboutus");
   await page.setViewportSize({ width: 1366, height: 900 });
+  await page.locator("main").evaluate(async el => { await Promise.all(el.getAnimations().map(a => a.finished)); });
   await page.screenshot({ path: "qa/seo-about-ar.png", fullPage: true });
   const filtered = await fetch(local + "/ar/services?service=qa-private");
   assert.match(filtered.headers.get("x-robots-tag"), /noindex/);
@@ -79,6 +82,14 @@ try {
     assert.equal(await page.locator('link[rel="canonical"]').count(), 0);
   }
   for (const key of ["not-a-page", "fr/not-a-page", "blog/invalid-slug", "assets/missing.js"]) assert.equal((await fetch(local + "/" + key)).status, 404, key);
+  const legacy = JSON.parse(await readFile("public/content.json", "utf8"));
+  for (const l of seoLanguages) for (const key of ["termsofuse", "example", "client-reviews", "updates", "child-panel", "gift", "ios", "profit", "cards", ...legacy.blog.filter(p => !pages[`blog/${p.slug}`]).map(p => `blog/${p.slug}`)]) {
+    const response = await fetch(local + `/${l}/${key}`);
+    assert.equal(response.status, 200, `legacy ${l}/${key}`);
+    assert.match(response.headers.get("x-robots-tag"), /noindex/);
+    assert.equal(load(await response.text())('link[rel="canonical"]').length, 0);
+  }
+  for (const key of ["/ar/services.html", "/fr/services/", "/en/faq/index.html"]) assert.equal((await fetch(local + key, { redirect: "manual" })).status, 308, key);
   for (const key of Object.keys(pages)) { const r = await fetch(local + "/" + key, { redirect: "manual" }); assert.equal(r.status, 308); assert.equal(r.headers.get("location"), "/ar/" + key); }
   const sitemap = load(await (await fetch(local + "/sitemap.xml")).text(), { xml: true });
   assert.equal(sitemap("url").length, count);
