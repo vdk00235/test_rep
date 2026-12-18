@@ -112,7 +112,7 @@ export const money = (v: any, c = "USD") =>
     ? "—"
     : Number(v).toLocaleString("en-US", {
         minimumFractionDigits: 2,
-        maximumFractionDigits: 6,
+        maximumFractionDigits: 2,
       }) +
       " " +
       c;
@@ -135,3 +135,4 @@ export function Fields({ data }: { data: any }) {
 export function Title({ children }: { children: ReactNode }) {
   return <h1 className="title">{children}</h1>;
 }
+
