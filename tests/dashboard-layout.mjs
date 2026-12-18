@@ -9,7 +9,9 @@ try {
   page.on("console", (m) => {
     if (m.type() === "error") console.log(m.text().slice(0, 180));
   });
-  let locale, stress;
+  let locale,
+    stress,
+    noWallet = false;
   await page.route("**/api/v1/**", (route) => {
     const url = new URL(route.request().url()),
       path = url.pathname.slice(7);
@@ -21,12 +23,24 @@ try {
       });
     if (path === "/wallets")
       return send({
-        wallets: [
-          {
-            currency: "USD",
-            available_balance: stress ? "123456.789012" : "2.00",
-          },
-        ],
+        wallets: noWallet
+          ? []
+          : [
+              {
+                currency: "USD",
+                available_balance: stress ? "123456.789012" : "2.00",
+                reserved_balance: "0.50",
+              },
+              ...(stress
+                ? [
+                    {
+                      currency: "IQD",
+                      available_balance: "12345",
+                      reserved_balance: "5",
+                    },
+                  ]
+                : []),
+            ],
       });
     if (path === "/public/metrics") return send({ site_order_count: 55 });
     if (path === "/me/account-level")
@@ -105,6 +119,19 @@ try {
       await page.evaluate(
         () => (document.documentElement.dataset.theme = "dark"),
       );
+    assert.equal(
+      await page.locator(".greeting small").isVisible(),
+      width > 720,
+    );
+    assert.equal(
+      await page.locator(".balance-owner").isVisible(),
+      width <= 720,
+    );
+    if (width <= 720) {
+      const title = await page.locator(".greeting h1").boundingBox();
+      const balance = await page.locator(".balance-card").boundingBox();
+      assert(title.y + title.height <= balance.y);
+    }
     if (width > 720) {
       const icon = await page.locator(".balance-main .tile").boundingBox();
       const amount = await page.locator(".balance-main b").boundingBox();
@@ -140,8 +167,39 @@ try {
       path: "qa/level-" + width + ".png",
       animations: "disabled",
     });
+    await page.keyboard.press("Escape");
+    await page.locator(".balance-card").click();
+    await page.locator(".funds-actions b").getByText("0.50 USD").waitFor();
+    await page.evaluate(async (dark) => {
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      await document.fonts.ready;
+    }, stress);
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    await page
+      .locator(".funds-summary")
+      .screenshot({
+        path: "qa/funds-" + width + ".png",
+        animations: "disabled",
+      });
+    if (stress) {
+      await page.locator(".funds-summary button").getByText("IQD").click();
+      assert.equal(
+        await page.locator(".funds-value").innerText(),
+        "12,345.00 IQD",
+      );
+      await page.locator(".funds-summary button").getByText("USD").click();
+    }
+    await page.locator(".funds-actions a").click();
+    await page.locator('.funds-actions a[href="/addfunds"]').waitFor();
     console.log(width, lang, "passed");
   }
+  noWallet = true;
+  await page.locator(".funds-actions a").click();
+  await page.locator(".funds-value").getByText("Unavailable").waitFor();
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

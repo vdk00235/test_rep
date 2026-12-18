@@ -458,7 +458,9 @@ footer a {
   .catalog {
     grid-template-columns: 100%;
   }
-  .summary .balance-card,
+  .summary .greeting > small {
+    display: none;
+  }
   .catalog:has(.side .spec) .side {
     grid-row: 1;
   }

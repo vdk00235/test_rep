@@ -245,7 +245,7 @@ export function Catalog({ user }: { user: any }) {
                 </button>
               ))}
             </div>
-            <form
+            {/*<form
               className="row"
               onSubmit={(e) => {
                 e.preventDefault();
@@ -262,7 +262,7 @@ export function Catalog({ user }: { user: any }) {
               <button aria-label={search}>
                 <Search />
               </button>
-            </form>
+            </form>*/}
             <label>
               {t("القسم", "Category", "Catégorie", "بەش")}
 
@@ -369,7 +369,7 @@ export function Catalog({ user }: { user: any }) {
             {!fallback && (
               <State q={manual ? owned : home ? pages : services} />
             )}
-            {home && !manual && pages.hasNextPage && (
+           { /*{home && !manual && pages.hasNextPage && (
               <button
                 disabled={pages.isFetching}
                 onClick={() => pages.fetchNextPage()}
@@ -380,7 +380,7 @@ export function Catalog({ user }: { user: any }) {
                   "Plus de services",
                 )}
               </button>
-            )}
+            )}*/}
             {pages.isFetchingNextPage && <span className="skeleton" />}
             {manual && !list.length && empty}
             <State q={detail} />

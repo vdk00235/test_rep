@@ -151,41 +151,6 @@
   font-size: 12px;
   letter-spacing: 3px;
 }
-.wallet {
-  background:
-    repeating-linear-gradient(90deg, transparent 0 2px, #ffffff06 2px 3px),
-    radial-gradient(ellipse at 0 0, #834222, transparent 55%),
-    linear-gradient(120deg, #302622, #100e0e 75%);
-  color: #fff;
-  border: 1px solid #925938;
-  border-radius: 24px;
-  justify-content: space-between;
-  padding: 20px;
-  box-shadow: 0 16px 26px -14px #2a100b8c;
-  min-height: 202px;
-  gap: 14px;
-}
-.wallet strong {
-  font: 700 11px monospace;
-  letter-spacing: 1.3px;
-  color: #e8dfdb;
-}
-.wallet small {
-  color: #dfd6ce;
-  display: block;
-}
-.amount {
-  text-align: right;
-}
-.amount b {
-  font-size: clamp(22px, 2vw, 34px);
-  font-weight: 950;
-}
-.wallet .primary {
-  min-height: 36px;
-  padding: 5px 14px;
-  border-radius: 22px;
-}
 .greeting {
   display: flex;
   flex-direction: column;
@@ -291,9 +256,6 @@ i {
   }
   .orbit img {
     padding: 3px;
-  }
-  .wallet {
-    min-height: 185px;
   }
   .greeting h1 {
     font-size: clamp(23px, 6vw, 32px);

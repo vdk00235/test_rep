@@ -10,7 +10,7 @@ import {
   money,
   date,
 } from "../components/ui";
-import { Wallet } from "../components/Visuals";
+import { Wallet, LockKeyhole, History, Plus, User } from "lucide-react";
 import { useAction, useData } from "../hooks/data";
 export function Finance({ user }: { user: any }) {
   const tx = route === "transactions",
@@ -42,32 +42,73 @@ export function Finance({ user }: { user: any }) {
   return (
     <div className="split">
       <div className="stack">
-        <Wallet pending={wallets.isPending} user={user} balance={wallet} />
-        <State q={wallets} />
-        <section className="card stack">
-          <div className="strip">
-            {wallets.data?.wallets.map((x: any) => (
-              <button
-                key={x.currency}
-                className={wallet.currency === x.currency ? "active" : ""}
-                onClick={() => {
-                  localStorage.setItem("wallet", x.currency);
-                  pick(x.currency);
-                  set(1);
-                }}
-              >
-                {x.currency}
-              </button>
-            ))}
+        <section className="funds-summary">
+          <div className="funds-overview">
+            <span className="funds-title">
+              <Wallet />
+              {t(
+                "الرصيد المتاح",
+                "Available balance",
+                "Solde disponible",
+                "باڵانسی بەردەست",
+              )}
+            </span>
+            <span className="funds-owner">
+              <User />
+              <bdi title={user?.username}>{user?.username}</bdi>
+            </span>
+            <b className="funds-value" dir="ltr" aria-live="polite">
+              {wallets.isPending ? (
+                <span className="skeleton stub" />
+              ) : wallet ? (
+                money(wallet.available_balance, wallet.currency)
+              ) : (
+                t("غير متاح", "Unavailable", "Indisponible", "بەردەست نییە")
+              )}
+            </b>
           </div>
-          <span>
-            {t("الرصيد المحجوز", "Reserved", "Réservé")} ·{" "}
-            {money(wallet?.reserved_balance, wallet?.currency)}
-          </span>
-          <a href={tx ? "/addfunds" : "/transactions"}>
-            {tx ? labels.addfunds : labels.transactions}
-          </a>
+          {wallets.data?.wallets?.length > 1 && (
+            <div className="strip">
+              {wallets.data?.wallets.map((x: any) => (
+                <button
+                  key={x.currency}
+                  aria-pressed={wallet.currency === x.currency}
+                  className={wallet.currency === x.currency ? "active" : ""}
+                  onClick={() => {
+                    localStorage.setItem("wallet", x.currency);
+                    pick(x.currency);
+                    set(1);
+                  }}
+                >
+                  {x.currency}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="funds-actions">
+            {wallet && (
+              <span>
+                <small>
+                  <LockKeyhole />
+                  {t(
+                    "الرصيد المحجوز",
+                    "Reserved balance",
+                    "Solde réservé",
+                    "باڵانسی گیراو",
+                  )}
+                </small>
+                <b dir="ltr">
+                  {money(wallet.reserved_balance, wallet.currency)}
+                </b>
+              </span>
+            )}
+            <a href={tx ? "/addfunds" : "/transactions"}>
+              {tx ? <Plus /> : <History />}
+              {tx ? labels.addfunds : labels.transactions}
+            </a>
+          </div>
         </section>
+        <State q={wallets} />
         {!tx && (
           <section className="card stack">
             <State q={catalog} />

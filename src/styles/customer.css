@@ -316,7 +316,8 @@ select option {
     grid-template-columns: 1.2fr 1.5fr 1fr;
   }
 }
-.balance-card {
+.balance-card,
+.funds-summary {
   border: 1px solid color-mix(in srgb, var(--light) 72%, var(--edge));
   background:
     radial-gradient(ellipse at bottom left, var(--tint), transparent 85%),
@@ -657,4 +658,102 @@ select option {
 .menu-level progress::-moz-progress-bar {
   background: var(--light);
   border-radius: 14px;
+}
+
+.funds-summary {
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 21px;
+  background: linear-gradient(115deg, var(--tint), var(--paper) 87%);
+}
+.funds-overview,
+.funds-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: clamp(16px, 5cqi, 23px);
+}
+.funds-title,
+.funds-owner,
+.funds-actions small,
+.funds-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 750;
+}
+.funds-title {
+  font-size: clamp(14px, 4cqi, 17px);
+}
+.funds-title svg {
+  width: 37px;
+  height: 37px;
+  padding: 7px;
+  border-radius: 12px;
+  color: var(--accent);
+  background: var(--tint);
+}
+.funds-owner {
+  max-width: 44%;
+  color: var(--muted);
+  font-size: 14px;
+}
+.funds-owner bdi {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.funds-owner svg,
+.funds-actions svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.funds-value {
+  width: 100%;
+  text-align: left;
+  font-size: clamp(25px, 8.7cqi, 40px);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+[dir="rtl"] .funds-overview .funds-value {
+  text-align: right;
+}
+.funds-summary .strip {
+  padding: 0 5cqi 14px;
+}
+.funds-actions {
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--light) 24%, var(--edge));
+  padding-block: 13px;
+}
+.funds-actions small {
+  display: flex;
+  font-size: 13px;
+}
+.funds-actions b {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  font-size: 17px;
+}
+.funds-actions a {
+  color: var(--accent);
+  background: var(--tint);
+  padding: 8px 13px;
+  min-height: 44px;
+  border-radius: 13px;
+  font-size: 14px;
+}
+.funds-actions a:hover {
+  box-shadow: inset 0 0 0 1px var(--light);
+}
+@container (max-width:310px) {
+  .funds-actions a {
+    width: 100%;
+    justify-content: center;
+  }
 }

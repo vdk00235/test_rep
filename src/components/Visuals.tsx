@@ -1,4 +1,4 @@
-import { ArrowUpRight, Plus, Nfc, PackageCheck } from "lucide-react";
+import { ArrowUpRight, PackageCheck } from "lucide-react";
 import type { CSSProperties } from "react";
 import {
   FaXTwitter,
@@ -12,7 +12,6 @@ import {
 } from "react-icons/fa6";
 import { labels, t } from "../i18n";
 import { useData } from "../hooks/data";
-import { money } from "./ui";
 const socials = [
   {
     name: "Instagram",
@@ -148,62 +147,6 @@ export function PlatformShowcase() {
         );
       })}
     </div>
-  );
-}
-export function Wallet({
-  user,
-  balance,
-  pending = false,
-}: {
-  user: any;
-  balance: any;
-  pending?: boolean;
-}) {
-  return (
-    <section className="wallet stack" dir="ltr">
-      <div className="row spread">
-        <Nfc />
-        <strong>◉ &nbsp; R S H Q</strong>
-      </div>
-      <div className="row spread">
-        <svg width="44" height="34" viewBox="0 0 44 34">
-          <defs>
-            <linearGradient id="gold" x2="1" y2=".6">
-              <stop stopColor="#a86d25" />
-              <stop offset=".5" stopColor="#ffe290" />
-              <stop offset="1" stopColor="#bf8644" />
-            </linearGradient>
-          </defs>
-          <rect width="44" height="34" rx="7" fill="url(#gold)" />
-          <path
-            d="M0 10H44M0 24H44M14 0V34M30 0V34"
-            fill="none"
-            stroke="#58381188"
-          />
-        </svg>
-        <div className="amount">
-          <small>
-            {t("الرصيد المتاح", "Available balance", "Solde disponible")}
-          </small>
-          <b>
-            {pending ? (
-              <span className="skeleton stub" />
-            ) : (
-              money(balance?.available_balance, balance?.currency)
-            )}
-          </b>
-        </div>
-      </div>
-      <div className="row spread">
-        <a className="primary" href="/addfunds">
-          <Plus />
-          {t("شحن", "Top up", "Recharger", "باڵانس")}
-        </a>
-        <strong>
-          •••• &nbsp; {user?.username ?? <span className="skeleton stub" />}
-        </strong>
-      </div>
-    </section>
   );
 }
 export function Metric() {
