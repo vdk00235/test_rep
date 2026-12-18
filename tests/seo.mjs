@@ -51,6 +51,10 @@ try {
   await page.locator('select[aria-label="Language"]').selectOption("fr");
   await page.waitForURL("**/fr/aboutus");
   assert.equal(await page.locator("html").getAttribute("dir"), "ltr");
+  await page.goto(local + "/ku/aboutus");
+  await page.locator(".seo-content").waitFor();
+  assert.match(await page.locator('meta[name="robots"]').getAttribute("content"), /noindex/);
+  assert.equal(await page.locator('link[rel="alternate"]').count(), 0);
   await page.setViewportSize({ width: 360, height: 800 });
   await mkdir("qa", { recursive: true });
   for (const l of seoLanguages) {

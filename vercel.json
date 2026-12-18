@@ -4,7 +4,7 @@
   "outputDirectory": "dist",
   "routes": [
     {
-      "src": "/(.*)",
+      "src": "^/(.*)$",
       "headers": {
         "X-Content-Type-Options": "nosniff",
         "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -13,63 +13,63 @@
       "continue": true
     },
     {
-      "src": "/assets/(.*)",
+      "src": "^/assets/(.*)$",
       "headers": {
         "Cache-Control": "public, max-age=31536000, immutable"
       },
       "continue": true
     },
     {
-      "src": "/(?:content|docs)\\.json",
+      "src": "^/(?:content|docs)\\.json$",
       "headers": {
         "X-Robots-Tag": "noindex, follow"
       },
       "continue": true
     },
     {
-      "src": "/categories/?",
+      "src": "^/categories/?$",
       "status": 308,
       "headers": {
         "Location": "/ar/services"
       }
     },
     {
-      "src": "/(ar|fr|en)/categories/?",
+      "src": "^/(ar|fr|en)/categories/?$",
       "status": 308,
       "headers": {
         "Location": "/$1/services"
       }
     },
     {
-      "src": "/platforms/?",
+      "src": "^/platforms/?$",
       "status": 308,
       "headers": {
         "Location": "/ar/services"
       }
     },
     {
-      "src": "/(ar|fr|en)/platforms/?",
+      "src": "^/(ar|fr|en)/platforms/?$",
       "status": 308,
       "headers": {
         "Location": "/$1/services"
       }
     },
     {
-      "src": "/help/?",
+      "src": "^/help/?$",
       "status": 308,
       "headers": {
         "Location": "/ar/faq"
       }
     },
     {
-      "src": "/(ar|fr|en)/help/?",
+      "src": "^/(ar|fr|en)/help/?$",
       "status": 308,
       "headers": {
         "Location": "/$1/faq"
       }
     },
     {
-      "src": "/(.*)",
+      "src": "^/(.*)$",
       "has": [
         {
           "type": "query",
@@ -82,7 +82,7 @@
       "continue": true
     },
     {
-      "src": "/(.*)",
+      "src": "^/(.*)$",
       "has": [
         {
           "type": "query",
@@ -95,7 +95,7 @@
       "continue": true
     },
     {
-      "src": "/(.*)",
+      "src": "^/(.*)$",
       "has": [
         {
           "type": "query",
@@ -108,7 +108,7 @@
       "continue": true
     },
     {
-      "src": "/(.*)",
+      "src": "^/(.*)$",
       "has": [
         {
           "type": "query",
@@ -121,7 +121,7 @@
       "continue": true
     },
     {
-      "src": "/(.*)",
+      "src": "^/(.*)$",
       "has": [
         {
           "type": "query",
@@ -134,7 +134,7 @@
       "continue": true
     },
     {
-      "src": "/(.*)",
+      "src": "^/(.*)$",
       "has": [
         {
           "type": "query",
@@ -147,7 +147,7 @@
       "continue": true
     },
     {
-      "src": "/(.*)",
+      "src": "^/(.*)$",
       "has": [
         {
           "type": "query",
@@ -160,7 +160,7 @@
       "continue": true
     },
     {
-      "src": "/(.*)",
+      "src": "^/(.*)$",
       "has": [
         {
           "type": "query",
@@ -173,7 +173,7 @@
       "continue": true
     },
     {
-      "src": "/(.*)",
+      "src": "^/(.*)$",
       "has": [
         {
           "type": "query",
@@ -186,7 +186,7 @@
       "continue": true
     },
     {
-      "src": "/(?:index.html)?",
+      "src": "^/(?:index\\.html)?$",
       "dest": "/index.html",
       "headers": {
         "X-Robots-Tag": "noindex, follow",
@@ -194,289 +194,293 @@
       }
     },
     {
-      "src": "/services(?:\\.html)?/?",
+      "src": "^/services(?:\\.html)?/?$",
       "status": 308,
       "headers": {
         "Location": "/ar/services"
       }
     },
     {
-      "src": "/(ar|fr|en)/services/(?:index.html)?",
+      "src": "^/(ar|fr|en)/services/(?:index\\.html)?$",
       "status": 308,
       "headers": {
         "Location": "/$1/services"
       }
     },
     {
-      "src": "/(ar|fr|en)/services\\.html",
+      "src": "^/(ar|fr|en)/services\\.html$",
       "status": 308,
       "headers": {
         "Location": "/$1/services"
       }
     },
     {
-      "src": "/(ar|fr|en)/services",
+      "src": "^/(ar|fr|en)/services$",
       "dest": "/$1/services/index.html"
     },
     {
-      "src": "/aboutus(?:\\.html)?/?",
+      "src": "^/aboutus(?:\\.html)?/?$",
       "status": 308,
       "headers": {
         "Location": "/ar/aboutus"
       }
     },
     {
-      "src": "/(ar|fr|en)/aboutus/(?:index.html)?",
+      "src": "^/(ar|fr|en)/aboutus/(?:index\\.html)?$",
       "status": 308,
       "headers": {
         "Location": "/$1/aboutus"
       }
     },
     {
-      "src": "/(ar|fr|en)/aboutus\\.html",
+      "src": "^/(ar|fr|en)/aboutus\\.html$",
       "status": 308,
       "headers": {
         "Location": "/$1/aboutus"
       }
     },
     {
-      "src": "/(ar|fr|en)/aboutus",
+      "src": "^/(ar|fr|en)/aboutus$",
       "dest": "/$1/aboutus/index.html"
     },
     {
-      "src": "/faq(?:\\.html)?/?",
+      "src": "^/faq(?:\\.html)?/?$",
       "status": 308,
       "headers": {
         "Location": "/ar/faq"
       }
     },
     {
-      "src": "/(ar|fr|en)/faq/(?:index.html)?",
+      "src": "^/(ar|fr|en)/faq/(?:index\\.html)?$",
       "status": 308,
       "headers": {
         "Location": "/$1/faq"
       }
     },
     {
-      "src": "/(ar|fr|en)/faq\\.html",
+      "src": "^/(ar|fr|en)/faq\\.html$",
       "status": 308,
       "headers": {
         "Location": "/$1/faq"
       }
     },
     {
-      "src": "/(ar|fr|en)/faq",
+      "src": "^/(ar|fr|en)/faq$",
       "dest": "/$1/faq/index.html"
     },
     {
-      "src": "/api(?:\\.html)?/?",
+      "src": "^/api(?:\\.html)?/?$",
       "status": 308,
       "headers": {
         "Location": "/ar/api"
       }
     },
     {
-      "src": "/(ar|fr|en)/api/(?:index.html)?",
+      "src": "^/(ar|fr|en)/api/(?:index\\.html)?$",
       "status": 308,
       "headers": {
         "Location": "/$1/api"
       }
     },
     {
-      "src": "/(ar|fr|en)/api\\.html",
+      "src": "^/(ar|fr|en)/api\\.html$",
       "status": 308,
       "headers": {
         "Location": "/$1/api"
       }
     },
     {
-      "src": "/(ar|fr|en)/api",
+      "src": "^/(ar|fr|en)/api$",
       "dest": "/$1/api/index.html"
     },
     {
-      "src": "/blog(?:\\.html)?/?",
+      "src": "^/blog(?:\\.html)?/?$",
       "status": 308,
       "headers": {
         "Location": "/ar/blog"
       }
     },
     {
-      "src": "/(ar|fr|en)/blog/(?:index.html)?",
+      "src": "^/(ar|fr|en)/blog/(?:index\\.html)?$",
       "status": 308,
       "headers": {
         "Location": "/$1/blog"
       }
     },
     {
-      "src": "/(ar|fr|en)/blog\\.html",
+      "src": "^/(ar|fr|en)/blog\\.html$",
       "status": 308,
       "headers": {
         "Location": "/$1/blog"
       }
     },
     {
-      "src": "/(ar|fr|en)/blog",
+      "src": "^/(ar|fr|en)/blog$",
       "dest": "/$1/blog/index.html"
     },
     {
-      "src": "/blog/bestwebsitefollowiraq(?:\\.html)?/?",
+      "src": "^/blog/bestwebsitefollowiraq(?:\\.html)?/?$",
       "status": 308,
       "headers": {
         "Location": "/ar/blog/bestwebsitefollowiraq"
       }
     },
     {
-      "src": "/(ar|fr|en)/blog/bestwebsitefollowiraq/(?:index.html)?",
+      "src": "^/(ar|fr|en)/blog/bestwebsitefollowiraq/(?:index\\.html)?$",
       "status": 308,
       "headers": {
         "Location": "/$1/blog/bestwebsitefollowiraq"
       }
     },
     {
-      "src": "/(ar|fr|en)/blog/bestwebsitefollowiraq\\.html",
+      "src": "^/(ar|fr|en)/blog/bestwebsitefollowiraq\\.html$",
       "status": 308,
       "headers": {
         "Location": "/$1/blog/bestwebsitefollowiraq"
       }
     },
     {
-      "src": "/(ar|fr|en)/blog/bestwebsitefollowiraq",
+      "src": "^/(ar|fr|en)/blog/bestwebsitefollowiraq$",
       "dest": "/$1/blog/bestwebsitefollowiraq/index.html"
     },
     {
-      "src": "/blog/cheapest-site-buy-instagram(?:\\.html)?/?",
+      "src": "^/blog/cheapest-site-buy-instagram(?:\\.html)?/?$",
       "status": 308,
       "headers": {
         "Location": "/ar/blog/cheapest-site-buy-instagram"
       }
     },
     {
-      "src": "/(ar|fr|en)/blog/cheapest-site-buy-instagram/(?:index.html)?",
+      "src": "^/(ar|fr|en)/blog/cheapest-site-buy-instagram/(?:index\\.html)?$",
       "status": 308,
       "headers": {
         "Location": "/$1/blog/cheapest-site-buy-instagram"
       }
     },
     {
-      "src": "/(ar|fr|en)/blog/cheapest-site-buy-instagram\\.html",
+      "src": "^/(ar|fr|en)/blog/cheapest-site-buy-instagram\\.html$",
       "status": 308,
       "headers": {
         "Location": "/$1/blog/cheapest-site-buy-instagram"
       }
     },
     {
-      "src": "/(ar|fr|en)/blog/cheapest-site-buy-instagram",
+      "src": "^/(ar|fr|en)/blog/cheapest-site-buy-instagram$",
       "dest": "/$1/blog/cheapest-site-buy-instagram/index.html"
     },
     {
-      "src": "/blog/site-to-increase-youtube-views(?:\\.html)?/?",
+      "src": "^/blog/site-to-increase-youtube-views(?:\\.html)?/?$",
       "status": 308,
       "headers": {
         "Location": "/ar/blog/site-to-increase-youtube-views"
       }
     },
     {
-      "src": "/(ar|fr|en)/blog/site-to-increase-youtube-views/(?:index.html)?",
+      "src": "^/(ar|fr|en)/blog/site-to-increase-youtube-views/(?:index\\.html)?$",
       "status": 308,
       "headers": {
         "Location": "/$1/blog/site-to-increase-youtube-views"
       }
     },
     {
-      "src": "/(ar|fr|en)/blog/site-to-increase-youtube-views\\.html",
+      "src": "^/(ar|fr|en)/blog/site-to-increase-youtube-views\\.html$",
       "status": 308,
       "headers": {
         "Location": "/$1/blog/site-to-increase-youtube-views"
       }
     },
     {
-      "src": "/(ar|fr|en)/blog/site-to-increase-youtube-views",
+      "src": "^/(ar|fr|en)/blog/site-to-increase-youtube-views$",
       "dest": "/$1/blog/site-to-increase-youtube-views/index.html"
     },
     {
-      "src": "/blog/thebestwebsitetoincreaseinstagramfollowers(?:\\.html)?/?",
+      "src": "^/blog/thebestwebsitetoincreaseinstagramfollowers(?:\\.html)?/?$",
       "status": 308,
       "headers": {
         "Location": "/ar/blog/thebestwebsitetoincreaseinstagramfollowers"
       }
     },
     {
-      "src": "/(ar|fr|en)/blog/thebestwebsitetoincreaseinstagramfollowers/(?:index.html)?",
+      "src": "^/(ar|fr|en)/blog/thebestwebsitetoincreaseinstagramfollowers/(?:index\\.html)?$",
       "status": 308,
       "headers": {
         "Location": "/$1/blog/thebestwebsitetoincreaseinstagramfollowers"
       }
     },
     {
-      "src": "/(ar|fr|en)/blog/thebestwebsitetoincreaseinstagramfollowers\\.html",
+      "src": "^/(ar|fr|en)/blog/thebestwebsitetoincreaseinstagramfollowers\\.html$",
       "status": 308,
       "headers": {
         "Location": "/$1/blog/thebestwebsitetoincreaseinstagramfollowers"
       }
     },
     {
-      "src": "/(ar|fr|en)/blog/thebestwebsitetoincreaseinstagramfollowers",
+      "src": "^/(ar|fr|en)/blog/thebestwebsitetoincreaseinstagramfollowers$",
       "dest": "/$1/blog/thebestwebsitetoincreaseinstagramfollowers/index.html"
     },
     {
-      "src": "/blog/tik-tok-views-increase(?:\\.html)?/?",
+      "src": "^/blog/tik-tok-views-increase(?:\\.html)?/?$",
       "status": 308,
       "headers": {
         "Location": "/ar/blog/tik-tok-views-increase"
       }
     },
     {
-      "src": "/(ar|fr|en)/blog/tik-tok-views-increase/(?:index.html)?",
+      "src": "^/(ar|fr|en)/blog/tik-tok-views-increase/(?:index\\.html)?$",
       "status": 308,
       "headers": {
         "Location": "/$1/blog/tik-tok-views-increase"
       }
     },
     {
-      "src": "/(ar|fr|en)/blog/tik-tok-views-increase\\.html",
+      "src": "^/(ar|fr|en)/blog/tik-tok-views-increase\\.html$",
       "status": 308,
       "headers": {
         "Location": "/$1/blog/tik-tok-views-increase"
       }
     },
     {
-      "src": "/(ar|fr|en)/blog/tik-tok-views-increase",
+      "src": "^/(ar|fr|en)/blog/tik-tok-views-increase$",
       "dest": "/$1/blog/tik-tok-views-increase/index.html"
     },
     {
-      "src": "/blog/cheapest-server-selling-followers(?:\\.html)?/?",
+      "src": "^/blog/cheapest-server-selling-followers(?:\\.html)?/?$",
       "status": 308,
       "headers": {
         "Location": "/ar/blog/cheapest-server-selling-followers"
       }
     },
     {
-      "src": "/(ar|fr|en)/blog/cheapest-server-selling-followers/(?:index.html)?",
+      "src": "^/(ar|fr|en)/blog/cheapest-server-selling-followers/(?:index\\.html)?$",
       "status": 308,
       "headers": {
         "Location": "/$1/blog/cheapest-server-selling-followers"
       }
     },
     {
-      "src": "/(ar|fr|en)/blog/cheapest-server-selling-followers\\.html",
+      "src": "^/(ar|fr|en)/blog/cheapest-server-selling-followers\\.html$",
       "status": 308,
       "headers": {
         "Location": "/$1/blog/cheapest-server-selling-followers"
       }
     },
     {
-      "src": "/(ar|fr|en)/blog/cheapest-server-selling-followers",
+      "src": "^/(ar|fr|en)/blog/cheapest-server-selling-followers$",
       "dest": "/$1/blog/cheapest-server-selling-followers/index.html"
     },
     {
-      "src": "/ref/(.*)",
-      "dest": "https://api.rshqiq.com/ref/$1"
+      "src": "^/ref/(.*)$",
+      "dest": "/index.html",
+      "headers": {
+        "X-Robots-Tag": "noindex, follow",
+        "Cache-Control": "private, no-store"
+      }
     },
     {
       "handle": "filesystem"
     },
     {
-      "src": "/(?:ar|fr|en|ku)/?",
+      "src": "^/(?:ar|fr|en|ku)/?$",
       "dest": "/index.html",
       "headers": {
         "X-Robots-Tag": "noindex, follow",
@@ -484,7 +488,7 @@
       }
     },
     {
-      "src": "/(?:ar/|fr/|en/|ku/)?(?:dashboard|account|account-level|orders|massorder|addfunds|transactions|notifications|support|assistant|affiliates|withdraw|logout|login|signup|verify-email|resetpassword|termsofuse|example|client-reviews|updates|child-panel|gift|ios|profit|cards|proton|add-funds|wallet|settings|profile|help|profit\\.mobile-preview|terms|platforms|categories|index|indexce51|tickets|order|ence51)(?:\\.html)?/?",
+      "src": "^/(?:ar/|fr/|en/|ku/)?(?:dashboard|account|account-level|orders|massorder|addfunds|transactions|notifications|support|assistant|affiliates|withdraw|logout|login|signup|verify-email|resetpassword|termsofuse|example|client-reviews|updates|child-panel|gift|ios|profit|cards|proton|add-funds|wallet|settings|profile|help|profit\\.mobile-preview|terms|platforms|categories|index|indexce51|tickets|order|ence51)(?:\\.html)?/?$",
       "dest": "/index.html",
       "headers": {
         "X-Robots-Tag": "noindex, follow",
@@ -492,7 +496,7 @@
       }
     },
     {
-      "src": "/(?:ar/|fr/|en/|ku/)?services/[^/]+/?",
+      "src": "^/(?:ar/|fr/|en/|ku/)?services/[^/]+/?$",
       "dest": "/index.html",
       "headers": {
         "X-Robots-Tag": "noindex, follow",
@@ -500,21 +504,21 @@
       }
     },
     {
-      "src": "/(?:ar/|fr/|en/|ku/)?blog/(bestwebsitefollowiraq|charging-wrenches-in-pubg|cheapest-server-selling-followers|cheapest-site-buy-instagram|facebook-followers-increase|folo-iraq-2026|increase-facebook-likes|increase-facebook-page-1000-fans|increase-likes-instgram|increase-likes-tik-tok|increase-number-of-youtube-channel-subscribers|increase-snapchat-followers-1000-followers|increase-the-number-comments-facebook|increase-tik-tok-followers|increase-twitter-followers|increaseyourtiktokfollowersinarealandfastway|onehourofviewingand1000subscribers|site-to-increase-followers-of-kwai|site-to-increase-youtube-views|thebestwebsitetoincreaseinstagramfollowers|tik-tok-views-increase|yalla-ludo-recharge-site)/?",
+      "src": "^/(?:ar/|fr/|en/|ku/)?blog/(bestwebsitefollowiraq|charging-wrenches-in-pubg|cheapest-server-selling-followers|cheapest-site-buy-instagram|facebook-followers-increase|folo-iraq-2026|increase-facebook-likes|increase-facebook-page-1000-fans|increase-likes-instgram|increase-likes-tik-tok|increase-number-of-youtube-channel-subscribers|increase-snapchat-followers-1000-followers|increase-the-number-comments-facebook|increase-tik-tok-followers|increase-twitter-followers|increaseyourtiktokfollowersinarealandfastway|onehourofviewingand1000subscribers|site-to-increase-followers-of-kwai|site-to-increase-youtube-views|thebestwebsitetoincreaseinstagramfollowers|tik-tok-views-increase|yalla-ludo-recharge-site)/?$",
       "dest": "/index.html",
       "headers": {
         "X-Robots-Tag": "noindex, follow"
       }
     },
     {
-      "src": "/ku/(?:services|aboutus|faq|api|blog)/?",
+      "src": "^/ku/(?:services|aboutus|faq|api|blog)/?$",
       "dest": "/index.html",
       "headers": {
         "X-Robots-Tag": "noindex, follow"
       }
     },
     {
-      "src": "/(?:ar/|fr/|en/|ku/)?orders/[^/]+/?",
+      "src": "^/(?:ar/|fr/|en/|ku/)?orders/[^/]+/?$",
       "dest": "/index.html",
       "headers": {
         "X-Robots-Tag": "noindex, follow",
@@ -522,7 +526,7 @@
       }
     },
     {
-      "src": "/(.*)",
+      "src": "^/(.*)$",
       "dest": "/404.html",
       "status": 404,
       "headers": {
