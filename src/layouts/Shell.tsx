@@ -4,6 +4,7 @@ import {
   PiWalletDuotone,
   PiClipboardTextDuotone,
   PiRobotDuotone,
+  PiUserCircleDuotone,
 } from "react-icons/pi";
 import { useState, useRef, type ReactNode } from "react";
 import {
@@ -125,7 +126,7 @@ export function Shell({
         {mobile && (
           <>
             <div className="row spread">
-              <h2>{t("القائمة", "Menu", "Menu")}</h2>
+              <h2>{t("الملف", "Profile", "Profil")}</h2>
               <button
                 onClick={() => drawer.current?.close()}
                 aria-label="Close"
@@ -449,7 +450,7 @@ export function Shell({
             {["menu", "dashboard", "addfunds", "orders", "assistant"].map(
               (k, i) => {
                 const Icon = [
-                  PiSquaresFourDuotone,
+                  PiUserCircleDuotone,
                   PiShoppingBagOpenDuotone,
                   PiWalletDuotone,
                   PiClipboardTextDuotone,
