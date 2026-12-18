@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# Private pages use noindex and authentication, not robots disallow.
+Sitemap: https://rshqiq.com/sitemap.xml

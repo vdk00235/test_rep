@@ -1,0 +1,42 @@
+# RSHQ
+
+> RSHQ is a social media services catalog with account-based ordering, order tracking and balance management.
+
+The public site is https://rshqiq.com. Arabic, French and English are available. Consult the current catalog for availability; do not infer delivery guarantees, prices or payment methods from archived pages. Private account data and checkout URLs are not public reference material.
+
+## Public references
+- [خدمات السوشيال ميديا | RSHQ رشق](https://rshqiq.com/ar/services): تصفح خدمات السوشيال ميديا في RSHQ. راجع وصف الخدمة والكمية والسعر المتاح قبل الطلب، وتابع الطلبات والرصيد من حسابك.
+- [Services de réseaux sociaux | RSHQ](https://rshqiq.com/fr/services): Consultez les services de réseaux sociaux sur RSHQ. Comparez les descriptions, quantités et tarifs disponibles avant de commander et suivez vos commandes.
+- [Social media services | RSHQ](https://rshqiq.com/en/services): Browse social media services on RSHQ. Compare service descriptions, quantity limits and available prices before ordering, then track orders through your account.
+- [عن منصة RSHQ رشق](https://rshqiq.com/ar/aboutus): تعرف على RSHQ رشق: منصة لاستعراض خدمات السوشيال ميديا وإدارة الطلبات والرصيد، مع واجهة بالعربية والفرنسية والإنجليزية.
+- [À propos de RSHQ](https://rshqiq.com/fr/aboutus): Découvrez RSHQ, une plateforme de services de réseaux sociaux pour consulter le catalogue, gérer les commandes et le solde en arabe, français et anglais.
+- [About RSHQ](https://rshqiq.com/en/aboutus): Learn about RSHQ, a social media services platform for browsing the catalog, managing orders and account balance in Arabic, French and English.
+- [أسئلة الخدمات والطلبات والرصيد | RSHQ](https://rshqiq.com/ar/faq): إجابات عن اختيار خدمات RSHQ وإرسال الطلبات ومتابعة حالتها ومعرفة وسائل شحن الرصيد المتاحة والتواصل مع الدعم.
+- [Questions sur les commandes et le solde | RSHQ](https://rshqiq.com/fr/faq): Trouvez des réponses pour choisir un service RSHQ, passer et suivre une commande, consulter les moyens de recharge et contacter l’assistance.
+- [Orders and account balance FAQ | RSHQ](https://rshqiq.com/en/faq): Find answers about choosing RSHQ services, placing and tracking orders, checking available account funding methods and contacting support.
+- [توثيق واجهة RSHQ API](https://rshqiq.com/ar/api): دليل RSHQ API للتكامل من الخادم: استعراض الخدمات والحقول والرصيد وإنشاء الطلبات ومتابعتها. احفظ مفاتيح API على الخادم فقط.
+- [Documentation de l’API RSHQ](https://rshqiq.com/fr/api): Guide d’intégration serveur de l’API RSHQ : services, champs, solde, création et suivi des commandes. Conservez les clés API uniquement sur le serveur.
+- [RSHQ API documentation](https://rshqiq.com/en/api): Server integration guide for the RSHQ API: services, input fields, balance, order creation and tracking. Keep API keys in a server environment only.
+- [أدلة اختيار خدمات السوشيال ميديا | RSHQ](https://rshqiq.com/ar/blog): أدلة RSHQ لمقارنة خدمات إنستغرام وتيك توك ويوتيوب وسناب شات وفهم متطلبات الطلب وحدود الكمية والتكلفة قبل الاختيار.
+- [Guides des services de réseaux sociaux | RSHQ](https://rshqiq.com/fr/blog): Guides RSHQ pour comparer les services Instagram, TikTok, YouTube et Snapchat, comprendre les exigences, quantités et coûts avant de choisir.
+- [Social media service guides | RSHQ](https://rshqiq.com/en/blog): RSHQ guides to comparing Instagram, TikTok, YouTube and Snapchat services and understanding order requirements, quantity limits and costs before choosing.
+- [كيف تختار خدمة مناسبة لمتابعي سناب شات؟ | RSHQ](https://rshqiq.com/ar/blog/bestwebsitefollowiraq): حدد هدف الحساب قبل مقارنة الخدمات. راجع الجمهور المقصود ومتطلبات الرابط ووصف الخدمة وحدود الكمية.
+- [Comment choisir un service d’abonnés Snapchat ? | RSHQ](https://rshqiq.com/fr/blog/bestwebsitefollowiraq): Définissez l’objectif du compte avant de comparer les services. Vérifiez le public visé, le lien requis, la description et les limites de quantité.
+- [How to choose a Snapchat follower service | RSHQ](https://rshqiq.com/en/blog/bestwebsitefollowiraq): Define your account’s goal before comparing services. Check the intended audience, required link, service description and quantity limits.
+- [كيف تقارن تكلفة خدمات إنستغرام؟ | RSHQ](https://rshqiq.com/ar/blog/cheapest-site-buy-instagram): لا تعتمد على أقل سعر وحده. راجع نوع الخدمة والكمية ومتطلبات الحساب قبل مقارنة التكلفة النهائية.
+- [Comment comparer le coût des services Instagram ? | RSHQ](https://rshqiq.com/fr/blog/cheapest-site-buy-instagram): Ne vous fondez pas uniquement sur le prix le plus bas. Vérifiez le type de service, la quantité et les exigences du compte avant de comparer le coût final.
+- [How to compare Instagram service costs | RSHQ](https://rshqiq.com/en/blog/cheapest-site-buy-instagram): Do not rely on the lowest price alone. Check service type, quantity and account requirements before comparing the final cost.
+- [كيف تختار خدمة مشاهدات يوتيوب؟ | RSHQ](https://rshqiq.com/ar/blog/site-to-increase-youtube-views): حدد الفيديو والهدف قبل مراجعة خدمات المشاهدات. تحقق من نوع الرابط والكمية المطلوبة ووصف الخدمة.
+- [Comment choisir un service de vues YouTube ? | RSHQ](https://rshqiq.com/fr/blog/site-to-increase-youtube-views): Définissez la vidéo et votre objectif avant de consulter les services de vues. Vérifiez le type de lien, la quantité et la description.
+- [How to choose a YouTube views service | RSHQ](https://rshqiq.com/en/blog/site-to-increase-youtube-views): Identify the video and your goal before reviewing view services. Check the link type, quantity and service description.
+- [كيف تختار خدمة متابعين لإنستغرام؟ | RSHQ](https://rshqiq.com/ar/blog/thebestwebsitetoincreaseinstagramfollowers): ابدأ بهدف واضح لحسابك ثم راجع وصف الخدمة والجمهور ومتطلبات الحساب وحدود الكمية.
+- [Comment choisir un service d’abonnés Instagram ? | RSHQ](https://rshqiq.com/fr/blog/thebestwebsitetoincreaseinstagramfollowers): Commencez par un objectif clair puis vérifiez la description, le public, les exigences du compte et les limites de quantité.
+- [How to choose an Instagram follower service | RSHQ](https://rshqiq.com/en/blog/thebestwebsitetoincreaseinstagramfollowers): Start with a clear account goal, then review the description, audience, account requirements and quantity limits.
+- [كيف تقارن خدمات مشاهدات تيك توك؟ | RSHQ](https://rshqiq.com/ar/blog/tik-tok-views-increase): حدد الفيديو والهدف من الطلب، ثم قارن وصف الخدمات وحدود الكمية والتكلفة المتاحة.
+- [Comment comparer les services de vues TikTok ? | RSHQ](https://rshqiq.com/fr/blog/tik-tok-views-increase): Définissez la vidéo et l’objectif, puis comparez les descriptions, les limites de quantité et les coûts disponibles.
+- [How to compare TikTok view services | RSHQ](https://rshqiq.com/en/blog/tik-tok-views-increase): Identify the video and the order’s goal, then compare descriptions, quantity limits and available costs.
+- [كيف تقارن لوحات خدمات السوشيال ميديا؟ | RSHQ](https://rshqiq.com/ar/blog/cheapest-server-selling-followers): راجع الخدمات المتاحة ومتطلبات الطلب ووضوح الأسعار وإمكان متابعة حالة الطلب قبل اختيار لوحة الخدمات.
+- [Comment comparer les panels de services sociaux ? | RSHQ](https://rshqiq.com/fr/blog/cheapest-server-selling-followers): Examinez les services disponibles, les données requises, la clarté des prix et le suivi des commandes avant de choisir un panel.
+- [How to compare social media service panels | RSHQ](https://rshqiq.com/en/blog/cheapest-server-selling-followers): Review available services, required inputs, price clarity and order tracking before choosing a panel.
+
+This optional file is guidance, not an indexing protocol or guarantee of inclusion in AI answers.

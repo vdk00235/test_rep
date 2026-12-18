@@ -6,6 +6,8 @@ import { t, lang, labels, route, slug, search, empty } from "../i18n";
 import { State, CopyText } from "../components/ui";
 import { PlatformShowcase } from "../components/Visuals";
 import { Keys } from "./Account";
+import { SeoContent } from "../seo/Content";
+import { pages, type SeoLanguage } from "../seo/model";
 function useBook(name = "content") {
   return useQuery({
     queryKey: [name],
@@ -31,7 +33,7 @@ function Blocks({ items }: { items: string[][] }) {
 }
 function FAQ({ d }: { d: any }) {
   return (
-    <section className="card stack" dir="rtl">
+    <section className="card stack" dir="rtl" lang="ar">
       <h2>{labels.faq}</h2>
       {d.faq.map(([x, y]: string[]) => (
         <details key={x}>
@@ -76,6 +78,7 @@ function Docs({ user }: { user: any }) {
   return (
     <div className="stack">
       {user && <Keys />}
+      <SeoContent />
       <State q={q} />
       {d && (
         <section className="card stack">
@@ -162,7 +165,8 @@ export function Reading({ user }: { user: any }) {
   if (route === "blog") {
     const items = d.blog
       .filter((x: any) => !slug || x.slug === slug)
-      .map((x: any) => ({ ...x, body: x[lang]?.length ? x[lang] : x.ar }))
+      .filter((x: any) => lang === "ar" || slug || !!pages[`blog/${x.slug}`]?.[lang as SeoLanguage])
+      .map((x: any) => ({ ...x, body: pages[`blog/${x.slug}`]?.[lang as SeoLanguage]?.sections.flatMap(([h, p]) => [["h", h], ["p", p]]) || (x[lang]?.length ? x[lang] : x.ar) }))
       .filter((x: any) =>
         x.body.some((b: string[]) =>
           b[1].toLowerCase().includes(term.toLowerCase()),
@@ -170,6 +174,7 @@ export function Reading({ user }: { user: any }) {
       );
     return (
       <div className="stack">
+        {!slug && <SeoContent />}
         {!slug && (
           <input
             type="search"
@@ -186,7 +191,7 @@ export function Reading({ user }: { user: any }) {
               <article key={x.slug} className="card">
                 <a href="/blog">{labels.blog}</a>
                 {x.image && (
-                  <img className="cover" src={x.image} alt="" />
+                  <img className="cover" src={x.image} alt={x.body[0]?.[1] || ""} width="1200" height="630" />
                 )}
                 <Blocks items={x.body} />
                 <a className="primary" href="/services">
@@ -200,7 +205,7 @@ export function Reading({ user }: { user: any }) {
                 href={"/blog/" + x.slug}
               >
                 {x.image ? (
-                  <img className="cover" src={x.image} loading="lazy" alt="" />
+                  <img className="cover" src={x.image} loading="lazy" alt={x.body[0]?.[1] || ""} width="1200" height="630" />
                 ) : (
                   <div className="cover dots editorial">
                     <img width="54" src="/mark.svg" alt="" />
@@ -218,7 +223,7 @@ export function Reading({ user }: { user: any }) {
     );
   }
   return (
-    <article className="card reading stack">
+    <article className="card reading stack" lang="ar" dir="rtl">
       {route === "ios" && <img alt="iOS" src="/ios.png" />}
       {["cards", "child-panel", "proton"].includes(route) && (
         <p>

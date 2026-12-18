@@ -82,7 +82,7 @@ const groups = [
     ["transactions", ArrowLeftRight],
   ],
 ] as const;
-const publicLinks = ["login", "services", "blog", "api", "faq", "termsofuse"];
+const publicLinks = ["login", "services", "blog", "api", "faq", "termsofuse", "aboutus"];
 export function Shell({
   user,
   children,
@@ -234,6 +234,7 @@ export function Shell({
                     Code,
                     MessagesSquare,
                     ShieldCheck,
+                    Info,
                   ][publicLinks.indexOf(k)];
                   return (
                     <a className="public-drawer-link" href={"/" + k} key={k}>
@@ -354,8 +355,9 @@ export function Shell({
                 onChange={(e) => {
                   localStorage.setItem("language", e.target.value);
                   location.href =
-                    location.pathname.replace(/^\/(ar|en|ku|fr)(?=\/|$)/, "") +
-                      location.search || "/";
+                    "/" + e.target.value +
+                    (location.pathname.replace(/^\/(ar|en|ku|fr)(?=\/|$)/, "") || "/") +
+                    location.search;
                 }}
               >
                 {langs.map((l, i) => (

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { route, labels, slug, t } from "./i18n";
 import { CheckingSession, useAction, useData } from "./hooks/data";
 import { Shell } from "./layouts/Shell";
@@ -6,13 +6,19 @@ import { Feedback, State, Title } from "./components/ui";
 import { Auth } from "./pages/Auth";
 import { ServicePage } from "./pages/ServicePage";
 import { Catalog } from "./pages/Catalog";
-import { Orders, Bulk } from "./pages/Orders";
-import { Finance, Affiliate } from "./pages/Finance";
 import { Account, Levels } from "./pages/Account";
-import { Assistant } from "./pages/Assistant";
 import { Activity } from "./pages/Activity";
 import { Reading } from "./pages/Reading";
 import { api, ApiError, base } from "./api/client";
+import { SeoContent } from "./seo/Content";
+import { applySeo, localizePublicLinks } from "./seo/runtime";
+import { pages, type SeoLanguage } from "./seo/model";
+import { lang } from "./i18n";
+const Orders = lazy(() => import("./pages/Orders").then(m => ({ default: m.Orders })));
+const Bulk = lazy(() => import("./pages/Orders").then(m => ({ default: m.Bulk })));
+const Finance = lazy(() => import("./pages/Finance").then(m => ({ default: m.Finance })));
+const Affiliate = lazy(() => import("./pages/Finance").then(m => ({ default: m.Affiliate })));
+const Assistant = lazy(() => import("./pages/Assistant").then(m => ({ default: m.Assistant })));
 function Logout() {
   const a = useAction();
   return (
@@ -51,6 +57,7 @@ const restricted = [
   "logout",
 ].includes(route);
 export function App() {
+  useEffect(() => { applySeo(); return localizePublicLinks(); }, []);
   const q = useData(auth && route !== "login" ? "" : "/auth/me");
   // React Query retains old data when a background session check fails.
   const expired = q.error instanceof ApiError && q.error.status === 401;
@@ -66,8 +73,6 @@ export function App() {
     if (user) localStorage.setItem("customer-layout", "1");
     if (expired) localStorage.removeItem("customer-layout");
   }, [user, expired]);
-  document.title =
-    restricted && !user ? "RSHQ" : (labels[route] || "RSHQ") + " · RSHQ";
   if (route === "ref" && slug) {
     location.replace(
       base.replace(/\/api\/v1$/, "") + "/ref/" + encodeURIComponent(slug),
@@ -94,7 +99,7 @@ export function App() {
     <CheckingSession.Provider value={customer && !user}>
       <Shell user={user} customer={customer}>
         {!auth && route !== "assistant" && route !== "dashboard" && (
-          <Title>{labels[route] || "RSHQ"}</Title>
+          <Title>{pages[slug ? `${route}/${slug}` : route]?.[lang as SeoLanguage]?.title || labels[route] || "404"}</Title>
         )}
         {route === "login" && q.error && !expired && (
           <div className="error" role="alert">
@@ -112,7 +117,9 @@ export function App() {
             </button>
           </div>
         )}
-        {route === "logout" ? (
+        {route === "services" && !slug && <SeoContent />}
+        <Suspense fallback={<State q={{ isFetching: true }} />}>
+        {(["aboutus", "faq"].includes(route) || route === "blog" && !!slug && !!pages[`blog/${slug}`]?.[lang as SeoLanguage]) ? <SeoContent /> : route === "logout" ? (
           <Logout />
         ) : auth ? (
           <Auth />
@@ -141,6 +148,7 @@ export function App() {
         ) : (
           <Reading user={user} />
         )}
+        </Suspense>
       </Shell>
     </CheckingSession.Provider>
   );

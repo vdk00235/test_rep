@@ -6,7 +6,10 @@ const path = location.pathname
   .filter(Boolean);
 export const langs = ["ar", "en", "fr", "ku"];
 const prefix = langs.includes(path[0]) ? path.shift() : null;
-export const lang = prefix || localStorage.getItem("language") || "ar";
+// Public URLs have deterministic content, independent of a previous visitor's preference.
+const publicRoutes = ["services", "aboutus", "faq", "api", "blog", "termsofuse", "example", "client-reviews", "updates", "ios", "gift", "cards", "profit", "child-panel"];
+const saved = localStorage.getItem("language");
+export const lang = prefix || (publicRoutes.includes(path[0]) ? "ar" : saved && langs.includes(saved) ? saved : "ar");
 if (prefix) localStorage.setItem("language", prefix);
 document.documentElement.lang = lang;
 document.documentElement.dir = ["ar", "ku"].includes(lang) ? "rtl" : "ltr";
