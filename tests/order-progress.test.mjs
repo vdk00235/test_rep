@@ -21,4 +21,8 @@ test("Completion, unknown and failure hide the progress bar", () => {
   for (const status of ["pending", "processing", "partial", "cancelled", "needs_review"]) {
     assert.equal(orderProgress({ status, quantity: 1000 }).showBar, true);
   }
+  const failed = orderProgress({ status: "failed", quantity: 10, completed_quantity: 0, remaining_quantity: 10 });
+  assert.equal(failed.known, true);
+  assert.equal(failed.percent, 0);
+  assert.equal(failed.showBar, false);
 });

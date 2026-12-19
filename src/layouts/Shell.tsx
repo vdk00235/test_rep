@@ -59,14 +59,11 @@ const groups = [
     ["assistant", PiRobotDuotone],
   ],
   [
+    ["api", Code],
     ["child-panel", Store],
     /*["affiliates", Users],*/
     ["support", Headphones],
     ["account-level", Crown],
-  ],
-  [
-    ["api", Code],
-    ["gift", Gift],
   ],
   [
   
@@ -186,11 +183,6 @@ export function Shell({
                   [
                     t("روابط رئيسية", "Main links", "Navigation"),
                     t("الحساب والدعم", "Account & support", "Compte et aide"),
-                    t(
-                      "أدوات وخدمات",
-                      "Tools and services",
-                      "Outils et services",
-                    ),
                     t("المزيد", "More", "Plus"),
                     t(
                       "الإعدادات والرصيد",

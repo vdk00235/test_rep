@@ -24,7 +24,7 @@ try {
       return send({ total: 5, page: 1, page_size: 25, items: [
         { id: "order-live", status: completed ? "completed" : "processing", quantity: 1000, completed_quantity: 1000 - remaining, remaining_quantity: remaining, progress_percent: (1000 - remaining) / 10, progress_updated_at: new Date().toISOString(), service_name: "مشاهدات فيديو تيك توك" },
         { id: "order-completed", status: "completed", quantity: 1500, completed_quantity: 1500, remaining_quantity: 0, service_name: "متابعون إنستغرام • ضمان ٣٠ يومًا" },
-        { id: "order-failed", status: "failed", quantity: 1500, completed_quantity: null, remaining_quantity: null, service_name: "إعجابات إنستغرام" },
+        { id: "order-failed", status: "failed", quantity: 1500, completed_quantity: 0, remaining_quantity: 1500, service_name: "إعجابات إنستغرام" },
         { id: "order-unknown", status: "submission_unknown", quantity: 1500, completed_quantity: null, remaining_quantity: null, service_name: "متابعون تيك توك" },
         { id: "order-waiting", status: "processing", quantity: 1500, completed_quantity: null, remaining_quantity: null, service_name: "مشاهدات يوتيوب" },
       ].map(x => ({ ...x, currency: "USD", customer_charge: "3.00", created_at: "2026-12-19T09:30:00Z" })) });
