@@ -7,7 +7,7 @@ import {
   PiRobotDuotone,
   PiUserCircleDuotone,
 } from "react-icons/pi";
-import { useState, useRef, type ReactNode } from "react";
+import { useState, useRef, useEffect, type ReactNode } from "react";
 import {
   ShoppingCart,
   Receipt,
@@ -97,7 +97,52 @@ export function Shell({
     drawer = useRef<HTMLDialogElement>(null),
     a = useAction();
   const wallets = useData(user ? "/wallets" : ""),
-    count = useData(user ? "/notifications/unread-count" : "", 60000);
+    count = useData(user ? "/notifications/unread-count" : "", 5000),
+    recentNotifications = useData(user ? "/notifications?page=1&page_size=25" : "", 5000),
+    seenNotifications = useRef<Set<string> | null>(null),
+    audioContext = useRef<AudioContext | null>(null);
+  useEffect(() => {
+    if (!user || !recentNotifications.data?.items) return;
+    const current = new Set<string>(recentNotifications.data.items.map((x: any) => x.id));
+    if (seenNotifications.current) {
+      const arrived = recentNotifications.data.items.some((x: any) =>
+        current.has(x.id) && !seenNotifications.current!.has(x.id));
+      if (arrived) {
+        void count.refetch();
+        const context = audioContext.current;
+        if (context?.state === "running") {
+          const now = context.currentTime;
+          for (const [frequency, start] of [[660, 0], [880, 0.11]] as const) {
+            const oscillator = context.createOscillator();
+            const gain = context.createGain();
+            oscillator.type = "sine";
+            oscillator.frequency.value = frequency;
+            gain.gain.setValueAtTime(0.0001, now + start);
+            gain.gain.exponentialRampToValueAtTime(0.045, now + start + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + start + 0.16);
+            oscillator.connect(gain).connect(context.destination);
+            oscillator.start(now + start);
+            oscillator.stop(now + start + 0.17);
+          }
+        }
+      }
+    }
+    seenNotifications.current = current;
+  }, [user?.id, recentNotifications.data]);
+  useEffect(() => {
+    const unlock = () => {
+      if (!audioContext.current) audioContext.current = new AudioContext();
+      if (audioContext.current.state === "suspended") void audioContext.current.resume();
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+    window.addEventListener("pointerdown", unlock, { once: true });
+    window.addEventListener("keydown", unlock, { once: true });
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+  }, []);
   const balance =
     wallets.data?.wallets?.find(
       (x: any) => x.currency === localStorage.getItem("wallet"),

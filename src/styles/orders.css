@@ -130,14 +130,18 @@
   white-space: nowrap;
 }
 .order-seal {
-  color: var(--green);
-  background: color-mix(in srgb, var(--green) 5%, var(--paper));
+  color: #1769c2;
+  background: color-mix(in srgb, #3689ed 8%, var(--paper));
   border: 1.5px solid currentColor;
-  outline: 1px dashed color-mix(in srgb, var(--green) 58%, transparent);
+  outline: 1px dashed color-mix(in srgb, #3689ed 58%, transparent);
   outline-offset: -4px;
   border-radius: 10px;
   padding: 6px 13px;
   transform: rotate(-4deg);
+}
+:root[data-theme="dark"] .order-seal {
+  color: #83baff;
+  background: color-mix(in srgb, #3689ed 14%, var(--paper));
 }
 .order-values {
   background: var(--soft);

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useData, useAction } from "../hooks/data";
 import { t, route, params, labels, search } from "../i18n";
 import { api } from "../api/client";
@@ -66,6 +66,12 @@ export function Activity() {
           : "/service-updates",
     ),
     ticket = useData(id ? "/support/tickets/" + id : "");
+  useEffect(() => {
+    if (!notes || !q.data?.items?.some((x: any) => !x.read_at)) return;
+    void api("/notifications/read-all", {}).then(() => {
+      void q.refetch();
+    });
+  }, [notes, q.data]);
   return (
     <div className="stack">
       {support && <SupportLinks />}
@@ -105,14 +111,6 @@ export function Activity() {
             {t("فتح تذكرة", "Open ticket", "Créer un ticket")}
           </button>
         </form>
-      )}
-      {notes && (
-        <button
-          disabled={a.busy}
-          onClick={() => a.run(() => api("/notifications/read-all", {}))}
-        >
-          {t("تحديد الكل كمقروء", "Mark all read", "Tout marquer comme lu")}
-        </button>
       )}
       <Feedback a={a} />
       <State q={q} />
@@ -159,16 +157,11 @@ export function Activity() {
                 )}
               </>
             ) : notes ? (
-              !x.read_at && (
-                <button
-                  disabled={a.busy}
-                  onClick={() =>
-                    a.run(() => api("/notifications/" + x.id + "/read", {}))
-                  }
-                >
-                  {t("تمت القراءة", "Mark read", "Marquer comme lu")}
-                </button>
-              )
+              x.notification_type === "order_status" && x.data?.order_id ? (
+                <a href={"/orders/" + encodeURIComponent(x.data.order_id)}>
+                  {t("عرض الطلب", "View order", "Voir la commande")}
+                </a>
+              ) : null
             ) : (
               <a href={"/services/" + x.service_id}>
                 {x.platform_name} · {x.category_name}{" "}
