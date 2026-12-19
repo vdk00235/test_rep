@@ -281,6 +281,41 @@ select option {
 .platform-strip button {
   scroll-snap-align: start;
 }
+.form .dashboard-platforms button {
+  flex-direction: column;
+  gap: 9px;
+  min-width: 68px;
+  padding: 6px 3px 2px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  text-shadow: none;
+  color: inherit;
+}
+.dashboard-platforms .social {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--edge);
+}
+.dashboard-platforms .social :is(svg, img) {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.dashboard-platforms .all-platforms {
+  background: var(--tint);
+  color: var(--accent);
+}
+.form .dashboard-platforms button:is(:hover, .active) {
+  color: var(--accent);
+}
+.dashboard-platforms button:hover .social {
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--accent);
+}
+.dashboard-platforms button.active .social {
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--accent);
+}
 .form input[name="quantity"] {
   direction: ltr;
 }

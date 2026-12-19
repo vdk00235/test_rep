@@ -51,6 +51,8 @@ const logos: Record<string, IconType> = {
   threads: FaThreads,
   "ok-ru": FaOdnoklassniki,
   "x-twitter": FaXTwitter,
+  twitter: FaXTwitter,
+  x: FaXTwitter,
   steam: FaSteam,
   snapchat: FaSnapchat,
   reddit: FaReddit,
@@ -86,7 +88,8 @@ const sites: Record<string, string> = {
   likee: "likee.video",
   trovo: "trovo.live",
 };
-export function Platform({ code }: { code: string }) {
+export function Platform({ code: rawCode }: { code: string }) {
+  const code = rawCode.trim().toLowerCase();
   const Icon = logos[code];
   return (
     <span aria-hidden className={"social " + code}>

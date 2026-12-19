@@ -436,8 +436,8 @@ export function Shell({
               (k, i) => {
                 const Icon = [
                   PiUserCircleDuotone,
-                  PiShoppingBagOpenDuotone,
                   PiWalletDuotone,
+                  PiShoppingBagOpenDuotone,
                   PiClipboardTextDuotone,
                   PiRobotDuotone,
                 ][i];
@@ -467,8 +467,9 @@ export function Shell({
                     {
                       [
                         t("الملف", "Profile", "Profil"),
-                        labels.dashboard,
+                        
                         t("شحن", "Top up", "Solde"),
+                        labels.dashboard,
                         t("طلباتي", "Orders", "Commandes"),
                         t("المساعد", "Assistant", "Assistant", "یاریدەدەر"),
                       ][i]

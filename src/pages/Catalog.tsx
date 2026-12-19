@@ -219,7 +219,7 @@ export function Catalog({ user }: { user: any }) {
               {(platforms.isFetching || platforms.waitingForSession) &&
                 !platforms.data && <div className="skeleton" />}
             </div>
-            <div className="strip platform-strip">
+            <div className={home ? "strip platform-strip dashboard-platforms" : "strip platform-strip"}>
               {[
                 { id: "", name: t("الكل", "All", "Tous"), code: "all" },
                 ...(priv.length
@@ -235,6 +235,7 @@ export function Catalog({ user }: { user: any }) {
               ].map((x) => (
                 <button
                   key={x.id}
+                  aria-pressed={platform === x.id}
                   className={platform === x.id ? "active" : ""}
                   onClick={() => {
                     pick(x.id);
@@ -243,7 +244,9 @@ export function Catalog({ user }: { user: any }) {
                     reset();
                   }}
                 >
-                  {x.id ? <Platform code={x.code} /> : <Blocks />}
+                  {x.id ? <Platform code={x.code} /> : home ? (
+                    <span className="social all-platforms" aria-hidden><Blocks /></span>
+                  ) : <Blocks />}
                   {x.name}
                 </button>
               ))}
