@@ -432,7 +432,7 @@ export function Shell({
         )}
         {customer && (
           <nav className="dock mobile">
-            {["menu", "dashboard", "addfunds", "orders", "assistant"].map(
+            {["menu",  "addfunds", "dashboard","orders", "assistant"].map(
               (k, i) => {
                 const Icon = [
                   PiUserCircleDuotone,
