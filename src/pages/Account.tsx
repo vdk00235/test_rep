@@ -123,6 +123,7 @@ export function Account({ user }: { user: any }) {
                   name="display_name"
                   defaultValue={d.display_name}
                   maxLength={120}
+                  disabled
                 />
               </label>
               <label>
