@@ -216,7 +216,6 @@ function Result({
   user: unknown;
   active: boolean;
 }) {
-  const [picked, pick] = useState<Offer>();
   const { action, record, service } = card;
   const links: Record<string, string> = {
     order: "orders",
@@ -325,8 +324,7 @@ function Result({
           {active && (
             <button
               type="button"
-              aria-pressed={o.id === picked?.id}
-              onClick={() => pick(o)}
+              onClick={() => location.assign("/" + lang + "/dashboard?service=" + encodeURIComponent(o.id))}
             >
               {t("اطلب هذه الخدمة", "Order this service", "Commander")}{" "}
               <ShoppingBag />
@@ -334,10 +332,10 @@ function Result({
           )}
         </div>
       ))}
-      {active && (picked || service) && (
+      {active && service && (
         <Purchase
-          key={(picked || service)!.id}
-          offer={(picked || service)!}
+          key={service.id}
+          offer={service}
           card={card}
           user={user}
         />

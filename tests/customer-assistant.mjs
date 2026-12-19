@@ -184,23 +184,14 @@ try {
   assert.equal(tickets, 1);
   await say("شراء");
   await page.locator(".buddy-offer button").click();
-  await page.locator("input[name=quantity]").fill("1000");
-  await page.locator("input[name=link]").fill("https://example.org/test");
-  await page.locator(".buddy-action form button.primary").click();
-  await page.locator(".quote-box button").waitFor();
+  await page.waitForURL("**/ar/dashboard?service=service-1");
+  await page.locator(".service-picker:enabled").waitFor();
+  assert.equal(await page.locator(".service-picker").inputValue(), offer.id);
+  assert.equal(await page.locator(".service-picker option:checked").textContent(), offer.name);
   assert.equal(purchases, 0);
-  await shot("checkout");
-  await page.locator(".buddy-action form button.primary").click();
-  await page.getByText(/تم تسجيل طلبك/).waitFor();
-  assert.equal(purchases, 1);
-  await page.reload();
+  await shot("selected-service");
+  await page.goto(user + "/ar/assistant");
   await page.getByText(/تم إرسال البلاغ/).waitFor();
-  await page
-    .locator(".buddy-record")
-    .last()
-    .getByText("قيد الانتظار")
-    .waitFor();
-  assert.equal(await page.locator(".buddy-action").count(), 0);
   await page.locator(".buddy-top button").click();
   await page.locator(".buddy-hello").waitFor();
   await page.setViewportSize({ width: 1280, height: 900 });
