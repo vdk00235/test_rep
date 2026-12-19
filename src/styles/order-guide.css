@@ -1,3 +1,9 @@
+.card.order-guide:not([open]) {
+  padding: 10px 18px;
+}
+.order-guide:not([open]) summary {
+  min-height: 32px;
+}
 .order-guide summary {
   display: flex;
   align-items: center;

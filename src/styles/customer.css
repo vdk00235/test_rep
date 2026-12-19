@@ -1,3 +1,10 @@
+.card.service-request:not([open]) {
+  padding: 10px 18px;
+}
+.service-request:not([open]) summary {
+  min-height: 32px;
+  align-content: center;
+}
 .pending-content {
   display: grid;
   gap: 12px;

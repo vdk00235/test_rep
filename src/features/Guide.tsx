@@ -1,9 +1,9 @@
 import { Globe2, ChevronDown } from "lucide-react";
 import "../styles/order-guide.css";
-import { route, t } from "../i18n";
+import { t } from "../i18n";
 export function Guide() {
   return (
-    <details className="card order-guide" open={route === "dashboard"}>
+    <details className="card order-guide">
       <summary>
         {t(
           "معلومات مهمة قبل الطلب",

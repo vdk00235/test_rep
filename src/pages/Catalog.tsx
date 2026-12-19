@@ -16,7 +16,7 @@ function Request() {
   const a = useAction();
   const [key, set] = useState<string>(crypto.randomUUID());
   return (
-    <details className="card">
+    <details className="card service-request">
       <summary>
         {t(
           "لم تجد خدمتك؟ اطلب إضافتها",
