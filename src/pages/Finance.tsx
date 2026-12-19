@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { api, asset } from "../api/client";
+import { api, asset, ApiError } from "../api/client";
+import { prepareDepositProof } from "../api/deposit-proof";
 import { t, labels, route, confirmText, empty } from "../i18n";
 import {
   State,
@@ -12,6 +13,37 @@ import {
 } from "../components/ui";
 import { Wallet, LockKeyhole, History, Plus, User } from "lucide-react";
 import { useAction, useData } from "../hooks/data";
+
+type DepositMethod = {
+  id: string; name: string; icon_url?: string;
+  receiver_number: string; description?: string;
+};
+const isMastercard = (name: string) =>
+  /mastercard|ماستركارد|ماستركارت/.test(name.toLowerCase().replace(/[\s\p{P}]/gu, ""));
+
+function DepositMethodDetails({ method }: { method: DepositMethod }) {
+  const [imageFailed, failImage] = useState(false);
+  return (
+    <section className="deposit-method-details" aria-label={method.name}>
+      <div className="deposit-method-overview">
+        {method.icon_url && !imageFailed ? (
+          <a className="deposit-method-image" href={asset(method.icon_url)} target="_blank" rel="noreferrer"
+            aria-label={t("عرض صورة", "View image", "Voir l’image") + " " + method.name}>
+            <img src={asset(method.icon_url)} alt={method.name} onError={() => failImage(true)} />
+          </a>
+        ) : <div className="deposit-method-image deposit-method-placeholder"><Wallet aria-hidden /></div>}
+        <div className="deposit-method-copy">
+          <h3>{method.name}</h3>
+          {method.description && <p dir="auto">{method.description}</p>}
+        </div>
+      </div>
+      {method.receiver_number && <div className="deposit-method-receiver">
+        <span>{t("رقم المستلم", "Recipient number", "Numéro du destinataire")}</span>
+        <CopyText value={method.receiver_number} />
+      </div>}
+    </section>
+  );
+}
 export function Finance({ user }: { user: any }) {
   const tx = route === "transactions",
     [currency, pick] = useState(localStorage.getItem("wallet") || ""),
@@ -25,7 +57,13 @@ export function Finance({ user }: { user: any }) {
       wallets.data?.wallets.find((x: any) => x.currency === currency) ||
       wallets.data?.wallets[0],
     catalog = useData(tx ? "" : "/deposit-wallet-catalog"),
-    cats = catalog.data?.categories || [],
+    cats = [...(catalog.data?.categories || [])].map((item: any) => ({
+      ...item,
+      wallets: [...item.wallets].sort((a: DepositMethod, b: DepositMethod) =>
+        Number(isMastercard(b.name)) - Number(isMastercard(a.name))),
+    })).sort((a: any, b: any) =>
+      Number(isMastercard(b.name) || b.wallets.some((w: DepositMethod) => isMastercard(w.name))) -
+      Number(isMastercard(a.name) || a.wallets.some((w: DepositMethod) => isMastercard(w.name)))),
     cat = cats.find((x: any) => x.id === category) || cats[0],
     selected =
       cat?.wallets.find((x: any) => x.id === method) || cat?.wallets[0];
@@ -110,7 +148,7 @@ export function Finance({ user }: { user: any }) {
         </section>
         <State q={wallets} />
         {!tx && (
-          <section className="card stack">
+          <section className="card stack deposit-form-card">
             <State q={catalog} />
             {!cats.length && catalog.data && empty}
             <div className="strip">
@@ -143,7 +181,19 @@ export function Finance({ user }: { user: any }) {
                   const form = e.currentTarget,
                     f = new FormData(form);
                   a.run(async () => {
-                    await api("/deposit-requests", f, "POST", key);
+                    const proof = f.get("proof");
+                    if (proof instanceof File)
+                      f.set("proof", await prepareDepositProof(proof));
+                    try {
+                      await api("/deposit-requests", f, "POST", key);
+                    } catch (error) {
+                      if (error instanceof ApiError && (error.status === 413 ||
+                          (error.status === 422 && /image|proof/i.test(error.message))))
+                        throw new Error(t("تعذر قبول صورة الإثبات. اختر صورة واضحة بصيغة JPG أو PNG أو WEBP أو HEIC، بحجم حتى 18 ميغابايت قبل الضغط.", "Proof image rejected. Choose a clear JPG, PNG, WEBP or HEIC image up to 18 MiB before compression.", "Justificatif refusé. Choisissez une image JPG, PNG, WEBP ou HEIC de 18 Mio maximum avant compression."));
+                      if (error instanceof TypeError || (error instanceof DOMException && ["AbortError", "TimeoutError"].includes(error.name)))
+                        throw new Error(t("تعذر تأكيد إرسال الإيداع بسبب الاتصال بالخادم. تحقق من سجل الإيداعات قبل المحاولة مجددًا.", "Could not confirm the deposit submission due to a connection problem. Check deposit history before retrying.", "Envoi non confirmé à cause de la connexion. Vérifiez l’historique avant de réessayer."));
+                      throw error;
+                    }
                     form.reset();
                     renew(crypto.randomUUID());
                     set(1);
@@ -164,11 +214,7 @@ export function Finance({ user }: { user: any }) {
                     ))}
                   </select>
                 </label>
-                {selected.icon_url && (
-                  <img width="52" src={asset(selected.icon_url)} alt="" />
-                )}
-                <CopyText value={selected.receiver_number} />
-                <p>{selected.description}</p>
+                <DepositMethodDetails key={selected.id} method={selected} />
                 <label>
                   {t("رقم المرسل", "Sender number", "Numéro d’envoi")}
                   <input name="sender_number" required />
@@ -196,10 +242,11 @@ export function Finance({ user }: { user: any }) {
                 </div>
                 <label>
                   {t("إثبات التحويل", "Transfer proof", "Justificatif")}
-                  <input type="file" name="proof" required />
+                  <input type="file" name="proof" accept="image/*,.heic,.heif,.tif,.tiff,.bmp" required />
+                  <small>{t("تُضغط الصور الكبيرة تلقائيًا قبل الإرسال.", "Large images are compressed automatically before upload.", "Les grandes images sont compressées automatiquement avant l’envoi.")}</small>
                 </label>
                 <button disabled={a.busy} className="primary">
-                  {t(
+                  {a.busy ? t("جارٍ تجهيز وإرسال الإثبات…", "Preparing and uploading proof…", "Préparation et envoi…") : t(
                     "إرسال طلب الإيداع",
                     "Submit deposit",
                     "Soumettre le dépôt",

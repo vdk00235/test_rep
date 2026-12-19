@@ -1,3 +1,70 @@
+.deposit-method-details {
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  background: var(--soft);
+}
+.deposit-method-overview {
+  display: grid;
+  grid-template-columns: minmax(100px, 144px) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+}
+.deposit-method-image {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 10px;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: #fff;
+}
+.deposit-method-image img {
+  display: block;
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+}
+.deposit-method-placeholder {
+  min-height: 100px;
+  color: var(--accent);
+  background: var(--tint);
+}
+.deposit-method-placeholder svg { width: 36px; height: 36px; }
+.deposit-method-copy h3 { margin: 0; font-size: 17px; line-height: 1.6; }
+.deposit-method-copy p {
+  margin: 9px 0 0;
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.deposit-method-receiver {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 20px;
+  border-top: 1px solid var(--edge);
+  background: var(--paper);
+}
+.deposit-method-receiver > span { font-size: 13px; color: var(--muted); }
+.deposit-method-receiver button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+.deposit-form-card > .strip img { width: 28px; height: 28px; object-fit: contain; }
+@media (max-width: 520px) {
+  .deposit-method-overview { grid-template-columns: 1fr; gap: 14px; padding: 16px; }
+  .deposit-method-image { width: min(100%, 220px); justify-self: center; }
+  .deposit-method-receiver { padding: 12px 16px; }
+}
 .card.service-request:not([open]) {
   padding: 10px 18px;
 }
