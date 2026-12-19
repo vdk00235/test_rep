@@ -61,7 +61,11 @@ const names: Record<string, string> = {
 export const fieldName = (key: string) =>
   Object.hasOwn(names, key) ? names[key] : key.replaceAll("_", " ");
 export const fieldValue = (key: string, value: unknown) =>
-  typeof value === "boolean"
+  (key === "status" || key === "order_status") && value === "submission_unknown"
+    ? t("تعذّر تأكيد إرسال الطلب", "Submission unconfirmed", "Envoi non confirmé", "ناردنی داواکاری پشتڕاست نەکراوەتەوە")
+    : (key === "status" || key === "order_status") && value === "failed"
+    ? t("فشل التنفيذ", "Failed", "Échec", "شکستی هێنا")
+    : typeof value === "boolean"
     ? value
       ? t("نعم", "Yes", "Oui")
       : t("لا", "No", "Non")

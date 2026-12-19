@@ -104,6 +104,7 @@ const starters = [
 ];
 const states: Record<string, string> = {
   pending: t("قيد الانتظار", "Pending", "En attente"),
+  submission_unknown: t("تعذّر تأكيد إرسال الطلب", "Submission unconfirmed", "Envoi non confirmé", "ناردنی داواکاری پشتڕاست نەکراوەتەوە"),
   pending_review: t("قيد المراجعة", "Under review", "En révision"),
   processing: t("قيد التنفيذ", "Processing", "En cours"),
   in_progress: t("قيد التنفيذ", "In progress", "En cours"),

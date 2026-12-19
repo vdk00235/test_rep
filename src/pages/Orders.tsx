@@ -3,6 +3,7 @@ import { useState } from "react";
 import { api } from "../api/client";
 import { useAction, useData } from "../hooks/data";
 import { t, params, labels, slug, search, confirmText } from "../i18n";
+import { ORDER_REFRESH_MS, orderProgress } from "../features/order-progress";
 import {
   Feedback,
   Pager,
@@ -16,6 +17,7 @@ const statuses: Record<string, string> = {
   completed: t("مكتمل", "Completed", "Terminée", "تەواو بوو"),
   processing: t("قيد التنفيذ", "Processing", "En cours", "لە جێبەجێکردندایە"),
   pending: t("قيد الانتظار", "Pending", "En attente", "چاوەڕوان"),
+  submission_unknown: t("تعذّر تأكيد إرسال الطلب", "Submission unconfirmed", "Envoi non confirmé", "ناردنی داواکاری پشتڕاست نەکراوەتەوە"),
   in_progress: t("جارٍ التنفيذ", "In progress", "En cours"),
   submitted: t("تم الإرسال", "Submitted", "Envoyée"),
   partial: t("مكتمل جزئيًا", "Partial", "Partielle"),
@@ -25,13 +27,36 @@ const statuses: Record<string, string> = {
   canceled: t("ملغي", "Cancelled", "Annulée"),
   needs_review: t("قيد المراجعة", "Under review", "En révision"),
 };
+
+function DeliveryProgress({ order }: { order: any }) {
+  const { known, percent, showBar } = orderProgress(order);
+  const number = (value: number | null | undefined) => value == null ? "—" : value.toLocaleString(document.documentElement.lang);
+  const heading = t("نسبة الإنجاز", "Delivery progress", "Progression", "ڕێژەی تەواوبوون");
+  return (
+    <div className="delivery-progress">
+      <dl className="delivery-counts">
+        <div><dt>{t("المطلوب", "Requested", "Demandé", "داواکراو")}</dt><dd><bdi>{number(order.quantity)}</bdi></dd></div>
+        <div className="delivery-done"><dt>{t("المنفّذ", "Delivered", "Livré", "جێبەجێکراو")}</dt><dd><bdi>{known ? number(order.completed_quantity) : "—"}</bdi></dd></div>
+        <div><dt>{t("المتبقي", "Remaining", "Restant", "ماوە")}</dt><dd><bdi>{known ? number(order.remaining_quantity) : "—"}</bdi></dd></div>
+        <div className="delivery-cost"><dt>{t("التكلفة", "Cost", "Coût", "تێچوو")}</dt><dd><bdi dir="ltr">{money(order.customer_charge, order.currency)}</bdi></dd></div>
+      </dl>
+      {showBar && <div className="delivery-meter">
+        <div className="delivery-meter-heading"><span>{heading}</span><strong aria-live="polite" aria-atomic="true">{percent == null ? "—" : <bdi dir="ltr">{percent}%</bdi>}</strong></div>
+        <div className="delivery-track" role="progressbar" aria-label={heading} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent ?? undefined} aria-valuetext={percent == null ? t("بانتظار بيانات التنفيذ", "Waiting for delivery data", "En attente des données") : `${percent}%`}>
+          <span style={{ width: `${percent ?? 0}%` }} />
+        </div>
+      </div>}
+    </div>
+  );
+}
+
 export function Orders() {
   const priv = params.has("private"),
     id = slug || params.get("id"),
     [page, set] = useState(1),
     [status, filter] = useState(""),
     [term, type] = useState(params.get("search") || "");
-  const summary = useData("/orders/summary"),
+  const summary = useData("/orders/summary", 15000),
     q = useData(
       id
         ? "/orders/" + encodeURIComponent(id)
@@ -42,12 +67,12 @@ export function Orders() {
             "&page_size=25" +
             (status ? "&status=" + status : "") +
             (term ? "&search=" + encodeURIComponent(term) : ""),
-      30000,
+      ORDER_REFRESH_MS,
     ),
     a = useAction();
   return (
-    <div className="stack">
-      <section className="card stack">
+    <div className="stack orders-page">
+      <section className="card stack orders-toolbar">
         <div className="strip">
           <a href="/orders">
             {labels.orders} · {summary.data?.total}
@@ -90,6 +115,7 @@ export function Orders() {
       </section>
       <State q={q} />
       <Feedback a={a} />
+      <div className="orders-list" data-detail={id ? true : undefined}>
       {(id && q.data ? [q.data] : q.data?.items || []).map((x: any) => (
         <article key={x.id} className="card stack purchase">
           <div className="purchase-id">
@@ -111,18 +137,19 @@ export function Orders() {
           <small>
             <Clock3 /> <bdi>{date(x.created_at)}</bdi>
           </small>
-          <div className="order-values">
-            <div>
+          {priv && <div className="order-values">
+            {priv && <div>
               <small>{t("الكمية", "Quantity", "Quantité")}</small>
               <bdi>{x.quantity}</bdi>
-            </div>
+            </div>}
             <div>
               <small>{t("التكلفة", "Cost", "Coût")}</small>
               <bdi dir="ltr">
                 {money(x.customer_charge ?? x.amount_paid, x.currency)}
               </bdi>
             </div>
-          </div>
+          </div>}
+          {!priv && <DeliveryProgress order={x} />}
           {(priv || id) && <Fields data={x.input_data || x.customer_input} />}
           <div className="purchase-links">
             {!priv && !id && (
@@ -150,6 +177,7 @@ export function Orders() {
           )}
         </article>
       ))}
+      </div>
       <Pager page={page} set={set} total={q.data?.total} />
     </div>
   );
