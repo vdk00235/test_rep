@@ -88,7 +88,7 @@ try {
         suggestions = ["أريد الإبلاغ عن مشكلة", "اكتب لي محتوى"];
       }
       if (message === "شراء") {
-        card = { action: "services", services: [offer] };
+        card = { action: "services", services: [offer], quantity: 1200 };
         answer = "هذا الخيار يناسب ميزانيتك.";
         suggestions = ["اطلبه"];
       }
@@ -184,10 +184,11 @@ try {
   assert.equal(tickets, 1);
   await say("شراء");
   await page.locator(".buddy-offer button").click();
-  await page.waitForURL("**/ar/dashboard?service=service-1");
+  await page.waitForURL("**/ar/dashboard?service=service-1&quantity=1200");
   await page.locator(".service-picker:enabled").waitFor();
   assert.equal(await page.locator(".service-picker").inputValue(), offer.id);
   assert.equal(await page.locator(".service-picker option:checked").textContent(), offer.name);
+  assert.equal(await page.locator('input[name="quantity"]').inputValue(), "1200");
   assert.equal(purchases, 0);
   await shot("selected-service");
   await page.goto(user + "/ar/assistant");

@@ -64,6 +64,10 @@ function Request() {
 export function Catalog({ user }: { user: any }) {
   const home = route === "dashboard",
     id = params.get("service") || slug;
+  const requestedQuantity = Number(params.get("quantity"));
+  const initialQuantity = Number.isSafeInteger(requestedQuantity) && requestedQuantity > 0
+    ? requestedQuantity
+    : undefined;
   const [platform, pick] = useState(params.get("platform") || ""),
     [category, select] = useState(params.get("category") || ""),
     [page, setPage] = useState(1),
@@ -414,7 +418,7 @@ export function Catalog({ user }: { user: any }) {
                 total={services.data?.total || 0}
               />
             )}
-            {home && s && user && <Checkout key={s.id} s={s} user={user} />}
+            {home && s && user && <Checkout key={s.id} s={s} user={user} initial={s.id === id ? { quantity: initialQuantity } : undefined} />}
           </section>
           {home && <Guide />}
           {user && <Request />}
@@ -422,7 +426,7 @@ export function Catalog({ user }: { user: any }) {
         <div className="stack side">
           {!home && s ? (
             <section className="card stack">
-              <Checkout key={s.id} s={s} user={user} />
+              <Checkout key={s.id} s={s} user={user} initial={s.id === id ? { quantity: initialQuantity } : undefined} />
             </section>
           ) : (
             <section className="card">

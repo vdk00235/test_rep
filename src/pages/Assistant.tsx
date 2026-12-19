@@ -324,7 +324,12 @@ function Result({
           {active && (
             <button
               type="button"
-              onClick={() => location.assign("/" + lang + "/dashboard?service=" + encodeURIComponent(o.id))}
+              onClick={() => {
+                const query = new URLSearchParams({ service: o.id });
+                if (Number.isSafeInteger(card.quantity) && card.quantity! > 0)
+                  query.set("quantity", String(card.quantity));
+                location.assign("/" + lang + "/dashboard?" + query);
+              }}
             >
               {t("اطلب هذه الخدمة", "Order this service", "Commander")}{" "}
               <ShoppingBag />
