@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "build": "tsc && vite build && node scripts/build-seo.mjs",
+    "build": "tsc && vite build && node scripts/build-seo.mjs && node scripts/build-nginx.mjs",
     "generate:branding": "node scripts/generate-branding.mjs",
     "test:build": "node tests/build-without-browser.mjs",
     "test:seo": "node tests/seo.mjs",
