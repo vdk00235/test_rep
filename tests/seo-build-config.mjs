@@ -10,6 +10,10 @@ try {
   assert.match($('meta[name="robots"]').attr("content"), /noindex/);
   assert.equal($('meta[name="google-site-verification"]').attr("content"), 'test-only-<>&"');
   assert.equal($('meta[name="msvalidate.01"]').attr("content"), "test-only-bing");
+  // Runtime head cleanup must preserve ownership verification.
+  $('[data-seo]').remove();
+  assert.equal($('meta[name="google-site-verification"]').length, 1);
+  assert.equal($('meta[name="msvalidate.01"]').length, 1);
   assert.equal(load(await readFile("dist/sitemap.xml", "utf8"), { xml: true })("url").length, 0);
 } finally {
   build({ SEO_INDEXABLE: "true", SEO_GOOGLE_VERIFICATION: "", SEO_BING_VERIFICATION: "" });

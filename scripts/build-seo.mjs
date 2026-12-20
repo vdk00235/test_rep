@@ -10,7 +10,7 @@ let template = await read("dist/index.html");
 template = template.replace(/<title>.*?<\/title>/s, "").replace(/<meta\s+name="robots"[^>]*>/, "");
 template = template.replace(/<meta\s+name="(?:rshq-indexing|google-site-verification|msvalidate\.01)"[^>]*>/g, "");
 if (!enabled) template = template.replace("</head>", '<meta name="rshq-indexing" content="disabled"></head>');
-const verification = [["google-site-verification", process.env.SEO_GOOGLE_VERIFICATION], ["msvalidate.01", process.env.SEO_BING_VERIFICATION]].filter(([, value]) => value).map(([name, value]) => tag(name, value)).join("");
+const verification = [["google-site-verification", process.env.SEO_GOOGLE_VERIFICATION], ["msvalidate.01", process.env.SEO_BING_VERIFICATION]].filter(([, value]) => value).map(([name, value]) => tag(name, value).replace(" data-seo", "")).join("");
 template = template.replace("</head>", verification + "</head>");
 const styles = template.match(/<link[^>]+rel="stylesheet"[^>]*>/g)?.join("") || "";
 

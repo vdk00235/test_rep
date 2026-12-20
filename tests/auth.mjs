@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
-const origin = "http://localhost:5178";
+const origin = process.env.SEO_TEST_ORIGIN || "http://localhost:5178";
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   const page = await browser.newPage();
@@ -78,7 +78,7 @@ try {
   for (session of ["guest", "offline", "invalid", "unavailable"]) {
     await go("/");
     await input("email").waitFor();
-    assert.equal(new URL(page.url()).pathname, "/login");
+    assert.equal(new URL(page.url()).pathname, "/ar/login");
     assert.equal(await page.locator(".inside").count(), 0);
     if (session !== "guest")
       await page.locator('[role="alert"]').first().waitFor();

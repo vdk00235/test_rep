@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { get } from "node:http";
 import { mkdir, readFile } from "node:fs/promises";
 import { chromium } from "playwright";
 import { load } from "cheerio";
@@ -8,6 +9,13 @@ const browser = await chromium.launch({ channel: "chrome" });
 const failures = [], errors = [];
 let count = 0;
 try {
+  const www = await new Promise((resolve, reject) => {
+    get(local + "/fr/faq?source=check", { headers: { Host: "www.rshqiq.com" } }, response => {
+      response.resume(); resolve(response);
+    }).on("error", reject);
+  });
+  assert.equal(www.statusCode, 308);
+  assert.equal(www.headers.location, origin + "/fr/faq?source=check");
   const context = await browser.newContext();
   await context.route("**/api/v1/**", async r => {
     const p = new URL(r.request().url()).pathname.slice(7);
@@ -69,12 +77,21 @@ try {
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.locator("main").evaluate(async el => { await Promise.all(el.getAnimations().map(a => a.finished)); });
   await page.screenshot({ path: "qa/seo-about-ar.png", fullPage: true });
+  for (const key of ["login", "signup"]) for (const l of seoLanguages) {
+    for (const query of ["next=%2Forders", "token=private-test-token"]) {
+      const r = await fetch(local + `/${l}/${key}?${query}`);
+      assert.match(r.headers.get("x-robots-tag"), /noindex/);
+      await page.goto(local + `/${l}/${key}?${query}`);
+      await page.waitForFunction(() => document.querySelector('meta[name="robots"]')?.content.includes("noindex"));
+      assert.equal(await page.locator('link[rel="canonical"]').count(), 0);
+    }
+  }
   const filtered = await fetch(local + "/ar/services?service=qa-private");
   assert.match(filtered.headers.get("x-robots-tag"), /noindex/);
   await page.goto(local + "/ar/services?service=qa-private");
   await page.waitForFunction(() => document.querySelector('meta[name="robots"]')?.content.includes("noindex"));
   assert.equal(await page.locator('link[rel="canonical"]').count(), 0);
-  for (const key of ["login", "signup", "verify-email", "resetpassword", "dashboard", "account", "account-level", "orders", "massorder", "addfunds", "transactions", "notifications", "support", "assistant", "affiliates", "withdraw", "logout", "services/private-id", "gift", "cards", "ios", "profit", "child-panel", "client-reviews", "termsofuse", "example", "updates", "blog/yalla-ludo-recharge-site"]) {
+  for (const key of ["verify-email", "resetpassword", "dashboard", "account", "account-level", "orders", "massorder", "addfunds", "transactions", "notifications", "support", "assistant", "affiliates", "withdraw", "logout", "services/private-id", "gift", "cards", "ios", "profit", "child-panel", "client-reviews", "termsofuse", "example", "updates", "blog/yalla-ludo-recharge-site"]) {
     const response = await fetch(local + "/" + key);
     assert.equal(response.status, 200, key);
     const $ = load(await response.text()); assert.match($('meta[name="robots"]').attr("content"), /noindex/);
