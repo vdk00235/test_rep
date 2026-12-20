@@ -449,7 +449,7 @@ export function Catalog({ user }: { user: any }) {
                   {x.name}
                 </a>
               ))}
-              <a href="/updates">{labels.updates} ←</a>
+              
             </section>
           )}
         </div>
