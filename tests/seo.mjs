@@ -43,7 +43,8 @@ try {
     // Stored language must not override language-specific URLs.
     await page.addInitScript(() => localStorage.setItem("language", "ku"));
     await page.goto(local + url);
-    await page.waitForSelector(".seo-content");
+    const authForm = ["login", "signup"].includes(key);
+    await page.waitForSelector(authForm ? "form.access" : key === "blog" ? ".journal-entry" : ".seo-content");
     await page.waitForFunction(() => document.querySelectorAll('meta[name="robots"]').length === 1);
     assert.equal(await page.title(), translations[l].title);
     assert.equal(await page.locator("h1").count(), 1);
@@ -51,7 +52,9 @@ try {
     assert.equal(await page.locator("html").getAttribute("lang"), l);
     assert.equal(await page.locator("html").getAttribute("dir"), l === "ar" ? "rtl" : "ltr");
     assert.equal(await page.locator('link[rel="alternate"]').count(), 4);
-    assert.ok((await page.locator("main").textContent()).includes(translations[l].sections[0][1]), url);
+    if (authForm) assert.equal(await page.locator(".seo-content nav").count(), 0);
+    else if (key === "blog") assert.equal(await page.locator(".journal-entry").count(), l === "ar" ? 22 : 6);
+    else assert.ok((await page.locator("main").textContent()).includes(translations[l].sections[0][1]), url);
     if (key === "api" && l === "fr") assert.ok(!(await page.locator("main").textContent()).includes("A server-to-server"));
     count++;
   }

@@ -99,7 +99,7 @@ export function App() {
     <CheckingSession.Provider value={customer && !user}>
       <Shell user={user} customer={customer}>
         {!auth && route !== "assistant" && route !== "dashboard" && (
-          <Title>{pages[slug ? `${route}/${slug}` : route]?.[lang as SeoLanguage]?.title || labels[route] || "404"}</Title>
+          <Title>{route === "blog" && !slug ? labels.blog : pages[slug ? `${route}/${slug}` : route]?.[lang as SeoLanguage]?.title || labels[route] || "404"}</Title>
         )}
         {route === "login" && q.error && !expired && (
           <div className="error" role="alert">

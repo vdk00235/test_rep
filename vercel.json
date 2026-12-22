@@ -402,6 +402,14 @@
       "dest": "/$1/api/index.html"
     },
     {
+      "src": "^/ref/(.*)$",
+      "dest": "/index.html",
+      "headers": {
+        "X-Robots-Tag": "noindex, follow",
+        "Cache-Control": "private, no-store"
+      }
+    },
+    {
       "src": "^/blog(?:\\.html)?/?$",
       "status": 308,
       "headers": {
@@ -575,14 +583,6 @@
     {
       "src": "^/(ar|fr|en)/blog/cheapest-server-selling-followers$",
       "dest": "/$1/blog/cheapest-server-selling-followers/index.html"
-    },
-    {
-      "src": "^/ref/(.*)$",
-      "dest": "/index.html",
-      "headers": {
-        "X-Robots-Tag": "noindex, follow",
-        "Cache-Control": "private, no-store"
-      }
     },
     {
       "handle": "filesystem"

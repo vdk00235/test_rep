@@ -1,3 +1,4 @@
+import { Search, ArrowRight } from "lucide-react";
 import { Reviews } from "./Reviews";
 import { archivedReviews } from "../data/reviews";
 import { useState } from "react";
@@ -66,7 +67,7 @@ export function HomeContent() {
           <div className="review-grid">{archivedReviews(d["client-reviews"]).slice(0, 3).map((x, i) => <article className={"review-card review-" + i} key={x.name}><div className="archive-review-figure"><img className="review-cover" src={x.image} alt="" loading="lazy" /></div><div className="review-top"><div><b>{x.name}</b></div></div><blockquote>“{x.quote}”</blockquote></article>)}</div>
           <a href="/client-reviews">عرض كل الآراء</a>
         </section></>}
-      <SeoContent pageKey="faq" />
+      <section><h2>{labels.faq}</h2><SeoContent pageKey="faq" /></section>
     </div>
   ) : (
     <State q={q} />
@@ -174,18 +175,15 @@ export function Reading({ user }: { user: any }) {
       );
     return (
       <div className="stack">
-        {!slug && <SeoContent />}
-        {!slug && (
-          <input
-            type="search"
-            aria-label={search}
-            placeholder={search}
-            value={term}
-            onChange={(e) => set(e.target.value)}
-          />
-        )}
-        <div className={slug ? "reading" : "grid"}>
-          {!items.length && empty}
+        {!slug && <div className="journal-bar">
+          <label className="journal-search">
+            <Search size={19} aria-hidden="true" />
+            <input type="search" aria-label={search} placeholder={t("ابحث في المقالات", "Search articles", "Rechercher un article")} value={term} onChange={e => set(e.target.value)} />
+          </label>
+          <span role="status">{items.length} {t("مقال", "articles", "articles")}</span>
+        </div>}
+        <div className={slug ? "reading" : "journal-grid"}>
+          {!items.length && <p role="status">{empty}</p>}
           {items.map((x: any, i: number) =>
             slug ? (
               <article key={x.slug} className="card">
@@ -199,22 +197,14 @@ export function Reading({ user }: { user: any }) {
                 </a>
               </article>
             ) : (
-              <a
-                className="card stack story"
-                key={x.slug}
-                href={"/blog/" + x.slug}
-              >
-                {x.image ? (
-                  <img className="cover" src={x.image} loading="lazy" alt={x.body[0]?.[1] || ""} width="1200" height="630" />
-                ) : (
-                  <div className="cover dots editorial">
-                    <img width="54" src="/mark.svg" alt="" />
-                    <b>RSHQ</b>
-                  </div>
-                )}
-                <em>RSHQ / {i + 1}</em>
-                <h3 dir="auto">{x.body[0][1]}</h3>
-                <p dir="auto">{x.body[1]?.[1].slice(0, 125)}…</p>
+              <a className="card story journal-entry" key={x.slug} href={`/${lang}/blog/${x.slug}`}>
+                {x.image && <img src={x.image} loading={i === 0 ? "eager" : "lazy"} alt="" width="1200" height="750" />}
+                <div>
+                  {i === 0 && !term && <strong>{t("مقال مميز", "Featured article", "À la une")}</strong>}
+                  <h2 dir="auto">{x.body[0][1]}</h2>
+                  <p dir="auto">{x.body[1]?.[1]}</p>
+                  <span>{t("اقرأ المقال", "Read article", "Lire l’article")} <ArrowRight size={17} aria-hidden="true" /></span>
+                </div>
               </a>
             ),
           )}

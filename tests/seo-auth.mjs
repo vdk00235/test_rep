@@ -11,7 +11,7 @@ try {
  page.on("pageerror", e => errors.push(e.message));
  for (const key of ["login", "signup"]) for (const l of ["ar", "fr", "en"]) {
   await page.goto(`${base}/${l}/${key}`, { waitUntil: "domcontentloaded" });
-  await page.locator(".seo-content").first().waitFor();
+  await page.locator("form.access").waitFor();
   assert.equal(await page.title(), pages[key][l].title);
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), `${origin}/${l}/${key}`);
   assert.match(await page.locator('meta[name="robots"]').getAttribute("content"), /^index/);

@@ -1,0 +1,11 @@
+# Retired legacy blog
+
+Owner requested removal of previous material after reporting correspondence from a court. No legal scope or order was provided. This patch addresses the confirmed 22 legacy article paths and retires the entire blog surface, including six rewritten guides, in all supported locale paths. It is not a statement of legal compliance.
+
+Changes: removed blog and article entries from SEO model and sitemap, removed legacy article renderer, stripped blog records from dist/content.json during every build, generated Nginx 410 routes and matching Vercel route, generated minimal 410 HTML. Other archived sections including reviews and original terms remain and require separate scope review. Auth, ordering, payments, backend and admin were not modified.
+
+Build/TypeScript and artifact/HTTP retirement test passed. Sitemap now has 18 pages. Nginx rules were not tested with a real Nginx binary locally. Installer performs nginx -t on the server and reloads only on success, with rollback on failure. Installer itself has not been executed on production and requires the existing root and include already configured by the owner.
+
+Installer backs up dist, snippet and modified source to /root/rshq-blog-retirement-TIMESTAMP, replaces dist, reloads Nginx and retains source fixes for future builds. Existing sessions with cached JS can still show previous material until refreshed; Cloudflare cached article/content.json responses must be purged if configured. Google removals are separate and not automatic.
+
+Changed files: src/seo/model.ts, src/pages/Reading.tsx, scripts/build-seo.mjs, scripts/build-nginx.mjs, vercel.json. New files: deployment/apply-blog-retirement.sh, tests/archive-retirement.mjs, this report. Generated dist and deployment/nginx-public-routes.conf updated. Tests that assume a published blog in older SEO suites need their baseline updated before those full suites are reused.

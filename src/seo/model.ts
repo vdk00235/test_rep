@@ -1,5 +1,6 @@
-// Shared by the browser and static build. Only reviewed public routes belong here.
 import { guides } from "./blog.ts";
+// Shared by the browser and static build. Only reviewed public routes belong here.
+
 export const origin = "https://rshqiq.com";
 export const seoLanguages = ["ar", "fr", "en"] as const;
 export type SeoLanguage = (typeof seoLanguages)[number];
@@ -47,11 +48,20 @@ export function contentHtml(route: string, language: string) {
   const sections = p.sections.map(([q, a]) => route === "faq"
     ? `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`
     : `<section><h2>${escapeHtml(q)}</h2><p>${escapeHtml(a)}</p></section>`).join("");
-  const links = Object.entries(pages).filter(([key]) => key !== route && (route === "blog" || !key.includes("/"))).map(([key, value]) => `<a href="${href(key, language)}">${escapeHtml(value[language as SeoLanguage].title)}</a>`).join(" · ");
   const contact = route === "aboutus" ? '<p><a href="https://api.whatsapp.com/send?phone=9647855863636" rel="noreferrer">WhatsApp</a> · <a href="https://www.instagram.com/u993u/" rel="noreferrer">Instagram</a></p>' : "";
-  const crumbLabel = language === "ar" ? "مسار التنقل" : language === "fr" ? "Fil d’Ariane" : "Breadcrumb";
-  const breadcrumb = route === "services" ? "" : `<nav aria-label="${crumbLabel}"><a href="${href("services", language)}">${escapeHtml(pages.services[language as SeoLanguage].title)}</a> / ${route.startsWith("blog/") ? `<a href="${href("blog", language)}">${escapeHtml(pages.blog[language as SeoLanguage].title)}</a> / ` : ""}<span aria-current="page">${escapeHtml(p.title)}</span></nav>`;
-  return `<article class="card reading stack seo-content">${breadcrumb}${sections}${contact}<nav aria-label="${language === "ar" ? "صفحات ذات صلة" : language === "fr" ? "Pages associées" : "Related pages"}">${links}</nav></article>`;
+  if (route === "login" || route === "signup") return `<p>${escapeHtml(p.description)}</p>`;
+  if (route === "blog") {
+    const articles = Object.entries(pages).filter(([key]) => key.startsWith("blog/")).map(([key, value]) => {
+      const article = value[language as SeoLanguage];
+      return `<a class="card journal-entry" href="${href(key, language)}"><div><h2>${escapeHtml(article.sections[0][0])}</h2><p>${escapeHtml(article.description)}</p></div></a>`;
+    });
+    return `<div class="journal-grid">${articles.join("")}</div>`;
+  }
+  if (route.startsWith("blog/")) {
+    const back = language === "ar" ? "كل المقالات" : language === "fr" ? "Tous les articles" : "All articles";
+    return `<article class="card reading seo-content journal-detail"><a href="${href("blog", language)}">${back}</a><p>${escapeHtml(p.description)}</p>${p.sections.slice(1).map(([h, body]) => `<h2>${escapeHtml(h)}</h2><p>${escapeHtml(body)}</p>`).join("")}</article>`;
+  }
+  return `<article class="card reading stack seo-content">${sections}${contact}</article>`;
 }
 export function graph(route: string, language: SeoLanguage) {
   const p = pages[route][language], url = origin + href(route, language);

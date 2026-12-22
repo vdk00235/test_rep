@@ -1,4 +1,3 @@
-import { SeoContent } from "../seo/Content";
 import { useState } from "react";
 import { Eye, EyeOff, ArrowUpLeft, ShieldCheck } from "lucide-react";
 import { route, params, labels, t, lang } from "../i18n";
@@ -284,7 +283,6 @@ export function Auth() {
         </form>
       </div>
       {login && <HomeContent />}
-    {(login || signup) && <SeoContent />}
     </>
   );
 }

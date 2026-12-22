@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -euo pipefail
+site=/var/www/rshq-new
+bundle=/tmp/rshq-blog-retirement.zip
+stamp=$(date +%Y%m%d-%H%M%S)
+backup=/root/rshq-blog-retirement-$stamp
+stage=$(mktemp -d /tmp/rshq-blog-retirement.XXXXXX)
+mkdir -p "$backup"
+python3 -m zipfile -e "$bundle" "$stage"
+test -f "$stage/dist/ar/login/index.html"
+test -f "$stage/deployment/nginx-public-routes.conf"
+cp -a /etc/nginx/snippets/rshq-public-routes.conf "$backup/nginx-public-routes.conf"
+cp -a "$site/dist" "$backup/dist"
+cp "$stage/deployment/nginx-public-routes.conf" /etc/nginx/snippets/rshq-public-routes.conf
+if ! nginx -t; then
+  cp "$backup/nginx-public-routes.conf" /etc/nginx/snippets/rshq-public-routes.conf
+  echo "Nginx validation failed. Configuration restored."
+  exit 1
+fi
+# Replace the output as a whole so old article HTML does not remain published.
+mv "$site/dist" "$backup/replaced-dist"
+mv "$stage/dist" "$site/dist"
+chmod -R a+rX "$site/dist"
+if ! systemctl reload nginx; then
+  mv "$site/dist" "$stage/failed-dist"
+  mv "$backup/replaced-dist" "$site/dist"
+  cp "$backup/nginx-public-routes.conf" /etc/nginx/snippets/rshq-public-routes.conf
+  nginx -t && systemctl reload nginx
+  echo "Reload failed. Previous files restored."
+  exit 1
+fi
+# Keep the source fix for subsequent builds.
+for file in src/seo/model.ts src/pages/Reading.tsx scripts/build-seo.mjs scripts/build-nginx.mjs vercel.json package.json; do
+  mkdir -p "$backup/source/$(dirname "$file")"
+  if test -f "$site/$file"; then cp -a "$site/$file" "$backup/source/$file"; fi
+  cp "$stage/$file" "$site/$file"
+done
+cp "$stage/deployment/nginx-public-routes.conf" "$site/deployment/nginx-public-routes.conf"
+echo "Backup saved at $backup"
+curl -sk --resolve rshqiq.com:443:127.0.0.1 -o /dev/null -w 'Old blog status: %{http_code}\n' https://rshqiq.com/blog/bestwebsitefollowiraq
+curl -sk --resolve rshqiq.com:443:127.0.0.1 -o /dev/null -w 'New login status: %{http_code}\n' https://rshqiq.com/ar/login

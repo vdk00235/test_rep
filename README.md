@@ -1,5 +1,9 @@
 # RSHQ customer app
 
+## Customer navigation
+
+Edit `src/config/customer-navigation.ts` to manage customer menu groups, ordering, icons and visibility. Each link has `visible: true`. Change it to `visible: false` to hide that link from both the desktop sidebar and mobile menu, including mobile search. Empty groups are omitted automatically. All nine restored links are enabled by default. Configuration changes require rebuilding and deploying the customer app. Visibility only affects these menus. Direct URLs and links within page content remain available.
+
 Run Node 22.18+ or a supported newer runtime (tested with Node 26.13.1) from this directory. Use npm ci, then npm run dev -- --host 127.0.0.1 --port 5178. The local Vite server proxies /api/v1 to https://api.rshqiq.com/api/v1 so browser requests work without a local CORS allowance. Outside localhost, the customer app sends API requests directly to https://api.rshqiq.com/api/v1. Serve dist at the site root and rewrite application paths to index.html. Keep /api/ on the API server.
 
 For Vercel, set the project root to this directory and deploy its `vercel.json` with the source. The SPA rewrite serves `index.html` for direct links such as `/login?next=%2F`.

@@ -1,6 +1,5 @@
 import { SidebarWelcome } from "../components/SidebarWelcome";
 import {
-  PiSquaresFourDuotone,
   PiShoppingBagOpenDuotone,
   PiWalletDuotone,
   PiClipboardTextDuotone,
@@ -10,28 +9,14 @@ import {
 import { useState, useRef, useEffect, type ReactNode } from "react";
 import {
   ShoppingCart,
-  Receipt,
-  WalletCards,
-  Layers,
-  Store,
-  Users,
-  Headphones,
-  Crown,
   MessagesSquare,
   Code,
-  History,
-  Files,
-  Gift,
-  Smartphone,
   Info,
   ShieldCheck,
   BookOpen,
   Bell,
-  Dices,
-  CreditCard,
   ArrowUpRight,
   Settings,
-  ArrowLeftRight,
   LogOut,
   Sun,
   Moon,
@@ -50,35 +35,7 @@ import { useData, useAction } from "../hooks/data";
 import { api } from "../api/client";
 import { copyright, route, t, labels, lang, langs, search } from "../i18n";
 import { Feedback, money } from "../components/ui";
-const groups = [
-  [
-    ["dashboard", ShoppingCart],
-    ["orders", Receipt],
-    ["addfunds", WalletCards],
-    ["services", Layers],
-    ["assistant", PiRobotDuotone],
-  ],
-  [
-    ["api", Code],
-    ["child-panel", Store],
-    /*["affiliates", Users],*/
-    ["support", Headphones],
-    ["account-level", Crown],
-  ],
-  [
-  
-    ["termsofuse", ShieldCheck],
-    ["blog", BookOpen],
-    ["notifications", Bell],
-    ["profit", Dices],
-    ["cards", CreditCard],
-  ],
-  [
-    /*["withdraw", ArrowUpRight],*/
-    ["account", Settings],
-    ["transactions", ArrowLeftRight],
-  ],
-] as const;
+import { customerNavigation } from "../config/customer-navigation";
 const publicLinks = ["login", "services", "blog", "api", "faq", "termsofuse", "aboutus"];
 export function Shell({
   user,
@@ -157,6 +114,13 @@ export function Shell({
     drawer.current?.showModal();
   }
   function menu(mobile = false) {
+    const customerGroups = customerNavigation
+      .map((group) => ({
+        ...group,
+        items: group.items.filter((item) => item.visible &&
+          (!mobile || labels[item.route]?.toLowerCase().includes(term.trim().toLowerCase()))),
+      }))
+      .filter((group) => group.items.length > 0);
     const filteredPublic = publicLinks
       .concat("signup")
       .filter((k) => labels[k]?.toLowerCase().includes(term.toLowerCase()));
@@ -221,37 +185,20 @@ export function Shell({
           </>
         )}
         {customer ? (
-          groups.map((g, i) => (
-            <div className="group" key={i}>
-              <strong>
-                {
-                  [
-                    t("روابط رئيسية", "Main links", "Navigation"),
-                    t("الحساب والدعم", "Account & support", "Compte et aide"),
-                    t("المزيد", "More", "Plus"),
-                    t(
-                      "الإعدادات والرصيد",
-                      "Settings & funds",
-                      "Paramètres et solde",
-                    ),
-                  ][i]
-                }
-              </strong>
-              {g.map(([k, Icon]) => {
-                return (
-                  (!mobile ||
-                    labels[k].toLowerCase().includes(term.toLowerCase())) && (
-                    <a
-                      className={route === k ? "active" : ""}
-                      key={k}
-                      href={"/" + k}
-                    >
-                      <Icon />
-                      {labels[k]}
-                    </a>
-                  )
-                );
-              })}
+          customerGroups.map((group) => (
+            <div className="group" key={group.id}>
+              <strong>{t(...group.title)}</strong>
+              {group.items.map(({ route: k, icon: Icon }) => (
+                <a
+                  className={route === k ? "active" : ""}
+                  aria-current={route === k ? "page" : undefined}
+                  key={k}
+                  href={"/" + k}
+                >
+                  <Icon aria-hidden="true" />
+                  {labels[k]}
+                </a>
+              ))}
             </div>
           ))
         ) : (

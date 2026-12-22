@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import {readFile,stat} from "node:fs/promises";
+import {load} from "cheerio";
+const data=JSON.parse(await readFile("dist/content.json","utf8"));
+assert.deepEqual(data.blog,[]);
+const xml=load(await readFile("dist/sitemap.xml","utf8"),{xml:true});
+assert.equal(xml("url").length,18);
+assert.ok(!xml("loc").toArray().some(e=>xml(e).text().includes("/blog")));
+for(const lang of ["ar","fr","en"]){
+ await assert.rejects(stat(`dist/${lang}/blog`),{code:"ENOENT"});
+ assert.ok((await stat(`dist/${lang}/login/index.html`)).isFile());
+}
+const base=process.env.SEO_TEST_ORIGIN||"http://localhost:5183";
+for(const path of ["/blog","/ar/blog","/blog/bestwebsitefollowiraq","/fr/blog/charging-wrenches-in-pubg"]){
+ assert.equal((await fetch(base+path)).status,410,path);
+}
+assert.equal((await fetch(base+"/ar/login")).status,200);
+console.log("PASS: archived article text removed from dist JSON; blog HTML/sitemap retired; 410 endpoints and public login preserved.");
